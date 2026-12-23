@@ -1,0 +1,18 @@
+{
+  "name": "VendBench — Vending Machine Tycoon",
+  "short_name": "VendBench",
+  "description": "Zero-typing mobile vending machine tycoon. Stock glass-front cabinets, tune prices, and race 3 AI Ghost Rivals on daily seeds.",
+  "start_url": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#181A1F",
+  "theme_color": "#181A1F",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

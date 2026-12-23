@@ -1,9 +1,9 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #0f172a;
-  --primary: #4f46e5;
+  --background: #0d0f13;
+  --foreground: #f1f5f9;
+  --primary: #10b981;
 }
 
 @theme inline {
@@ -17,12 +17,55 @@
 body {
   background: var(--background);
   color: var(--foreground);
+  overscroll-behavior-y: contain;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.cabinet-glass {
+  position: relative;
+  overflow: hidden;
+}
+
+.cabinet-glass::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    125deg,
+    rgba(255, 255, 255, 0.06) 0%,
+    rgba(255, 255, 255, 0.01) 34%,
+    transparent 35%,
+    transparent 100%
+  );
+}
+
+/* Serrated thermal paper edges */
+.thermal-paper {
+  position: relative;
+  background-image:
+    radial-gradient(circle at 8px 0, transparent 5px, #fbf8f1 5.5px),
+    radial-gradient(circle at 8px 100%, transparent 5px, #fbf8f1 5.5px);
+  background-size: 16px 51%;
+  background-position: top left, bottom left;
+  background-repeat: repeat-x;
 }
 
 @keyframes notice-in {
   from {
     opacity: 0;
-    transform: translateY(8px);
+    transform: translateY(-8px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes sheet-up {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
   }
   to {
     opacity: 1;
@@ -30,8 +73,108 @@ body {
   }
 }
 
+@keyframes receipt-pop {
+  0% {
+    opacity: 0;
+    transform: translateY(18px) scale(0.94);
+  }
+  70% {
+    opacity: 1;
+    transform: translateY(-3px) scale(1.01);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes item-drop {
+  0% {
+    opacity: 0;
+    transform: translateY(-96px) scale(0.85);
+  }
+  65% {
+    opacity: 1;
+    transform: translateY(6px) scale(1.06);
+  }
+  82% {
+    transform: translateY(-6px) scale(0.97);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes coin-float {
+  0% {
+    opacity: 0;
+    transform: translateY(8px) scale(0.8);
+  }
+  30% {
+    opacity: 1;
+    transform: translateY(-4px) scale(1.08);
+  }
+  100% {
+    opacity: 0.95;
+    transform: translateY(-10px) scale(1);
+  }
+}
+
+@keyframes coil-spin {
+  0% {
+    transform: translateX(0);
+  }
+  50% {
+    transform: translateX(3px) scaleY(0.88);
+  }
+  100% {
+    transform: translateX(0);
+  }
+}
+
+@keyframes micro-shake {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  25% {
+    transform: translate3d(-2px, 1px, 0);
+  }
+  50% {
+    transform: translate3d(2px, -1px, 0);
+  }
+  75% {
+    transform: translate3d(-1px, 1px, 0);
+  }
+}
+
 .animate-notice-in {
-  animation: notice-in 200ms ease-out;
+  animation: notice-in 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.animate-sheet-up {
+  animation: sheet-up 260ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.animate-receipt-pop {
+  animation: receipt-pop 320ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.animate-item-drop {
+  animation: item-drop 380ms cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+.animate-coin-float {
+  animation: coin-float 480ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.animate-coil-spin {
+  animation: coil-spin 180ms ease-in-out infinite;
+}
+
+.animate-micro-shake {
+  animation: micro-shake 180ms ease-out;
 }
 
 @media (prefers-reduced-motion: reduce) {
