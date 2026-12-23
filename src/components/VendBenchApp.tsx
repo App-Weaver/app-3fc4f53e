@@ -63,6 +63,7 @@ import {
   flushPendingSyncs,
   getLocalDisplayName,
   getMuteSetting,
+  getTutorialCompleted,
   hasCompletedOfficialDaily,
   loadActiveSaveLocal,
   loadMetaProgress,
@@ -71,6 +72,7 @@ import {
   saveActiveStateLocal,
   setLocalDisplayName,
   setMuteSetting,
+  setTutorialCompleted,
   syncActiveSaveRemote,
   type LocalCompletedRun,
   type MetaProgress,
@@ -81,6 +83,7 @@ import { ProductSvg, RivalAvatarSvg, SpiralCoilSvg, WeatherSvg } from "./Product
 import { RunSummaryModal } from "./RunSummaryModal";
 import { SlotSheet } from "./SlotSheet";
 import { ThermalReceiptModal } from "./ThermalReceiptModal";
+import { TutorialOverlay } from "./TutorialOverlay";
 
 type TabId = "machines" | "supply" | "ops" | "ledger";
 
@@ -114,6 +117,7 @@ export function VendBenchApp() {
 
   // Hub modal & auth/meta state
   const [hubModal, setHubModal] = useState<"modes" | "leaderboard" | "profile" | null>(null);
+  const [showTutorial, setShowTutorial] = useState(false);
   const [muted, setMuted] = useState(false);
   const [toast, setToast] = useState<string | null>(null);
   const [midnightRolloverSeed, setMidnightRolloverSeed] = useState<string | null>(null);
@@ -164,6 +168,9 @@ export function VendBenchApp() {
         const fresh = createInitialState(today, "daily", false, practice);
         setState(fresh);
         saveActiveStateLocal(fresh);
+      }
+      if (!getTutorialCompleted()) {
+        setShowTutorial(true);
       }
       setHydrated(true);
     });
@@ -486,7 +493,10 @@ export function VendBenchApp() {
         }`}
       >
         {/* TOP STICKY HUD */}
-        <header className="sticky top-0 z-30 border-b border-slate-800/90 bg-[#14161B]/95 px-3 pt-[calc(0.6rem+env(safe-area-inset-top))] pb-2.5 backdrop-blur-md">
+        <header
+          data-tour="hud-status"
+          className="sticky top-0 z-30 border-b border-slate-800/90 bg-[#14161B]/95 px-3 pt-[calc(0.6rem+env(safe-area-inset-top))] pb-2.5 backdrop-blur-md"
+        >
           <div className="flex items-center justify-between gap-2">
             {/* Day & Weather */}
             <div className="flex items-center gap-2">
@@ -528,6 +538,18 @@ export function VendBenchApp() {
                 aria-label={muted ? "Unmute audio" : "Mute audio"}
               >
                 {muted ? "🔇" : "🔊"}
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  sfx.play("click");
+                  setActiveTab("machines");
+                  setShowTutorial(true);
+                }}
+                className="flex h-10 w-10 items-center justify-center rounded-xl border border-slate-700/80 bg-[#1E222B] font-mono text-xs font-black text-emerald-300 active:scale-95"
+                aria-label="Open interactive tutorial"
+              >
+                ?
               </button>
               <button
                 type="button"
@@ -741,7 +763,10 @@ export function VendBenchApp() {
               )}
 
               {/* INTERACTIVE GLASS-FRONT VENDING CABINET */}
-              <section className="rounded-3xl border-2 border-slate-700/90 bg-[#13161C] p-3 shadow-inner">
+              <section
+                data-tour="cabinet-grid"
+                className="rounded-3xl border-2 border-slate-700/90 bg-[#13161C] p-3 shadow-inner"
+              >
                 {/* Cabinet Bezel Header */}
                 <div className="mb-2.5 flex items-center justify-between px-1">
                   <div className="flex items-center gap-2">
@@ -866,7 +891,7 @@ export function VendBenchApp() {
               </section>
 
               {/* Quick Batch Controls */}
-              <div className="grid grid-cols-2 gap-2">
+              <div data-tour="batch-actions" className="grid grid-cols-2 gap-2">
                 <button
                   type="button"
                   onClick={() => applyAction(restockMachineAll(state, selectedMachine.locationId))}
@@ -894,6 +919,7 @@ export function VendBenchApp() {
               {/* Prominent RUN DAY CTA */}
               <button
                 type="button"
+                data-tour="run-day"
                 disabled={state.status !== "playing" || isDropping}
                 onClick={handleRunDay}
                 className="flex min-h-[56px] w-full items-center justify-between rounded-2xl bg-emerald-500 px-5 py-3 font-mono text-base font-black text-slate-950 shadow-lg shadow-emerald-500/20 transition hover:bg-emerald-400 active:scale-[0.98] disabled:opacity-50"
@@ -1522,6 +1548,7 @@ export function VendBenchApp() {
                 <button
                   key={tab.id}
                   type="button"
+                  data-tour={`tab-${tab.id}`}
                   onClick={() => {
                     sfx.play("click");
                     setActiveTab(tab.id);
@@ -1650,8 +1677,22 @@ export function VendBenchApp() {
               setLocalDisplayName(newName);
               setAuth((prev) => ({ ...prev, displayName: newName }));
             }}
+            onReplayTutorial={() => {
+              setActiveTab("machines");
+              setShowTutorial(true);
+            }}
           />
         )}
+
+        {/* INTERACTIVE UI SPOTLIGHT TUTORIAL */}
+        <TutorialOverlay
+          active={showTutorial && !showReceipt && !showSummary && !hubModal}
+          onSelectTab={(tab) => setActiveTab(tab)}
+          onComplete={() => {
+            setTutorialCompleted(true);
+            setShowTutorial(false);
+          }}
+        />
       </div>
     </div>
   );

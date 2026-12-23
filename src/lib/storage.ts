@@ -11,6 +11,7 @@ const KEYS = {
   pendingSync: "vendbench:pending_sync:v1",
   meta: "vendbench:meta:v1",
   muted: "vendbench:muted:v1",
+  tutorialDone: "vendbench:tutorial_done:v1",
 } as const;
 
 export interface LocalCompletedRun {
@@ -111,6 +112,16 @@ export function getMuteSetting(): boolean {
 export function setMuteSetting(muted: boolean): void {
   if (typeof window === "undefined") return;
   window.localStorage.setItem(KEYS.muted, muted ? "1" : "0");
+}
+
+export function getTutorialCompleted(): boolean {
+  if (typeof window === "undefined") return true;
+  return window.localStorage.getItem(KEYS.tutorialDone) === "1";
+}
+
+export function setTutorialCompleted(done: boolean): void {
+  if (typeof window === "undefined") return;
+  window.localStorage.setItem(KEYS.tutorialDone, done ? "1" : "0");
 }
 
 export function loadActiveSaveLocal(): GameState | null {

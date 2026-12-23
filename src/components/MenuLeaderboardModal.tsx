@@ -47,6 +47,7 @@ interface Props {
   onClose: () => void;
   onStartRun: (mode: GameMode, seed: string, hardMode: boolean, isPractice: boolean) => void;
   onDisplayNameUpdated: (newName: string) => void;
+  onReplayTutorial: () => void;
 }
 
 export function MenuLeaderboardModal({
@@ -60,6 +61,7 @@ export function MenuLeaderboardModal({
   onClose,
   onStartRun,
   onDisplayNameUpdated,
+  onReplayTutorial,
 }: Props) {
   const [section, setSection] = useState<"modes" | "leaderboard" | "profile">(initialSection);
   const [lbScope, setLbScope] = useState<"daily" | "alltime">("daily");
@@ -298,6 +300,26 @@ export function MenuLeaderboardModal({
                 })}
               </div>
             </div>
+
+            {/* Replay Interactive UI Tutorial */}
+            <button
+              type="button"
+              onClick={() => {
+                onClose();
+                onReplayTutorial();
+              }}
+              className="flex min-h-[46px] w-full items-center justify-between rounded-2xl border border-slate-700 bg-[#12151B] px-3.5 py-2.5 text-left transition hover:border-emerald-500/50 active:scale-[0.99]"
+            >
+              <div>
+                <div className="text-xs font-bold text-white">Interactive UI Tutorial</div>
+                <div className="text-[11px] text-slate-400">
+                  Highlight HUD, cabinet slots, tabs & Run Day
+                </div>
+              </div>
+              <span className="rounded-lg bg-emerald-500/15 px-2.5 py-1 font-mono text-[11px] font-bold text-emerald-300">
+                REPLAY ?
+              </span>
+            </button>
           </div>
         )}
 
