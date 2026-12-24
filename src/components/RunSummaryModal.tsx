@@ -130,14 +130,14 @@ export function RunSummaryModal({ state, meta, onPlayAgain, onOpenLeaderboard }:
           <button
             type="button"
             onClick={() => void handleCopyShare()}
-            className="min-h-[46px] rounded-xl border-2 border-[#2D1E17] bg-[#EFE2C6] px-3 py-2 text-xs font-bold text-[#2D1E17] transition active:scale-95"
+            className="min-h-[46px] rounded-xl border-2 border-[#2D1E17] bg-[#FCECD2] px-3 py-2 text-xs font-bold text-[#2D1E17] transition hover:bg-[#F9DFAF] active:scale-95"
           >
             {copied ? "Copied Share Card ✓" : "Copy Share Card"}
           </button>
           <button
             type="button"
             onClick={onOpenLeaderboard}
-            className="min-h-[46px] rounded-xl border-2 border-[#2D1E17] bg-[#EFE2C6] px-3 py-2 text-xs font-bold text-[#2D1E17] transition active:scale-95"
+            className="min-h-[46px] rounded-xl border-2 border-[#2D1E17] bg-[#FCECD2] px-3 py-2 text-xs font-bold text-[#2D1E17] transition hover:bg-[#F9DFAF] active:scale-95"
           >
             Leaderboard
           </button>
@@ -146,7 +146,7 @@ export function RunSummaryModal({ state, meta, onPlayAgain, onOpenLeaderboard }:
         <button
           type="button"
           onClick={onPlayAgain}
-          className="mt-2.5 min-h-[52px] w-full rounded-2xl bg-[#4EAD7B] px-4 py-3 font-mono text-base font-black text-[#2D1E17] transition active:scale-[0.98]"
+          className="mt-2.5 min-h-[52px] w-full rounded-2xl border-2 border-[#2D1E17] bg-[#4EAD7B] px-4 py-3 font-mono text-base font-black text-[#2D1E17] transition hover:bg-[#5FBE8B] active:scale-[0.98]"
         >
           PLAY AGAIN →
         </button>

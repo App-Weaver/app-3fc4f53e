@@ -130,7 +130,7 @@ export function SlotSheet({
                   type="button"
                   onClick={() => onFill(4)}
                   disabled={depotAvail <= 0 || qty >= cap}
-                  className="min-h-[46px] rounded-xl border-2 border-[#2D1E17] bg-[#EFE2C6] px-3 py-2 text-sm font-semibold text-[#2D1E17] transition active:scale-95 disabled:opacity-40"
+                  className="min-h-[46px] rounded-xl border-2 border-[#2D1E17] bg-[#FCECD2] px-3 py-2 text-sm font-semibold text-[#2D1E17] transition hover:bg-[#F9DFAF] active:scale-95 disabled:bg-[#EFE2C6] disabled:opacity-40"
                 >
                   +4 Units
                 </button>
@@ -138,7 +138,7 @@ export function SlotSheet({
                   type="button"
                   onClick={() => onFill("max")}
                   disabled={depotAvail <= 0 || qty >= cap}
-                  className="min-h-[46px] rounded-xl bg-[#4EAD7B] px-3 py-2 text-sm font-bold text-[#2D1E17] transition active:scale-95 disabled:opacity-40"
+                  className="min-h-[46px] rounded-xl border-2 border-[#2D1E17] bg-[#4EAD7B] px-3 py-2 text-sm font-bold text-[#2D1E17] transition hover:bg-[#5FBE8B] active:scale-95 disabled:opacity-40"
                 >
                   Fill Max ({Math.min(cap - qty, depotAvail)})
                 </button>
@@ -162,7 +162,7 @@ export function SlotSheet({
                 <button
                   type="button"
                   onClick={() => onPriceDelta(-PRICE_STEP)}
-                  className="flex h-12 w-20 items-center justify-center rounded-xl border-2 border-[#2D1E17] bg-[#EFE2C6] font-mono text-base font-bold text-[#2D1E17] active:scale-95"
+                  className="flex h-12 w-20 items-center justify-center rounded-xl border-2 border-[#2D1E17] bg-[#FBDCDC] font-mono text-base font-bold text-[#2D1E17] transition hover:bg-[#F7C4C4] active:scale-95"
                 >
                   -$0.25
                 </button>
@@ -181,7 +181,7 @@ export function SlotSheet({
                 <button
                   type="button"
                   onClick={() => onPriceDelta(PRICE_STEP)}
-                  className="flex h-12 w-20 items-center justify-center rounded-xl border-2 border-[#2D1E17] bg-[#EFE2C6] font-mono text-base font-bold text-[#2D1E17] active:scale-95"
+                  className="flex h-12 w-20 items-center justify-center rounded-xl border-2 border-[#2D1E17] bg-[#DFF3E8] font-mono text-base font-bold text-[#2D1E17] transition hover:bg-[#CBEBD9] active:scale-95"
                 >
                   +$0.25
                 </button>
@@ -213,10 +213,12 @@ export function SlotSheet({
                   onClick={() => onSwapSku(item.id)}
                   className={`flex min-h-[76px] flex-col items-center justify-between rounded-xl border-2 p-2 text-center transition active:scale-95 ${
                     isCurrent
-                      ? "border-[#2D1E17] bg-[#DFF3E8]"
+                      ? "border-[#2D1E17] bg-[#EFE2C6] opacity-75"
                       : needsChiller
                         ? "border-[#2D1E17] bg-[#EFE2C6] opacity-45"
-                        : "border-[#2D1E17] bg-[#EFE2C6] hover:bg-[#FCECD2]"
+                        : inDepot > 0
+                          ? "border-[#2D1E17] bg-[#DFF3E8] hover:bg-[#CBEBD9]"
+                          : "border-[#2D1E17] bg-[#FCECD2] hover:bg-[#F9DFAF]"
                   }`}
                 >
                   <ProductSvg skuId={item.id} className="h-8 w-8" />

@@ -199,8 +199,8 @@ export function MenuLeaderboardModal({
               onClick={() => setHardToggle((v) => !v)}
               className={`flex min-h-[54px] w-full items-center justify-between rounded-2xl border-2 p-3 text-left transition active:scale-[0.99] ${
                 hardToggle
-                  ? "border-[#2D1E17] bg-[#FCECD2]"
-                  : "border-[#2D1E17] bg-[#EFE2C6] hover:bg-[#FCECD2]"
+                  ? "border-[#2D1E17] bg-[#F4B942] hover:bg-[#F7C865]"
+                  : "border-[#2D1E17] bg-[#FCECD2] hover:bg-[#F9DFAF]"
               }`}
             >
               <div>
@@ -240,7 +240,7 @@ export function MenuLeaderboardModal({
                   onStartRun("daily", todaySeed, false, practice);
                   onClose();
                 }}
-                className="mt-2.5 min-h-[44px] w-full rounded-xl bg-[#4EAD7B] px-3 py-2 font-mono text-xs font-black text-[#2D1E17] active:scale-95"
+                className="mt-2.5 min-h-[44px] w-full rounded-xl border-2 border-[#2D1E17] bg-[#4EAD7B] px-3 py-2 font-mono text-xs font-black text-[#2D1E17] transition hover:bg-[#5FBE8B] active:scale-95"
               >
                 {currentMode === "daily" && currentSeed === todaySeed
                   ? "RESTART TODAY'S SEED"
@@ -256,7 +256,7 @@ export function MenuLeaderboardModal({
                 onStartRun("freeplay", randSeed, hardToggle, false);
                 onClose();
               }}
-              className="flex min-h-[54px] w-full items-center justify-between rounded-2xl border-2 border-[#2D1E17] bg-[#EFE2C6] p-3 text-left transition hover:bg-[#FCECD2] active:scale-[0.99]"
+              className="flex min-h-[54px] w-full items-center justify-between rounded-2xl border-2 border-[#2D1E17] bg-[#DFF3E8] p-3 text-left transition hover:bg-[#CBEBD9] active:scale-[0.99]"
             >
               <div>
                 <div className="text-sm font-bold text-[#2D1E17]">New Freeplay Run</div>
@@ -288,7 +288,7 @@ export function MenuLeaderboardModal({
                       className={`flex min-h-[46px] items-center justify-between rounded-xl border-2 px-3 py-2 font-mono text-xs transition active:scale-95 ${
                         currentMode === "daily" && currentSeed === dateKey
                           ? "border-[#2D1E17] bg-[#DFF3E8] text-[#2D1E17]"
-                          : "border-[#2D1E17] bg-[#EFE2C6] text-[#6B5549] hover:bg-[#FCECD2]"
+                          : "border-[#2D1E17] bg-[#FCECD2] text-[#2D1E17] hover:bg-[#F9DFAF]"
                       }`}
                     >
                       <span>{idx === 0 ? "Today" : dateKey.slice(5)}</span>
@@ -308,7 +308,7 @@ export function MenuLeaderboardModal({
                 onClose();
                 onReplayTutorial();
               }}
-              className="flex min-h-[46px] w-full items-center justify-between rounded-2xl border-2 border-[#2D1E17] bg-[#EFE2C6] px-3.5 py-2.5 text-left transition hover:bg-[#FCECD2] active:scale-[0.99]"
+              className="flex min-h-[46px] w-full items-center justify-between rounded-2xl border-2 border-[#2D1E17] bg-[#FCECD2] px-3.5 py-2.5 text-left transition hover:bg-[#F9DFAF] active:scale-[0.99]"
             >
               <div>
                 <div className="text-xs font-bold text-[#2D1E17]">Interactive UI Tutorial</div>
@@ -333,7 +333,7 @@ export function MenuLeaderboardModal({
                 className={`min-h-[40px] rounded-xl border-2 font-mono text-xs font-bold ${
                   lbScope === "daily"
                     ? "border-[#2D1E17] bg-[#DFF3E8] text-[#35865B]"
-                    : "border-[#2D1E17] bg-[#EFE2C6] text-[#6B5549]"
+                    : "border-[#2D1E17] bg-[#FCECD2] text-[#6B5549] hover:bg-[#F9DFAF]"
                 }`}
               >
                 Daily ({todaySeed.slice(5)})
@@ -344,7 +344,7 @@ export function MenuLeaderboardModal({
                 className={`min-h-[40px] rounded-xl border-2 font-mono text-xs font-bold ${
                   lbScope === "alltime"
                     ? "border-[#2D1E17] bg-[#DFF3E8] text-[#35865B]"
-                    : "border-[#2D1E17] bg-[#EFE2C6] text-[#6B5549]"
+                    : "border-[#2D1E17] bg-[#FCECD2] text-[#6B5549] hover:bg-[#F9DFAF]"
                 }`}
               >
                 All-Time Best

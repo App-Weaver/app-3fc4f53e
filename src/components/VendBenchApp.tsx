@@ -677,8 +677,8 @@ export function VendBenchApp() {
                 <div className="flex items-start justify-between gap-2">
                   <div>
                     <div className="flex items-center gap-2">
-                      <span className="font-mono text-xl font-black tracking-tight text-[#2D1E17] tabular-nums">
-                        DAY {state.day}
+                      <span className="inline-flex items-baseline gap-1.5 font-mono text-xl font-black tracking-tight text-[#2D1E17] tabular-nums">
+                        <span>DAY {state.day}</span>
                         <span className="text-sm font-bold text-[#9C8677]">/30</span>
                       </span>
                       <span
@@ -793,7 +793,13 @@ export function VendBenchApp() {
                           key={opt.id}
                           type="button"
                           onClick={() => applyAction(resolveEventOption(state, opt.id))}
-                          className="cozy-btn flex min-h-[48px] w-full items-center justify-between rounded-2xl bg-[#FFF9EE] px-3 py-2 text-left text-[#2D1E17]"
+                          className={`cozy-btn flex min-h-[48px] w-full items-center justify-between rounded-2xl px-3 py-2 text-left text-[#2D1E17] ${
+                            opt.cashDelta && opt.cashDelta > 0
+                              ? "bg-[#DFF3E8] hover:bg-[#CBEBD9]"
+                              : opt.cashDelta && opt.cashDelta < 0
+                                ? "bg-[#FBDCDC] hover:bg-[#F7C4C4]"
+                                : "bg-[#F4B942] hover:bg-[#F7C865]"
+                          }`}
                         >
                           <div>
                             <div className="text-xs font-black">{opt.label}</div>
@@ -839,7 +845,7 @@ export function VendBenchApp() {
                     <button
                       type="button"
                       onClick={() => applyAction(repairCompressor(state, bm.locationId, "diy"))}
-                      className="cozy-btn min-h-[44px] rounded-xl bg-[#FFF9EE] font-mono text-xs font-black text-[#2D1E17]"
+                      className="cozy-btn min-h-[44px] rounded-xl bg-[#F4B942] font-mono text-xs font-black text-[#2D1E17] hover:bg-[#F7C865]"
                     >
                       DIY Repair (60m)
                     </button>
@@ -1302,7 +1308,7 @@ export function VendBenchApp() {
                                 setOrderingWholesaler(ws.id);
                                 setCart({});
                               }}
-                              className="flex min-h-[44px] w-full items-center justify-center gap-2 rounded-xl bg-[#4EAD7B] px-4 py-2.5 font-mono text-xs font-black text-[#2D1E17] transition hover:bg-[#5FBE8B] active:scale-[0.98]"
+                              className="flex min-h-[44px] w-full items-center justify-center gap-2 rounded-xl border-2 border-[#2D1E17] bg-[#4EAD7B] px-4 py-2.5 font-mono text-xs font-black text-[#2D1E17] transition hover:bg-[#5FBE8B] active:scale-[0.98]"
                             >
                               <span>Place order</span>
                               <span className="rounded-md bg-[#2D1E17]/10 px-1.5 py-0.5 text-[10px]">
@@ -1313,7 +1319,7 @@ export function VendBenchApp() {
                             <button
                               type="button"
                               onClick={() => applyAction(unlockWholesaler(state, ws.id))}
-                              className="flex min-h-[44px] w-full items-center justify-center gap-2 rounded-xl bg-[#F4B942] px-4 py-2.5 font-mono text-xs font-black text-[#2D1E17] transition hover:bg-[#F7C865] active:scale-[0.98]"
+                              className="flex min-h-[44px] w-full items-center justify-center gap-2 rounded-xl border-2 border-[#2D1E17] bg-[#F4B942] px-4 py-2.5 font-mono text-xs font-black text-[#2D1E17] transition hover:bg-[#F7C865] active:scale-[0.98]"
                             >
                               <span>Unlock Vendor</span>
                               <span className="rounded-md bg-[#2D1E17]/10 px-1.5 py-0.5 text-[10px]">
@@ -1382,7 +1388,7 @@ export function VendBenchApp() {
                                   sfx.play("click");
                                   setCart((c) => ({ ...c, [sku.id]: 0 }));
                                 }}
-                                className="rounded-lg bg-[#EFE2C6] px-2 py-1 font-mono text-xs font-bold text-[#35865B] transition active:scale-95"
+                                className="rounded-lg border-2 border-[#2D1E17] bg-[#FBDCDC] px-2 py-1 font-mono text-xs font-bold text-[#DF4B4B] transition hover:bg-[#F7C4C4] active:scale-95"
                               >
                                 ×{inCart} ✕
                               </button>
@@ -1400,8 +1406,8 @@ export function VendBenchApp() {
                                 }}
                                 className={`min-h-[40px] rounded-xl border-2 font-mono text-xs font-bold transition active:scale-95 ${
                                   orderingWholesaler === "bulkbox" && qty === 24
-                                    ? "border-[#2D1E17] bg-[#DFF3E8] text-[#35865B]"
-                                    : "border-[#2D1E17] bg-[#EFE2C6] text-[#2D1E17]"
+                                    ? "border-[#2D1E17] bg-[#4EAD7B] text-[#2D1E17] hover:bg-[#5FBE8B]"
+                                    : "border-[#2D1E17] bg-[#FCECD2] text-[#2D1E17] hover:bg-[#F9DFAF]"
                                 }`}
                               >
                                 +{qty}
@@ -1445,7 +1451,7 @@ export function VendBenchApp() {
                       <button
                         type="button"
                         onClick={() => setCart({})}
-                        className="min-h-[44px] rounded-xl border-2 border-[#2D1E17] bg-[#EFE2C6] px-3 font-mono text-xs font-bold text-[#6B5549] transition active:scale-95"
+                        className="min-h-[44px] rounded-xl border-2 border-[#2D1E17] bg-[#FBDCDC] px-3 font-mono text-xs font-bold text-[#DF4B4B] transition hover:bg-[#F7C4C4] active:scale-95"
                       >
                         Clear
                       </button>
@@ -1459,7 +1465,7 @@ export function VendBenchApp() {
                             setOrderingWholesaler(null);
                           }
                         }}
-                        className="min-h-[44px] flex-1 rounded-xl bg-[#4EAD7B] font-mono text-xs font-black text-[#2D1E17] transition hover:bg-[#5FBE8B] active:scale-95"
+                        className="min-h-[44px] flex-1 rounded-xl border-2 border-[#2D1E17] bg-[#4EAD7B] font-mono text-xs font-black text-[#2D1E17] transition hover:bg-[#5FBE8B] active:scale-95"
                       >
                         CONFIRM ORDER ({ACTION_COSTS.placeOrder}m)
                       </button>
@@ -1511,8 +1517,10 @@ export function VendBenchApp() {
                         }
                         className={`flex min-h-[86px] flex-col justify-between rounded-xl border-2 p-2.5 text-left transition active:scale-95 ${
                           owned
-                            ? "border-[#2D1E17] bg-[#DFF3E8]"
-                            : "border-[#2D1E17] bg-[#EFE2C6] hover:bg-[#FCECD2]"
+                            ? "border-[#2D1E17] bg-[#EFE2C6] opacity-75"
+                            : state.cash >= u.cost
+                              ? "border-[#2D1E17] bg-[#DFF3E8] hover:bg-[#CBEBD9]"
+                              : "border-[#2D1E17] bg-[#FCECD2] hover:bg-[#F9DFAF]"
                         }`}
                       >
                         <div>
@@ -1549,9 +1557,11 @@ export function VendBenchApp() {
                         disabled={owned || Boolean(missingReq)}
                         onClick={() => applyAction(buyGlobalUpgrade(state, u.id))}
                         className={`flex min-h-[54px] w-full items-center justify-between rounded-xl border-2 px-3 py-2 text-left transition active:scale-[0.98] ${
-                          owned
-                            ? "border-[#2D1E17] bg-[#DFF3E8]"
-                            : "border-[#2D1E17] bg-[#EFE2C6] hover:bg-[#FCECD2] disabled:opacity-45"
+                          owned || missingReq
+                            ? "border-[#2D1E17] bg-[#EFE2C6] disabled:opacity-55"
+                            : state.cash >= u.cost
+                              ? "border-[#2D1E17] bg-[#DFF3E8] hover:bg-[#CBEBD9]"
+                              : "border-[#2D1E17] bg-[#FCECD2] hover:bg-[#F9DFAF]"
                         }`}
                       >
                         <div>
@@ -1593,7 +1603,11 @@ export function VendBenchApp() {
                           setActiveView("stock");
                         }
                       }}
-                      className="flex min-h-[68px] w-full items-center justify-between rounded-xl border-2 border-[#2D1E17] bg-[#EFE2C6] p-3 text-left transition hover:bg-[#FCECD2] active:scale-[0.98]"
+                      className={`flex min-h-[68px] w-full items-center justify-between rounded-xl border-2 border-[#2D1E17] p-3 text-left transition active:scale-[0.98] ${
+                        state.cash >= loc.unlockCost && state.timeLeft >= loc.unlockTime
+                          ? "bg-[#DFF3E8] hover:bg-[#CBEBD9]"
+                          : "bg-[#FCECD2] hover:bg-[#F9DFAF]"
+                      }`}
                     >
                       <div>
                         <div className="text-xs font-bold text-[#2D1E17]">{loc.name}</div>
@@ -1662,7 +1676,11 @@ export function VendBenchApp() {
                       onClick={() =>
                         applyAction(launchPromo(state, ch.id, selectedMachine.locationId))
                       }
-                      className="flex min-h-[54px] w-full items-center justify-between rounded-xl border-2 border-[#2D1E17] bg-[#EFE2C6] px-3 py-2 text-left transition hover:bg-[#FCECD2] active:scale-[0.98]"
+                      className={`flex min-h-[54px] w-full items-center justify-between rounded-xl border-2 border-[#2D1E17] px-3 py-2 text-left transition active:scale-[0.98] ${
+                        state.cash >= ch.cost && state.timeLeft >= ch.timeCost
+                          ? "bg-[#DFF3E8] hover:bg-[#CBEBD9]"
+                          : "bg-[#FCECD2] hover:bg-[#F9DFAF]"
+                      }`}
                     >
                       <div>
                         <div className="text-xs font-bold text-[#2D1E17]">{ch.name}</div>
