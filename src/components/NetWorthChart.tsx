@@ -9,9 +9,9 @@ interface Props {
 }
 
 const RIVAL_COZY_COLORS: Record<RivalId, string> = {
-  safebot: "#4DA6B8",
-  promogoblin: "#F0A23A",
-  frontier: "#9B6B9E",
+  safebot: "#3898B8",
+  promogoblin: "#E5B33C",
+  frontier: "#7C6BA8",
 };
 
 export function NetWorthChart({ playerHistory, rivals, height = 172 }: Props) {
@@ -51,18 +51,18 @@ export function NetWorthChart({ playerHistory, rivals, height = 172 }: Props) {
   return (
     <div className="cozy-card rounded-2xl p-3">
       <div className="mb-2 flex flex-wrap items-center justify-between gap-2 text-[11px]">
-        <span className="font-bold uppercase tracking-wider text-[#6B5549]">
+        <span className="font-bold uppercase tracking-wider text-[#4A5D73]">
           Net Worth vs AI Ghosts
         </span>
         <div className="flex flex-wrap items-center gap-2.5">
-          <span className="flex items-center gap-1 font-bold text-[#2D1E17]">
-            <span className="inline-block h-2.5 w-2.5 rounded-full border border-[#2D1E17] bg-[#4EAD7B]" />
+          <span className="flex items-center gap-1 font-bold text-[#182433]">
+            <span className="inline-block h-2.5 w-2.5 rounded-full border border-[#182433] bg-[#3AA886]" />
             You
           </span>
           {rivals.map((r) => (
-            <span key={r.id} className="flex items-center gap-1 font-medium text-[#6B5549]">
+            <span key={r.id} className="flex items-center gap-1 font-medium text-[#4A5D73]">
               <span
-                className="inline-block h-2.5 w-2.5 rounded-full border border-[#2D1E17]"
+                className="inline-block h-2.5 w-2.5 rounded-full border border-[#182433]"
                 style={{ backgroundColor: RIVAL_COZY_COLORS[r.id] }}
               />
               {r.name.split("-")[0]}
@@ -93,7 +93,7 @@ export function NetWorthChart({ playerHistory, rivals, height = 172 }: Props) {
                 x={padL - 6}
                 y={y + 3}
                 textAnchor="end"
-                fill="#6B5549"
+                fill="#4A5D73"
                 fontSize="9"
                 className="font-mono font-semibold"
               >
@@ -122,7 +122,7 @@ export function NetWorthChart({ playerHistory, rivals, height = 172 }: Props) {
         <path
           d={toPath(playerHistory)}
           fill="none"
-          stroke="#4EAD7B"
+          stroke="#3AA886"
           strokeWidth="3.2"
           strokeLinecap="round"
           strokeLinejoin="round"
@@ -133,8 +133,8 @@ export function NetWorthChart({ playerHistory, rivals, height = 172 }: Props) {
             cx={xFor(playerHistory[playerHistory.length - 1]!.day)}
             cy={yFor(playerHistory[playerHistory.length - 1]!.netWorth)}
             r="4.2"
-            fill="#4EAD7B"
-            stroke="#2D1E17"
+            fill="#3AA886"
+            stroke="#182433"
             strokeWidth="2"
           />
         )}
@@ -146,7 +146,7 @@ export function NetWorthChart({ playerHistory, rivals, height = 172 }: Props) {
             x={xFor(d)}
             y={height - 6}
             textAnchor={i === 0 ? "start" : i === 2 ? "end" : "middle"}
-            fill="#6B5549"
+            fill="#4A5D73"
             fontSize="9"
             className="font-mono font-semibold"
           >

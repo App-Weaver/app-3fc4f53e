@@ -2,31 +2,31 @@
 
 :root {
   /* Base Surfaces */
-  --bg-canvas: #E5D5B8;          /* Warm toasted oat canvas for strong card contrast */
-  --bg-surface: #FFF9EE;         /* Elevated cream card / panel */
-  --bg-surface-alt: #EFE2C6;     /* Recessed warm almond / secondary surface */
-  --bg-surface-tinted: #E4F1EC;  /* Soft cool-mint interior wash for display/glass panels */
+  --bg-canvas: #CBD7E6;          /* Cool misty slate-blue canvas for strong card contrast */
+  --bg-surface: #F6FAFD;         /* Elevated ice-frost card / panel */
+  --bg-surface-alt: #DDE7F2;     /* Recessed powder-blue / secondary surface */
+  --bg-surface-tinted: #D8EEF2;  /* Cool glacier-aqua interior wash for display/glass panels */
 
   /* Ink & Borders */
-  --ink-primary: #2D1E17;        /* Deep espresso (primary text, borders, strokes) */
-  --ink-secondary: #6B5549;      /* Roasted cocoa (secondary labels, captions) */
-  --ink-muted: #9C8677;          /* Warm taupe (disabled text, subtle rules) */
+  --ink-primary: #182433;        /* Deep midnight navy-slate (primary text, borders, strokes) */
+  --ink-secondary: #4A5D73;      /* Cool steel slate (secondary labels, captions) */
+  --ink-muted: #7D90A6;          /* Cool pewter blue-gray (disabled text, subtle rules) */
 
   /* Brand & Playful Accents (Color-Blocked) */
-  --accent-primary: #E85D4A;     /* Retro coral / cherry terracotta */
-  --accent-secondary: #F4B942;   /* Warm marigold / honey yellow */
-  --accent-teal: #4DA6B8;        /* Vintage sky teal */
-  --accent-plum: #9B6B9E;        /* Muted berry plum */
+  --accent-primary: #3B82C4;     /* Cool cerulean cobalt */
+  --accent-secondary: #EBC351;   /* Cool lemon-gold yellow */
+  --accent-teal: #3898B8;        /* Ocean cyan-teal */
+  --accent-plum: #7C6BA8;        /* Cool lavender-indigo */
 
   /* Semantic Status */
-  --status-positive: #4EAD7B;    /* Mint leaf green */
-  --status-positive-bg: #DFF3E8;
-  --status-warning: #F0A23A;     /* Apricot amber */
-  --status-warning-bg: #FCECD2;
-  --status-danger: #DF4B4B;      /* Warm vermilion */
-  --status-danger-bg: #FBDCDC;
-  --status-info: #4DA6B8;
-  --status-info-bg: #DDF0F4;
+  --status-positive: #3AA886;    /* Cool seafoam emerald */
+  --status-positive-bg: #D5F2EA;
+  --status-warning: #E5B33C;     /* Cool butter-gold */
+  --status-warning-bg: #F7F0CE;
+  --status-danger: #D64560;      /* Cool crimson-rose */
+  --status-danger-bg: #FADCE3;
+  --status-info: #3898B8;
+  --status-info-bg: #D4ECF5;
 
   /* Structure & Depth */
   --border-ink: 2px solid var(--ink-primary);
@@ -34,7 +34,7 @@
   --shadow-sm: none;
   --shadow-md: none;
   --shadow-lg: none;
-  --shadow-inset: inset 0 2px 0 rgba(45, 30, 23, 0.12);
+  --shadow-inset: inset 0 2px 0 rgba(24, 36, 51, 0.12);
 
   /* Corner Radii */
   --radius-sm: 10px;
@@ -127,8 +127,8 @@ body {
   pointer-events: none;
   background: linear-gradient(
     125deg,
-    rgba(255, 249, 238, 0.45) 0%,
-    rgba(255, 249, 238, 0.12) 26%,
+    rgba(246, 250, 253, 0.45) 0%,
+    rgba(246, 250, 253, 0.12) 26%,
     transparent 27%,
     transparent 100%
   );
@@ -139,8 +139,8 @@ body {
   position: relative;
   background-color: var(--bg-surface);
   background-image:
-    radial-gradient(circle at 8px 0, transparent 5px, #FFF9EE 5.5px),
-    radial-gradient(circle at 8px 100%, transparent 5px, #FFF9EE 5.5px);
+    radial-gradient(circle at 8px 0, transparent 5px, #F6FAFD 5.5px),
+    radial-gradient(circle at 8px 100%, transparent 5px, #F6FAFD 5.5px);
   background-size: 16px 51%;
   background-position: top left, bottom left;
   background-repeat: repeat-x;

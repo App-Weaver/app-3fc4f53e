@@ -23,7 +23,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#E5D5B8",
+  themeColor: "#CBD7E6",
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",
@@ -35,7 +35,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="en"
       className={`${nunito.variable} h-full antialiased`}
     >
-      <body className="flex min-h-full flex-col bg-[#E5D5B8] font-sans text-[#2D1E17]">
+      <body className="flex min-h-full flex-col bg-[#CBD7E6] font-sans text-[#182433]">
         {children}
         <UpdateNotice />
         <Analytics />
