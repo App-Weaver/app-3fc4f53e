@@ -141,7 +141,7 @@ export function ThermalReceiptModal({
           <button
             type="button"
             onClick={onContinue}
-            className="mt-4 min-h-[48px] w-full rounded-xl bg-[#FFF9EE] px-4 py-3 font-mono text-sm font-bold text-[#FFF9EE] shadow transition active:scale-[0.98]"
+            className="cozy-btn mt-4 min-h-[48px] w-full rounded-xl bg-[#E85D4A] px-4 py-3 font-mono text-sm font-black text-[#FFF9EE] hover:bg-[#EE6D5B]"
           >
             {isBankrupt
               ? "VIEW BANKRUPTCY REPORT"

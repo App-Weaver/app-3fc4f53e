@@ -1,17 +1,13 @@
 import { Analytics } from "@vercel/analytics/next";
 import type { Metadata, Viewport } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Nunito } from "next/font/google";
 import { UpdateNotice } from "@/components/update-notice";
 import "./globals.css";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+const nunito = Nunito({
+  variable: "--font-rounded-sans",
   subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
+  weight: ["500", "600", "700", "800", "900"],
 });
 
 export const metadata: Metadata = {
@@ -27,7 +23,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#F8F0DF",
+  themeColor: "#E5D5B8",
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",
@@ -37,9 +33,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
+      className={`${nunito.variable} h-full antialiased`}
     >
-      <body className="flex min-h-full flex-col bg-[#F8F0DF] text-[#2D1E17]">
+      <body className="flex min-h-full flex-col bg-[#E5D5B8] font-sans text-[#2D1E17]">
         {children}
         <UpdateNotice />
         <Analytics />

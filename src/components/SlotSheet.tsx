@@ -216,7 +216,7 @@ export function SlotSheet({
                       ? "border-[#2D1E17] bg-[#DFF3E8]"
                       : needsChiller
                         ? "border-[#2D1E17] bg-[#EFE2C6] opacity-45"
-                        : "border-[#2D1E17] bg-[#FFF9EE] hover:border-[#2D1E17]"
+                        : "border-[#2D1E17] bg-[#EFE2C6] hover:bg-[#FCECD2]"
                   }`}
                 >
                   <ProductSvg skuId={item.id} className="h-8 w-8" />

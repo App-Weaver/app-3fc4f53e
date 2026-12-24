@@ -525,9 +525,9 @@ export function VendBenchApp() {
   };
 
   return (
-    <div className="flex min-h-dvh w-full justify-center bg-[#EFE2C6] text-[#2D1E17]">
+    <div className="flex min-h-dvh w-full justify-center bg-[#D8C3A0] text-[#2D1E17]">
       <div
-        className={`relative flex min-h-dvh w-full max-w-[480px] flex-col bg-[#F8F0DF] sm:border-x-2 sm:border-[#2D1E17] ${
+        className={`relative flex min-h-dvh w-full max-w-[480px] flex-col bg-[#E5D5B8] sm:border-x-2 sm:border-[#2D1E17] ${
           shakeFrame ? "animate-micro-shake" : ""
         }`}
       >
@@ -564,7 +564,7 @@ export function VendBenchApp() {
                 data-tour="header-ledger"
                 onClick={() => openView(activeView === "ledger" ? "day" : "ledger")}
                 className={`cozy-btn flex min-h-[40px] items-center gap-1.5 rounded-xl px-2.5 font-mono text-xs font-black text-[#2D1E17] ${
-                  activeView === "ledger" ? "bg-[#F4B942]" : "bg-[#FFF9EE]"
+                  activeView === "ledger" ? "bg-[#F4B942]" : "bg-[#EFE2C6] hover:bg-[#FCECD2]"
                 }`}
                 aria-label="Open Ledger and AI Ghost Rivals"
               >
@@ -574,7 +574,7 @@ export function VendBenchApp() {
               <button
                 type="button"
                 onClick={toggleMute}
-                className="cozy-btn flex h-10 w-10 items-center justify-center rounded-xl bg-[#FFF9EE] text-sm"
+                className="cozy-btn flex h-10 w-10 items-center justify-center rounded-xl bg-[#EFE2C6] text-sm hover:bg-[#FCECD2]"
                 aria-label={muted ? "Unmute audio" : "Mute audio"}
               >
                 {muted ? "🔇" : "🔊"}
@@ -597,7 +597,7 @@ export function VendBenchApp() {
                   sfx.play("click");
                   setHubModal("modes");
                 }}
-                className="cozy-btn flex h-10 w-10 items-center justify-center rounded-xl bg-[#FFF9EE] font-mono text-xs font-black text-[#2D1E17]"
+                className="cozy-btn flex h-10 w-10 items-center justify-center rounded-xl bg-[#EFE2C6] font-mono text-xs font-black text-[#2D1E17] hover:bg-[#FCECD2]"
                 aria-label="Open modes, rankings, and handle hub"
               >
                 ☰
@@ -1512,7 +1512,7 @@ export function VendBenchApp() {
                         className={`flex min-h-[86px] flex-col justify-between rounded-xl border-2 p-2.5 text-left transition active:scale-95 ${
                           owned
                             ? "border-[#2D1E17] bg-[#DFF3E8]"
-                            : "border-[#2D1E17] bg-[#FFF9EE]"
+                            : "border-[#2D1E17] bg-[#EFE2C6] hover:bg-[#FCECD2]"
                         }`}
                       >
                         <div>
@@ -1551,7 +1551,7 @@ export function VendBenchApp() {
                         className={`flex min-h-[54px] w-full items-center justify-between rounded-xl border-2 px-3 py-2 text-left transition active:scale-[0.98] ${
                           owned
                             ? "border-[#2D1E17] bg-[#DFF3E8]"
-                            : "border-[#2D1E17] bg-[#FFF9EE] disabled:opacity-45"
+                            : "border-[#2D1E17] bg-[#EFE2C6] hover:bg-[#FCECD2] disabled:opacity-45"
                         }`}
                       >
                         <div>
@@ -1593,7 +1593,7 @@ export function VendBenchApp() {
                           setActiveView("stock");
                         }
                       }}
-                      className="flex min-h-[68px] w-full items-center justify-between rounded-xl border-2 border-[#2D1E17] bg-[#FFF9EE] p-3 text-left transition hover:border-[#2D1E17] active:scale-[0.98]"
+                      className="flex min-h-[68px] w-full items-center justify-between rounded-xl border-2 border-[#2D1E17] bg-[#EFE2C6] p-3 text-left transition hover:bg-[#FCECD2] active:scale-[0.98]"
                     >
                       <div>
                         <div className="text-xs font-bold text-[#2D1E17]">{loc.name}</div>
@@ -1662,7 +1662,7 @@ export function VendBenchApp() {
                       onClick={() =>
                         applyAction(launchPromo(state, ch.id, selectedMachine.locationId))
                       }
-                      className="flex min-h-[54px] w-full items-center justify-between rounded-xl border-2 border-[#2D1E17] bg-[#FFF9EE] px-3 py-2 text-left transition hover:border-[#2D1E17] active:scale-[0.98]"
+                      className="flex min-h-[54px] w-full items-center justify-between rounded-xl border-2 border-[#2D1E17] bg-[#EFE2C6] px-3 py-2 text-left transition hover:bg-[#FCECD2] active:scale-[0.98]"
                     >
                       <div>
                         <div className="text-xs font-bold text-[#2D1E17]">{ch.name}</div>

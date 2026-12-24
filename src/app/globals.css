@@ -2,7 +2,7 @@
 
 :root {
   /* Base Surfaces */
-  --bg-canvas: #F8F0DF;          /* Warm buttercream canvas */
+  --bg-canvas: #E5D5B8;          /* Warm toasted oat canvas for strong card contrast */
   --bg-surface: #FFF9EE;         /* Elevated cream card / panel */
   --bg-surface-alt: #EFE2C6;     /* Recessed warm almond / secondary surface */
   --bg-surface-tinted: #E4F1EC;  /* Soft cool-mint interior wash for display/glass panels */
@@ -52,13 +52,14 @@
   --color-background: var(--bg-canvas);
   --color-foreground: var(--ink-primary);
   --color-primary: var(--accent-primary);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-rounded-sans), ui-rounded, "SF Pro Rounded", "Hiragino Maru Gothic ProN", system-ui, sans-serif;
+  --font-mono: var(--font-rounded-sans), ui-rounded, "SF Pro Rounded", "Hiragino Maru Gothic ProN", system-ui, sans-serif;
 }
 
 body {
   background: var(--bg-canvas);
   color: var(--ink-primary);
+  font-family: var(--font-rounded-sans), ui-rounded, "SF Pro Rounded", "Hiragino Maru Gothic ProN", system-ui, sans-serif;
   overscroll-behavior-y: contain;
   -webkit-tap-highlight-color: transparent;
 }
