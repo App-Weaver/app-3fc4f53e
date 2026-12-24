@@ -1518,14 +1518,12 @@ export function VendBenchApp() {
                         className={`flex min-h-[86px] flex-col justify-between rounded-xl border-2 p-2.5 text-left transition active:scale-95 ${
                           owned
                             ? "border-[#2D1E17] bg-[#EFE2C6] opacity-75"
-                            : state.cash >= u.cost
-                              ? "border-[#2D1E17] bg-[#DFF3E8] hover:bg-[#CBEBD9]"
-                              : "border-[#2D1E17] bg-[#FCECD2] hover:bg-[#F9DFAF]"
+                            : "border-[#2D1E17] bg-[#F4B942] hover:bg-[#F7C865]"
                         }`}
                       >
                         <div>
                           <div className="text-xs font-bold text-[#2D1E17]">{u.name}</div>
-                          <div className="mt-0.5 text-[10px] leading-snug text-[#6B5549]">
+                          <div className="mt-0.5 text-[10px] leading-snug text-[#2D1E17]/80">
                             {u.shortDesc}
                           </div>
                         </div>
@@ -1533,7 +1531,7 @@ export function VendBenchApp() {
                           {owned ? (
                             <span className="text-[#35865B]">INSTALLED ✓</span>
                           ) : (
-                            <span className="text-[#C67B1B]">${u.cost}</span>
+                            <span className="text-[#2D1E17]">${u.cost}</span>
                           )}
                         </div>
                       </button>
@@ -1559,20 +1557,18 @@ export function VendBenchApp() {
                         className={`flex min-h-[54px] w-full items-center justify-between rounded-xl border-2 px-3 py-2 text-left transition active:scale-[0.98] ${
                           owned || missingReq
                             ? "border-[#2D1E17] bg-[#EFE2C6] disabled:opacity-55"
-                            : state.cash >= u.cost
-                              ? "border-[#2D1E17] bg-[#DFF3E8] hover:bg-[#CBEBD9]"
-                              : "border-[#2D1E17] bg-[#FCECD2] hover:bg-[#F9DFAF]"
+                            : "border-[#2D1E17] bg-[#F4B942] hover:bg-[#F7C865]"
                         }`}
                       >
                         <div>
                           <div className="text-xs font-bold text-[#2D1E17]">{u.name}</div>
-                          <div className="text-[11px] text-[#6B5549]">{u.shortDesc}</div>
+                          <div className="text-[11px] text-[#2D1E17]/80">{u.shortDesc}</div>
                         </div>
                         <span className="font-mono text-xs font-black">
                           {owned ? (
                             <span className="text-[#35865B]">OWNED ✓</span>
                           ) : (
-                            <span className="text-[#C67B1B]">${u.cost}</span>
+                            <span className="text-[#2D1E17]">${u.cost}</span>
                           )}
                         </span>
                       </button>
@@ -1603,22 +1599,18 @@ export function VendBenchApp() {
                           setActiveView("stock");
                         }
                       }}
-                      className={`flex min-h-[68px] w-full items-center justify-between rounded-xl border-2 border-[#2D1E17] p-3 text-left transition active:scale-[0.98] ${
-                        state.cash >= loc.unlockCost && state.timeLeft >= loc.unlockTime
-                          ? "bg-[#DFF3E8] hover:bg-[#CBEBD9]"
-                          : "bg-[#FCECD2] hover:bg-[#F9DFAF]"
-                      }`}
+                      className="flex min-h-[68px] w-full items-center justify-between rounded-xl border-2 border-[#2D1E17] bg-[#F4B942] p-3 text-left transition hover:bg-[#F7C865] active:scale-[0.98]"
                     >
                       <div>
                         <div className="text-xs font-bold text-[#2D1E17]">{loc.name}</div>
-                        <div className="text-[11px] text-[#6B5549]">{loc.tagline}</div>
-                        <div className="mt-0.5 font-mono text-[10px] text-[#6B5549]">
+                        <div className="text-[11px] text-[#2D1E17]/80">{loc.tagline}</div>
+                        <div className="mt-0.5 font-mono text-[10px] text-[#2D1E17]/80">
                           {loc.baseVisitors} visitors/d • Rent ${loc.rent}/d
                         </div>
                       </div>
                       <div className="text-right font-mono text-xs font-black">
-                        <div className="text-[#35865B]">${loc.unlockCost}</div>
-                        <div className="text-[10px] text-[#6B5549]">{loc.unlockTime}m</div>
+                        <div className="text-[#2D1E17]">${loc.unlockCost}</div>
+                        <div className="text-[10px] text-[#2D1E17]/80">{loc.unlockTime}m</div>
                       </div>
                     </button>
                   ))}
