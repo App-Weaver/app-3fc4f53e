@@ -547,7 +547,7 @@ export function VendBenchApp() {
                 </span>
               </button>
               <div
-                className={`rounded-xl border-2 border-[#2D1E17] px-2.5 py-1 font-mono text-xs font-black tabular-nums shadow-[0_2px_0_#2D1E17] ${
+                className={`rounded-xl border-2 border-[#2D1E17] px-2.5 py-1 font-mono text-xs font-black tabular-nums ${
                   state.cash < 0
                     ? "bg-[#FBDCDC] text-[#DF4B4B]"
                     : "bg-[#DFF3E8] text-[#2D1E17]"
@@ -608,7 +608,7 @@ export function VendBenchApp() {
 
         {/* Local Midnight Rollover Banner */}
         {midnightRolloverSeed && (
-          <div className="mx-3 mt-2.5 flex items-center justify-between gap-2 rounded-2xl border-2 border-[#2D1E17] bg-[#DFF3E8] px-3 py-2 text-xs shadow-[0_2px_0_#2D1E17]">
+          <div className="mx-3 mt-2.5 flex items-center justify-between gap-2 rounded-2xl border-2 border-[#2D1E17] bg-[#DFF3E8] px-3 py-2 text-xs">
             <span className="font-bold text-[#2D1E17]">
               New Daily Benchmark ({midnightRolloverSeed}) is live!
             </span>
@@ -769,7 +769,7 @@ export function VendBenchApp() {
               {state.activeEvent && (
                 <section
                   data-tour="day-event"
-                  className={`rounded-[20px] border-2 border-[#2D1E17] p-3.5 shadow-[0_3px_0_#2D1E17] transition ${
+                  className={`rounded-[20px] border-2 border-[#2D1E17] p-3.5 transition ${
                     state.activeEvent.resolved ? "bg-[#DFF3E8]" : "bg-[#FCECD2]"
                   }`}
                 >
@@ -830,7 +830,7 @@ export function VendBenchApp() {
               {brokenMachines.map((bm) => (
                 <div
                   key={bm.locationId}
-                  className="rounded-[20px] border-2 border-[#2D1E17] bg-[#FBDCDC] p-3.5 shadow-[0_3px_0_#2D1E17]"
+                  className="rounded-[20px] border-2 border-[#2D1E17] bg-[#FBDCDC] p-3.5"
                 >
                   <div className="text-xs font-black text-[#2D1E17]">
                     ⚠ {LOCATIONS[bm.locationId].name} Compressor Fault (-40% Cold sales)
@@ -1053,7 +1053,7 @@ export function VendBenchApp() {
               )}
 
               {/* Interactive Glass-Front Cabinet */}
-              <section className="rounded-[24px] border-[2.5px] border-[#2D1E17] bg-[#E85D4A] p-3 shadow-[0_4px_0_#2D1E17]">
+              <section className="rounded-[24px] border-[2.5px] border-[#2D1E17] bg-[#E85D4A] p-3">
                 <div className="mb-2.5 flex items-center justify-between px-1">
                   <div className="flex items-center gap-2">
                     <span className="h-3 w-3 rounded-full border-2 border-[#2D1E17] bg-[#4EAD7B]" />
@@ -1302,7 +1302,7 @@ export function VendBenchApp() {
                                 setOrderingWholesaler(ws.id);
                                 setCart({});
                               }}
-                              className="flex min-h-[44px] w-full items-center justify-center gap-2 rounded-xl bg-[#4EAD7B] px-4 py-2.5 font-mono text-xs font-black text-[#2D1E17] shadow-[0_2px_0_#2D1E17] transition hover:bg-[#5FBE8B] active:scale-[0.98]"
+                              className="flex min-h-[44px] w-full items-center justify-center gap-2 rounded-xl bg-[#4EAD7B] px-4 py-2.5 font-mono text-xs font-black text-[#2D1E17] transition hover:bg-[#5FBE8B] active:scale-[0.98]"
                             >
                               <span>Place order</span>
                               <span className="rounded-md bg-[#2D1E17]/10 px-1.5 py-0.5 text-[10px]">
@@ -1419,7 +1419,7 @@ export function VendBenchApp() {
               {/* Sticky Order Cart Drawer */}
               {orderingWholesaler && cartSummary.units > 0 && (
                 <div className="fixed right-0 bottom-[calc(0.75rem+env(safe-area-inset-bottom))] left-0 z-30 mx-auto max-w-[480px] px-3">
-                  <div className="animate-view-in rounded-2xl border-2 border-[#2D1E17] bg-[#FFF9EE]/95 p-3 shadow-[0_4px_0_#2D1E17] backdrop-blur-md">
+                  <div className="animate-view-in rounded-2xl border-2 border-[#2D1E17] bg-[#FFF9EE]/95 p-3 backdrop-blur-md">
                     <div className="flex items-center justify-between font-mono text-xs tabular-nums">
                       <span className="text-[#6B5549]">
                         Cart: <strong className="text-[#2D1E17]">{cartSummary.units}u</strong> (fee $
@@ -1826,7 +1826,7 @@ export function VendBenchApp() {
         {/* TOAST BANNER */}
         {toast && (
           <div className="pointer-events-none fixed top-16 right-0 left-0 z-40 mx-auto flex max-w-[440px] justify-center px-4">
-            <div className="animate-notice-in rounded-full border-2 border-[#2D1E17] bg-[#FFF9EE]/95 px-4 py-2 font-mono text-xs font-semibold text-[#2D1E17] shadow-[0_4px_0_#2D1E17]">
+            <div className="animate-notice-in rounded-full border-2 border-[#2D1E17] bg-[#FFF9EE]/95 px-4 py-2 font-mono text-xs font-semibold text-[#2D1E17]">
               {toast}
             </div>
           </div>
@@ -1875,7 +1875,7 @@ export function VendBenchApp() {
             className="fixed inset-0 z-50 flex flex-col items-center justify-center bg-[#2D1E17]/60 p-6 backdrop-blur-sm"
             onClick={finishDropToReceipt}
           >
-            <div className="w-full max-w-[340px] rounded-3xl border-2 border-[#2D1E17] bg-[#FFF9EE] p-5 text-center shadow-[0_4px_0_#2D1E17]">
+            <div className="w-full max-w-[340px] rounded-3xl border-2 border-[#2D1E17] bg-[#FFF9EE] p-5 text-center">
               <div className="font-mono text-xs font-black tracking-widest text-[#35865B] uppercase">
                 SIMULATING DAY {pendingReceipt.day}...
               </div>

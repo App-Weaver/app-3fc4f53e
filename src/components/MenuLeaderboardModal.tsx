@@ -144,7 +144,7 @@ export function MenuLeaderboardModal({
       onClick={onClose}
     >
       <div
-        className="animate-sheet-up max-h-[88vh] w-full max-w-[460px] overflow-y-auto rounded-t-3xl border-2 border-[#2D1E17] bg-[#FFF9EE] p-4 pb-[calc(1.25rem+env(safe-area-inset-bottom))] text-[#2D1E17] shadow-[0_4px_0_#2D1E17] sm:rounded-3xl"
+        className="animate-sheet-up max-h-[88vh] w-full max-w-[460px] overflow-y-auto rounded-t-3xl border-2 border-[#2D1E17] bg-[#FFF9EE] p-4 pb-[calc(1.25rem+env(safe-area-inset-bottom))] text-[#2D1E17] sm:rounded-3xl"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex items-center justify-between">

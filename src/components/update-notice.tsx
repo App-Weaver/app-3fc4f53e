@@ -44,7 +44,7 @@ export function UpdateNotice() {
     <div
       role="status"
       aria-live="polite"
-      className="animate-notice-in fixed right-4 bottom-4 z-50 flex items-center gap-3 rounded-xl border-2 border-[#2D1E17] bg-[#FFF9EE] px-4 py-3 text-sm text-[#2D1E17] shadow-[0_4px_0_#2D1E17]"
+      className="animate-notice-in fixed right-4 bottom-4 z-50 flex items-center gap-3 rounded-xl border-2 border-[#2D1E17] bg-[#FFF9EE] px-4 py-3 text-sm text-[#2D1E17]"
     >
       <span className="font-medium">An update is available.</span>
       <button

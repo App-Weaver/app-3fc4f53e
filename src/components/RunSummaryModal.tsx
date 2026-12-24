@@ -47,7 +47,7 @@ export function RunSummaryModal({ state, meta, onPlayAgain, onOpenLeaderboard }:
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#2D1E17]/60 p-4 backdrop-blur-sm">
-      <div className="animate-receipt-pop max-h-[90vh] w-full max-w-[430px] overflow-y-auto rounded-3xl border-2 border-[#2D1E17] bg-[#FFF9EE] p-5 text-[#2D1E17] shadow-[0_4px_0_#2D1E17]">
+      <div className="animate-receipt-pop max-h-[90vh] w-full max-w-[430px] overflow-y-auto rounded-3xl border-2 border-[#2D1E17] bg-[#FFF9EE] p-5 text-[#2D1E17]">
         <div className="text-center">
           <span
             className={`inline-flex items-center gap-1.5 rounded-full border-2 px-3 py-1 font-mono text-xs font-bold ${medalMeta.color}`}
@@ -146,7 +146,7 @@ export function RunSummaryModal({ state, meta, onPlayAgain, onOpenLeaderboard }:
         <button
           type="button"
           onClick={onPlayAgain}
-          className="mt-2.5 min-h-[52px] w-full rounded-2xl bg-[#4EAD7B] px-4 py-3 font-mono text-base font-black text-[#2D1E17] shadow-[0_4px_0_#2D1E17] transition active:scale-[0.98]"
+          className="mt-2.5 min-h-[52px] w-full rounded-2xl bg-[#4EAD7B] px-4 py-3 font-mono text-base font-black text-[#2D1E17] transition active:scale-[0.98]"
         >
           PLAY AGAIN →
         </button>

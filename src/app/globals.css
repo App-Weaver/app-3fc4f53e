@@ -31,9 +31,9 @@
   /* Structure & Depth */
   --border-ink: 2px solid var(--ink-primary);
   --border-ink-heavy: 2.5px solid var(--ink-primary);
-  --shadow-sm: 0 2px 0 var(--ink-primary);
-  --shadow-md: 0 3px 0 var(--ink-primary);
-  --shadow-lg: 0 4px 0 var(--ink-primary);
+  --shadow-sm: none;
+  --shadow-md: none;
+  --shadow-lg: none;
   --shadow-inset: inset 0 2px 0 rgba(45, 30, 23, 0.12);
 
   /* Corner Radii */
@@ -67,13 +67,11 @@ body {
 .cozy-card {
   background-color: var(--bg-surface);
   border: var(--border-ink);
-  box-shadow: var(--shadow-md);
 }
 
 .cozy-card-lg {
   background-color: var(--bg-surface);
   border: var(--border-ink-heavy);
-  box-shadow: var(--shadow-lg);
 }
 
 .cozy-card-alt {
@@ -84,41 +82,33 @@ body {
 
 .cozy-btn {
   border: var(--border-ink);
-  box-shadow: var(--shadow-sm);
   transition:
     transform 120ms cubic-bezier(0.22, 1, 0.36, 1),
-    box-shadow 120ms cubic-bezier(0.22, 1, 0.36, 1),
     background-color 140ms ease,
     border-color 140ms ease;
 }
 
 .cozy-btn:hover:not(:disabled) {
   transform: translateY(-1px);
-  box-shadow: var(--shadow-md);
 }
 
 .cozy-btn:active:not(:disabled) {
-  transform: translateY(2px);
-  box-shadow: 0 0 0 var(--ink-primary);
+  transform: scale(0.98);
 }
 
 .cozy-btn-lg {
   border: var(--border-ink-heavy);
-  box-shadow: var(--shadow-lg);
   transition:
     transform 120ms cubic-bezier(0.22, 1, 0.36, 1),
-    box-shadow 120ms cubic-bezier(0.22, 1, 0.36, 1),
     background-color 140ms ease;
 }
 
 .cozy-btn-lg:hover:not(:disabled) {
   transform: translateY(-1px);
-  box-shadow: 0 5px 0 var(--ink-primary);
 }
 
 .cozy-btn-lg:active:not(:disabled) {
-  transform: translateY(3px);
-  box-shadow: 0 1px 0 var(--ink-primary);
+  transform: scale(0.98);
 }
 
 .cabinet-glass {

@@ -191,7 +191,7 @@ export function TutorialOverlay({ active, onEnsureDayView, onComplete }: Props) 
 
       <div
         key={step.id}
-        className="animate-tour-card fixed right-0 left-0 mx-auto w-[calc(100%-24px)] max-w-[440px] rounded-2xl border-2 border-[#2D1E17] bg-[#FFF9EE] p-4 text-[#2D1E17] shadow-[0_4px_0_#2D1E17]"
+        className="animate-tour-card fixed right-0 left-0 mx-auto w-[calc(100%-24px)] max-w-[440px] rounded-2xl border-2 border-[#2D1E17] bg-[#FFF9EE] p-4 text-[#2D1E17]"
         style={{ top: cardTop }}
       >
         <div className="flex items-center justify-between gap-2">

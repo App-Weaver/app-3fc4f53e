@@ -65,7 +65,7 @@ export function SlotSheet({
       onClick={onClose}
     >
       <div
-        className="animate-sheet-up max-h-[86vh] w-full max-w-[480px] overflow-y-auto rounded-t-3xl border-t border-[#2D1E17] bg-[#FFF9EE] p-4 pb-[calc(1.25rem+env(safe-area-inset-bottom))] text-[#2D1E17] shadow-[0_4px_0_#2D1E17]"
+        className="animate-sheet-up max-h-[86vh] w-full max-w-[480px] overflow-y-auto rounded-t-3xl border-t border-[#2D1E17] bg-[#FFF9EE] p-4 pb-[calc(1.25rem+env(safe-area-inset-bottom))] text-[#2D1E17]"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="mx-auto mb-3 h-1.5 w-12 rounded-full bg-[#9C8677]" />

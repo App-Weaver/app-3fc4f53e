@@ -24,7 +24,7 @@ export function ThermalReceiptModal({
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#2D1E17]/55 p-4 backdrop-blur-[2px]">
       <div className="animate-receipt-pop max-h-[88vh] w-full max-w-[390px] overflow-y-auto">
         {/* Thermal paper body */}
-        <div className="thermal-paper rounded-sm bg-[#FFF9EE] px-5 py-6 text-[#2D1E17] shadow-[0_4px_0_#2D1E17]">
+        <div className="thermal-paper rounded-sm bg-[#FFF9EE] px-5 py-6 text-[#2D1E17]">
           <div className="border-b-2 border-dashed border-[#2D1E17] pb-3 text-center">
             <div className="font-mono text-[11px] font-bold tracking-[0.22em] text-[#9C8677] uppercase">
               VENDBENCH POS RECEIPT
