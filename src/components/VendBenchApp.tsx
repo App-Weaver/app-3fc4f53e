@@ -85,7 +85,7 @@ import { SlotSheet } from "./SlotSheet";
 import { ThermalReceiptModal } from "./ThermalReceiptModal";
 import { TutorialOverlay } from "./TutorialOverlay";
 
-type TabId = "machines" | "supply" | "ops" | "ledger";
+type ActiveView = "day" | "stock" | "supply" | "upgrades" | "lease" | "marketing" | "ledger";
 
 function formatTimeMinutes(mins: number): string {
   const h = Math.floor(mins / 60);
@@ -100,12 +100,11 @@ export function VendBenchApp() {
   );
   const [hydrated, setHydrated] = useState(false);
 
-  const [activeTab, setActiveTab] = useState<TabId>("machines");
+  const [activeView, setActiveView] = useState<ActiveView>("day");
   const [selectedLocId, setSelectedLocId] = useState<LocationId>("tech_office");
   const [activeSlotIdx, setActiveSlotIdx] = useState<number | null>(null);
   const [selectedWholesaler, setSelectedWholesaler] = useState<WholesalerId>("metro");
   const [cart, setCart] = useState<Partial<Record<SkuId, number>>>({});
-  const [showWeatherTip, setShowWeatherTip] = useState(false);
 
   // Drop animation + receipt + summary modals
   const [pendingReceipt, setPendingReceipt] = useState<DayReceipt | null>(null);
@@ -136,6 +135,10 @@ export function VendBenchApp() {
     setToast(msg);
     if (toastTimerRef.current) window.clearTimeout(toastTimerRef.current);
     toastTimerRef.current = window.setTimeout(() => setToast(null), 2600);
+  }, []);
+
+  const ensureDayView = useCallback(() => {
+    setActiveView("day");
   }, []);
 
   // Unlock Web Audio on first user interaction
@@ -175,19 +178,16 @@ export function VendBenchApp() {
       setHydrated(true);
     });
 
-    // Register service worker for offline PWA support
     if ("serviceWorker" in navigator) {
       navigator.serviceWorker.register("/sw.js").catch(() => {});
     }
 
-    // Flush offline queue on reconnect
     const handleOnline = () => {
       void flushPendingSyncs();
     };
     window.addEventListener("online", handleOnline);
     void flushPendingSyncs();
 
-    // Fetch auth profile + remote active save
     void fetch("/api/profile", { cache: "no-store" })
       .then((r) => (r.ok ? r.json() : null))
       .then((data: { authenticated?: boolean; user?: { email?: string }; displayName?: string } | null) => {
@@ -200,7 +200,6 @@ export function VendBenchApp() {
             displayName: resolvedName,
           });
           setLocalDisplayName(resolvedName);
-          // Check if remote has a newer active save
           void fetchActiveSaveRemote().then((remoteSave) => {
             if (!active) return;
             if (remoteSave && remoteSave.status === "playing") {
@@ -214,7 +213,6 @@ export function VendBenchApp() {
       })
       .catch(() => {});
 
-    // Hub bridge
     hubBridgeRef.current = createHubBridge();
 
     return () => {
@@ -224,7 +222,7 @@ export function VendBenchApp() {
     };
   }, []);
 
-  // Local-midnight rollover detection (load, focus/visibility, exact local-midnight timer)
+  // Local-midnight rollover detection
   useEffect(() => {
     const checkDate = () => {
       const nowKey = getLocalDateKey();
@@ -234,14 +232,10 @@ export function VendBenchApp() {
       }
     };
 
-    const scheduleTimer = () => {
-      const ms = msUntilNextLocalMidnight();
-      return window.setTimeout(() => {
-        checkDate();
-      }, ms);
-    };
+    const timerId = window.setTimeout(() => {
+      checkDate();
+    }, msUntilNextLocalMidnight());
 
-    const timerId = scheduleTimer();
     const onFocus = () => checkDate();
     const onVis = () => {
       if (document.visibilityState === "visible") checkDate();
@@ -256,7 +250,7 @@ export function VendBenchApp() {
     };
   }, [todaySeed]);
 
-  // Persist active state on every state change (localStorage instant + async remote)
+  // Persist active state on every state change
   useEffect(() => {
     if (!hydrated) return;
     if (state.status === "playing") {
@@ -287,7 +281,6 @@ export function VendBenchApp() {
     );
   }, [state.machines, selectedLocId]);
 
-  // Hard Mode: displayed machine slots (stale snapshot vs live)
   const displayedSlots =
     state.hardMode && selectedMachine.staleSnapshot
       ? selectedMachine.staleSnapshot.slots
@@ -300,9 +293,44 @@ export function VendBenchApp() {
   const depotCap = getDepotCapacity(state.globalUpgrades);
   const depotUsed = getDepotTotalUnits(state.depot);
   const weekday = getWeekdayForDay(state.day);
-  const unresolvedEvent = state.activeEvent && !state.activeEvent.resolved ? state.activeEvent : null;
+  const minsWorked = state.maxTime - state.timeLeft;
+  const shiftWorkedPct = Math.min(100, Math.max(0, (minsWorked / state.maxTime) * 100));
 
-  // Cart totals for Supply tab
+  // Fleet metrics for Day View task badges
+  const lowOrEmptyCoils = useMemo(() => {
+    let count = 0;
+    for (const m of state.machines) {
+      for (const s of m.slots) {
+        if (!s.skuId || getSlotQty(s) <= 3) count += 1;
+      }
+    }
+    return count;
+  }, [state.machines]);
+
+  const brokenMachines = useMemo(
+    () => state.machines.filter((m) => m.compressorBroken),
+    [state.machines],
+  );
+
+  const unownedLocations = useMemo(
+    () => LOCATION_LIST.filter((loc) => !state.machines.some((m) => m.locationId === loc.id)),
+    [state.machines],
+  );
+
+  const activePromoCount = useMemo(
+    () => state.machines.filter((m) => m.promoDaysLeft > 0).length,
+    [state.machines],
+  );
+
+  const installedUpgradesCount = useMemo(() => {
+    let total = 0;
+    for (const m of state.machines) {
+      total += Object.values(m.upgrades).filter(Boolean).length;
+    }
+    total += Object.values(state.globalUpgrades).filter(Boolean).length;
+    return total;
+  }, [state.machines, state.globalUpgrades]);
+
   const cartSummary = useMemo(() => {
     let units = 0;
     let subtotal = 0;
@@ -335,8 +363,8 @@ export function VendBenchApp() {
     setState(nextState);
     setPendingReceipt(receipt);
     setActiveSlotIdx(null);
+    setActiveView("day");
 
-    // Check reduced motion preference
     const prefersReduced =
       typeof window !== "undefined" &&
       window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -372,7 +400,6 @@ export function VendBenchApp() {
       dropTimersRef.current = timers;
     }
 
-    // If run ended (Day 30 complete or Bankrupt), record completed run immediately
     if (nextState.status === "completed" || nextState.status === "bankrupt") {
       clearActiveSaveLocal();
       const finalNw = computeNetWorth(nextState);
@@ -424,7 +451,7 @@ export function VendBenchApp() {
       const fresh = createInitialState(seed, mode, hardMode, isPractice);
       setState(fresh);
       setSelectedLocId("tech_office");
-      setActiveTab("machines");
+      setActiveView("day");
       setActiveSlotIdx(null);
       setCart({});
       setShowReceipt(false);
@@ -443,7 +470,6 @@ export function VendBenchApp() {
   );
 
   const handlePlayAgain = useCallback(() => {
-    // 1-tap instant restart (<300ms)
     if (state.mode === "daily") {
       const nextSeed = getLocalDateKey();
       handleStartNewRun("daily", nextSeed, state.hardMode, hasCompletedOfficialDaily(nextSeed));
@@ -461,13 +487,10 @@ export function VendBenchApp() {
     if (!next) sfx.play("click");
   };
 
-  // Coach mark hint for Day 1–3 only
-  const coachText = useMemo(() => {
-    if (state.coachDismissed || state.day > 3) return null;
-    if (state.day === 1) return "Tap any cabinet slot to tune prices or restock, then tap Run Day 1.";
-    if (state.day === 2) return "Check Supply to reorder fast-selling SKUs before coils run dry.";
-    return "Visit Ops to unlock BulkBox, buy a Chiller, or scout a 2nd machine.";
-  }, [state.coachDismissed, state.day]);
+  const openView = (view: ActiveView) => {
+    sfx.play("click");
+    setActiveView(view);
+  };
 
   const { top: topSkus, bottom: bottomSkus } = useMemo(() => getTopAndBottomSkus(state), [state]);
   const lastReceipt = state.receipts[0] ?? null;
@@ -485,6 +508,15 @@ export function VendBenchApp() {
       ? 0
       : ACTION_COSTS.remotePrice;
 
+  const subViewTitle: Record<Exclude<ActiveView, "day">, string> = {
+    stock: "Stock & Price Machines",
+    supply: "Order Wholesale Supplies",
+    upgrades: "Machine & Fleet Upgrades",
+    lease: "Lease New Locations",
+    marketing: "Marketing & Promos",
+    ledger: "Ledger & AI Ghosts",
+  };
+
   return (
     <div className="flex min-h-dvh w-full justify-center bg-[#0D0F13] text-slate-100">
       <div
@@ -492,38 +524,23 @@ export function VendBenchApp() {
           shakeFrame ? "animate-micro-shake" : ""
         }`}
       >
-        {/* TOP STICKY HUD */}
-        <header
-          data-tour="hud-status"
-          className="sticky top-0 z-30 border-b border-slate-800/90 bg-[#14161B]/95 px-3 pt-[calc(0.6rem+env(safe-area-inset-top))] pb-2.5 backdrop-blur-md"
-        >
+        {/* SIMPLIFIED HEADER (No daily info; Ledger button moved here) */}
+        <header className="sticky top-0 z-30 border-b border-slate-800/90 bg-[#14161B]/95 px-3 pt-[calc(0.6rem+env(safe-area-inset-top))] pb-2.5 backdrop-blur-md">
           <div className="flex items-center justify-between gap-2">
-            {/* Day & Weather */}
+            {/* Brand + Cash */}
             <div className="flex items-center gap-2">
-              <div className="rounded-xl border border-slate-700/80 bg-[#1E222B] px-2.5 py-1.5 font-mono text-xs font-black tracking-tight text-white tabular-nums">
-                D{state.day}/30{" "}
-                <span className={weekday.isWeekend ? "text-amber-400" : "text-slate-400"}>
-                  {weekday.label}
-                </span>
-              </div>
               <button
                 type="button"
-                onClick={() => {
-                  sfx.play("click");
-                  setShowWeatherTip((v) => !v);
-                }}
-                className="flex min-h-[36px] items-center gap-1.5 rounded-xl border border-slate-700/80 bg-[#1E222B] px-2.5 py-1 text-xs font-semibold text-slate-200 active:scale-95"
-                aria-label="Toggle weather effects"
+                onClick={() => openView("day")}
+                className="flex items-center gap-1.5 rounded-xl px-1 py-1 text-left transition active:scale-95"
               >
-                <WeatherSvg weather={state.weather} className="h-4 w-4" />
-                <span className="hidden xs:inline">{WEATHER_META[state.weather].label}</span>
+                <span className="h-2.5 w-2.5 rounded-full bg-emerald-400 shadow-[0_0_8px_#10B981]" />
+                <span className="font-mono text-sm font-black tracking-tight text-white">
+                  VENDBENCH
+                </span>
               </button>
-            </div>
-
-            {/* Cash & Controls */}
-            <div className="flex items-center gap-1.5">
               <div
-                className={`rounded-xl border px-2.5 py-1.5 font-mono text-sm font-black tabular-nums ${
+                className={`rounded-xl border px-2.5 py-1 font-mono text-xs font-black tabular-nums ${
                   state.cash < 0
                     ? "border-rose-500/60 bg-rose-500/15 text-rose-300"
                     : "border-emerald-500/40 bg-emerald-500/10 text-emerald-300"
@@ -531,6 +548,24 @@ export function VendBenchApp() {
               >
                 ${Math.round(state.cash).toLocaleString()}
               </div>
+            </div>
+
+            {/* Header Actions: Ledger + Audio + Tutorial + Hub */}
+            <div className="flex items-center gap-1.5">
+              <button
+                type="button"
+                data-tour="header-ledger"
+                onClick={() => openView(activeView === "ledger" ? "day" : "ledger")}
+                className={`flex min-h-[40px] items-center gap-1.5 rounded-xl border px-2.5 font-mono text-xs font-bold transition active:scale-95 ${
+                  activeView === "ledger"
+                    ? "border-emerald-500 bg-emerald-500/20 text-emerald-300"
+                    : "border-slate-700/80 bg-[#1E222B] text-slate-200 hover:border-slate-600"
+                }`}
+                aria-label="Open Ledger and AI Ghost Rivals"
+              >
+                <span aria-hidden="true">📈</span>
+                <span>Ledger</span>
+              </button>
               <button
                 type="button"
                 onClick={toggleMute}
@@ -543,7 +578,7 @@ export function VendBenchApp() {
                 type="button"
                 onClick={() => {
                   sfx.play("click");
-                  setActiveTab("machines");
+                  setActiveView("day");
                   setShowTutorial(true);
                 }}
                 className="flex h-10 w-10 items-center justify-center rounded-xl border border-slate-700/80 bg-[#1E222B] font-mono text-xs font-black text-emerald-300 active:scale-95"
@@ -564,41 +599,6 @@ export function VendBenchApp() {
               </button>
             </div>
           </div>
-
-          {/* 8-Hour Visual Time Bar */}
-          <div className="mt-2 flex items-center gap-2">
-            <span className="font-mono text-[10px] font-bold uppercase text-slate-400">
-              SHIFT
-            </span>
-            <div className="h-2 flex-1 overflow-hidden rounded-full bg-slate-800">
-              <div
-                className={`h-full rounded-full transition-all duration-300 ${
-                  state.timeLeft <= 60
-                    ? "bg-rose-500"
-                    : state.timeLeft <= 150
-                      ? "bg-amber-400"
-                      : "bg-emerald-400"
-                }`}
-                style={{ width: `${Math.max(0, (state.timeLeft / state.maxTime) * 100)}%` }}
-              />
-            </div>
-            <span className="font-mono text-[11px] font-bold text-slate-200 tabular-nums">
-              {formatTimeMinutes(state.timeLeft)}
-            </span>
-          </div>
-
-          {/* Expandable Weather Strip */}
-          {showWeatherTip && (
-            <div className="mt-2 flex items-center justify-between rounded-xl border border-slate-700 bg-[#1E222B] px-3 py-1.5 text-[11px] text-slate-300">
-              <span>
-                <strong className="text-white">{WEATHER_META[state.weather].label}:</strong>{" "}
-                {WEATHER_META[state.weather].shortDesc}
-              </span>
-              <span className="font-mono text-[10px] text-emerald-400">
-                NW ${currentNetWorth.toLocaleString()}
-              </span>
-            </div>
-          )}
         </header>
 
         {/* Local Midnight Rollover Banner */}
@@ -617,32 +617,374 @@ export function VendBenchApp() {
           </div>
         )}
 
-        {/* Morning Notice / Coach Mark */}
-        {coachText && (
-          <div className="mx-3 mt-2 flex items-center justify-between gap-2 rounded-xl border border-sky-500/40 bg-sky-500/10 px-3 py-2 text-[11px] text-sky-200">
-            <span>{coachText}</span>
+        {/* Sub-view Navigation Bar (Back to Day X + Shift Time Pill) */}
+        {activeView !== "day" && (
+          <div className="flex items-center justify-between border-b border-slate-800/80 bg-[#161920] px-3 py-2">
             <button
               type="button"
-              onClick={() => setState((s) => ({ ...s, coachDismissed: true }))}
-              className="shrink-0 rounded-md px-1.5 py-0.5 font-mono text-sky-300"
-              aria-label="Dismiss hint"
+              onClick={() => openView("day")}
+              className="flex min-h-[40px] items-center gap-1.5 rounded-xl border border-slate-700 bg-[#20242E] px-3 font-mono text-xs font-bold text-slate-100 transition active:scale-95"
             >
-              ✕
+              <span>←</span>
+              <span>Day {state.day}</span>
             </button>
-          </div>
-        )}
-
-        {state.lastMorningNotice && !coachText && (
-          <div className="mx-3 mt-2 rounded-xl border border-slate-700/70 bg-[#20242D] px-3 py-1.5 font-mono text-[11px] text-slate-300">
-            {state.lastMorningNotice}
+            <span className="truncate px-2 font-mono text-xs font-black uppercase tracking-wide text-slate-300">
+              {subViewTitle[activeView]}
+            </span>
+            <span
+              className={`rounded-lg border px-2 py-1 font-mono text-[11px] font-bold tabular-nums ${
+                state.timeLeft <= 60
+                  ? "border-rose-500/50 bg-rose-500/15 text-rose-300"
+                  : "border-slate-700 bg-slate-800/80 text-emerald-300"
+              }`}
+            >
+              {formatTimeMinutes(state.timeLeft)}
+            </span>
           </div>
         )}
 
         {/* MAIN SCROLLABLE CONTENT */}
-        <main className="flex-1 overflow-y-auto px-3 pt-2.5 pb-28">
-          {/* ================= TAB 1: MACHINES ================= */}
-          {activeTab === "machines" && (
-            <div className="space-y-3">
+        <main
+          className={`flex-1 overflow-y-auto px-3 pt-3 ${
+            activeView === "day" ? "pb-28" : "pb-8"
+          }`}
+        >
+          {/* ================= PRIMARY VIEW: DAY OVERVIEW ================= */}
+          {activeView === "day" && (
+            <div className="animate-view-in space-y-3">
+              {/* DAY BRIEFING CARD: Day/Weekday, Weather, Hours Worked, Net Worth */}
+              <section
+                data-tour="day-briefing"
+                className="rounded-3xl border border-slate-700/80 bg-[#13161C] p-4 shadow-inner"
+              >
+                <div className="flex items-start justify-between gap-2">
+                  <div>
+                    <div className="flex items-center gap-2">
+                      <span className="font-mono text-xl font-black tracking-tight text-white tabular-nums">
+                        DAY {state.day}
+                        <span className="text-sm font-bold text-slate-500">/30</span>
+                      </span>
+                      <span
+                        className={`rounded-full px-2 py-0.5 font-mono text-[11px] font-bold ${
+                          weekday.isWeekend
+                            ? "bg-amber-500/20 text-amber-300"
+                            : "bg-slate-800 text-slate-300"
+                        }`}
+                      >
+                        {weekday.label}
+                        {weekday.isWeekend ? " • Weekend" : ""}
+                      </span>
+                    </div>
+                    <p className="mt-0.5 font-mono text-[11px] text-slate-400">
+                      {state.mode === "daily" ? `Daily Seed ${state.seed}` : "Freeplay Run"}
+                      {state.hardMode ? " • Fog of War" : ""}
+                    </p>
+                  </div>
+                  <div className="text-right font-mono tabular-nums">
+                    <div className="text-[10px] font-bold uppercase text-slate-500">Net Worth</div>
+                    <div className="text-base font-black text-emerald-400">
+                      ${currentNetWorth.toLocaleString()}
+                    </div>
+                  </div>
+                </div>
+
+                {/* Weather Row */}
+                <div className="mt-3 flex items-center gap-2.5 rounded-2xl border border-slate-800 bg-[#1A1E26] px-3 py-2.5">
+                  <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#11141B]">
+                    <WeatherSvg weather={state.weather} className="h-5 w-5" />
+                  </div>
+                  <div className="min-w-0 flex-1">
+                    <div className="flex items-center justify-between">
+                      <span className="text-xs font-bold text-white">
+                        {WEATHER_META[state.weather].label} Forecast
+                      </span>
+                      <span className="font-mono text-[10px] text-slate-400">
+                        Rent ${dailyRent}/d
+                      </span>
+                    </div>
+                    <p className="text-[11px] text-slate-400">
+                      {WEATHER_META[state.weather].shortDesc}
+                    </p>
+                  </div>
+                </div>
+
+                {/* Hours Worked Progress Bar */}
+                <div className="mt-3">
+                  <div className="flex items-center justify-between font-mono text-[11px] tabular-nums">
+                    <span className="font-bold text-slate-300">
+                      Worked: <span className="text-white">{formatTimeMinutes(minsWorked)}</span> / 8h 00m
+                    </span>
+                    <span
+                      className={`font-bold ${
+                        state.timeLeft <= 60
+                          ? "text-rose-400"
+                          : state.timeLeft <= 150
+                            ? "text-amber-400"
+                            : "text-emerald-400"
+                      }`}
+                    >
+                      {formatTimeMinutes(state.timeLeft)} left
+                    </span>
+                  </div>
+                  <div className="mt-1.5 h-2.5 w-full overflow-hidden rounded-full bg-slate-800">
+                    <div
+                      className={`h-full rounded-full transition-all duration-300 ${
+                        state.timeLeft <= 60
+                          ? "bg-rose-500"
+                          : state.timeLeft <= 150
+                            ? "bg-amber-400"
+                            : "bg-emerald-400"
+                      }`}
+                      style={{ width: `${shiftWorkedPct}%` }}
+                    />
+                  </div>
+                </div>
+
+                {/* Morning Notice */}
+                {state.lastMorningNotice && (
+                  <div className="mt-3 rounded-xl border border-slate-700/70 bg-[#1B202A] px-3 py-2 font-mono text-[11px] text-slate-300">
+                    {state.lastMorningNotice}
+                  </div>
+                )}
+              </section>
+
+              {/* INLINE MARKET EVENT CARD */}
+              {state.activeEvent && (
+                <section
+                  data-tour="day-event"
+                  className={`rounded-2xl border p-3.5 transition ${
+                    state.activeEvent.resolved
+                      ? "border-emerald-500/40 bg-emerald-500/10"
+                      : "border-amber-500/60 bg-amber-500/10"
+                  }`}
+                >
+                  <div className="flex items-center justify-between">
+                    <span
+                      className={`font-mono text-[10px] font-black uppercase ${
+                        state.activeEvent.resolved ? "text-emerald-400" : "text-amber-400"
+                      }`}
+                    >
+                      ⚡ DAY {state.activeEvent.day} EVENT
+                    </span>
+                    {state.activeEvent.resolved && (
+                      <span className="rounded-full bg-emerald-500/20 px-2 py-0.5 font-mono text-[10px] font-bold text-emerald-300">
+                        RESOLVED ✓
+                      </span>
+                    )}
+                  </div>
+                  <h3 className="mt-1 text-sm font-bold text-white">{state.activeEvent.title}</h3>
+                  <p className="mt-0.5 text-xs text-slate-300">{state.activeEvent.summary}</p>
+
+                  {!state.activeEvent.resolved && (
+                    <div className="mt-3 space-y-2">
+                      {state.activeEvent.options.map((opt) => (
+                        <button
+                          key={opt.id}
+                          type="button"
+                          onClick={() => applyAction(resolveEventOption(state, opt.id))}
+                          className="flex min-h-[48px] w-full items-center justify-between rounded-xl border border-slate-700 bg-[#14171E] px-3 py-2 text-left text-slate-100 transition hover:border-amber-400/60 active:scale-[0.98]"
+                        >
+                          <div>
+                            <div className="text-xs font-bold">{opt.label}</div>
+                            <div className="font-mono text-[10px] text-slate-400">
+                              {opt.effectTag}
+                            </div>
+                          </div>
+                          <div className="flex items-center gap-1.5 font-mono text-[11px] font-bold">
+                            {opt.cashDelta ? (
+                              <span
+                                className={
+                                  opt.cashDelta > 0 ? "text-emerald-400" : "text-amber-300"
+                                }
+                              >
+                                {opt.cashDelta > 0
+                                  ? `+$${opt.cashDelta}`
+                                  : `-$${Math.abs(opt.cashDelta)}`}
+                              </span>
+                            ) : null}
+                            {opt.timeCost ? (
+                              <span className="rounded bg-slate-800 px-1.5 py-0.5 text-slate-300">
+                                {opt.timeCost}m
+                              </span>
+                            ) : null}
+                          </div>
+                        </button>
+                      ))}
+                    </div>
+                  )}
+                </section>
+              )}
+
+              {/* INLINE BROKEN COMPRESSOR ALERTS */}
+              {brokenMachines.map((bm) => (
+                <div
+                  key={bm.locationId}
+                  className="rounded-2xl border border-rose-500/60 bg-rose-500/15 p-3"
+                >
+                  <div className="text-xs font-bold text-rose-200">
+                    ⚠ {LOCATIONS[bm.locationId].name} Compressor Fault (-40% Cold sales)
+                  </div>
+                  <div className="mt-2 grid grid-cols-2 gap-2">
+                    <button
+                      type="button"
+                      onClick={() => applyAction(repairCompressor(state, bm.locationId, "diy"))}
+                      className="min-h-[44px] rounded-xl border border-rose-400/50 bg-rose-950/60 font-mono text-xs font-bold text-white active:scale-95"
+                    >
+                      DIY Repair (60m)
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => applyAction(repairCompressor(state, bm.locationId, "tech"))}
+                      className="min-h-[44px] rounded-xl bg-rose-500 font-mono text-xs font-black text-white active:scale-95"
+                    >
+                      Tech $75 (0m)
+                    </button>
+                  </div>
+                </div>
+              ))}
+
+              {/* DAILY TASKS LIST */}
+              <section data-tour="task-list" className="space-y-2">
+                <div className="flex items-center justify-between px-1">
+                  <h2 className="font-mono text-[11px] font-black uppercase tracking-wider text-slate-400">
+                    Today&apos;s Tasks
+                  </h2>
+                  <span className="font-mono text-[10px] text-slate-500">
+                    Tap any task to act
+                  </span>
+                </div>
+
+                {/* Task 1: Stock & Price Machines */}
+                <button
+                  type="button"
+                  data-tour="task-stock"
+                  onClick={() => openView("stock")}
+                  className="flex min-h-[68px] w-full items-center justify-between gap-3 rounded-2xl border border-slate-700/80 bg-[#1B2029] p-3.5 text-left transition hover:border-emerald-500/50 active:scale-[0.98]"
+                >
+                  <div className="flex items-center gap-3">
+                    <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-emerald-500/15 text-lg">
+                      🧃
+                    </div>
+                    <div>
+                      <div className="text-sm font-bold text-white">Stock & Price Machines</div>
+                      <div className="mt-0.5 font-mono text-[11px] text-slate-400">
+                        {state.machines.length} cabinet{state.machines.length > 1 ? "s" : ""} •{" "}
+                        {lowOrEmptyCoils > 0 ? (
+                          <span className="text-amber-400">{lowOrEmptyCoils} low/empty coils</span>
+                        ) : (
+                          <span className="text-emerald-400">All coils stocked</span>
+                        )}
+                      </div>
+                    </div>
+                  </div>
+                  <span className="font-mono text-xs font-bold text-slate-400">→</span>
+                </button>
+
+                {/* Task 2: Order Supplies */}
+                <button
+                  type="button"
+                  data-tour="task-supply"
+                  onClick={() => openView("supply")}
+                  className="flex min-h-[68px] w-full items-center justify-between gap-3 rounded-2xl border border-slate-700/80 bg-[#1B2029] p-3.5 text-left transition hover:border-sky-500/50 active:scale-[0.98]"
+                >
+                  <div className="flex items-center gap-3">
+                    <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-sky-500/15 text-lg">
+                      📦
+                    </div>
+                    <div>
+                      <div className="text-sm font-bold text-white">Order Supplies</div>
+                      <div className="mt-0.5 font-mono text-[11px] text-slate-400 tabular-nums">
+                        Depot {depotUsed}/{depotCap}u
+                        {state.pendingDeliveries.length > 0 && (
+                          <span className="text-sky-400">
+                            {" "}
+                            • {state.pendingDeliveries.length} in transit
+                          </span>
+                        )}
+                      </div>
+                    </div>
+                  </div>
+                  <span className="font-mono text-xs font-bold text-slate-400">→</span>
+                </button>
+
+                {/* Task 3: Make Upgrades */}
+                <button
+                  type="button"
+                  data-tour="task-upgrades"
+                  onClick={() => openView("upgrades")}
+                  className="flex min-h-[68px] w-full items-center justify-between gap-3 rounded-2xl border border-slate-700/80 bg-[#1B2029] p-3.5 text-left transition hover:border-purple-500/50 active:scale-[0.98]"
+                >
+                  <div className="flex items-center gap-3">
+                    <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-purple-500/15 text-lg">
+                      ⚙️
+                    </div>
+                    <div>
+                      <div className="text-sm font-bold text-white">Make Upgrades</div>
+                      <div className="mt-0.5 font-mono text-[11px] text-slate-400">
+                        Chillers, 12-Slot, Screens • {installedUpgradesCount} installed
+                      </div>
+                    </div>
+                  </div>
+                  <span className="font-mono text-xs font-bold text-slate-400">→</span>
+                </button>
+
+                {/* Task 4: Lease New Machines */}
+                <button
+                  type="button"
+                  data-tour="task-lease"
+                  onClick={() => openView("lease")}
+                  className="flex min-h-[68px] w-full items-center justify-between gap-3 rounded-2xl border border-slate-700/80 bg-[#1B2029] p-3.5 text-left transition hover:border-amber-500/50 active:scale-[0.98]"
+                >
+                  <div className="flex items-center gap-3">
+                    <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-amber-500/15 text-lg">
+                      📍
+                    </div>
+                    <div>
+                      <div className="text-sm font-bold text-white">Lease New Machines</div>
+                      <div className="mt-0.5 font-mono text-[11px] text-slate-400">
+                        {state.machines.length}/5 locations
+                        {unownedLocations[0]
+                          ? ` • Next: ${unownedLocations[0].shortName} ($${unownedLocations[0].unlockCost})`
+                          : " • City maxed ✓"}
+                      </div>
+                    </div>
+                  </div>
+                  <span className="font-mono text-xs font-bold text-slate-400">→</span>
+                </button>
+
+                {/* Task 5: Marketing & Promos */}
+                <button
+                  type="button"
+                  data-tour="task-marketing"
+                  onClick={() => openView("marketing")}
+                  className="flex min-h-[68px] w-full items-center justify-between gap-3 rounded-2xl border border-slate-700/80 bg-[#1B2029] p-3.5 text-left transition hover:border-rose-500/50 active:scale-[0.98]"
+                >
+                  <div className="flex items-center gap-3">
+                    <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-rose-500/15 text-lg">
+                      📣
+                    </div>
+                    <div>
+                      <div className="text-sm font-bold text-white">Marketing & Promos</div>
+                      <div className="mt-0.5 font-mono text-[11px] text-slate-400">
+                        {activePromoCount > 0 ? (
+                          <span className="text-emerald-400">
+                            {activePromoCount} active promo{activePromoCount > 1 ? "s" : ""}
+                          </span>
+                        ) : (
+                          "Boost machine or fleet traffic (45m)"
+                        )}
+                      </div>
+                    </div>
+                  </div>
+                  <span className="font-mono text-xs font-bold text-slate-400">→</span>
+                </button>
+              </section>
+            </div>
+          )}
+
+          {/* ================= SUB-VIEW: STOCK & PRICE MACHINES ================= */}
+          {activeView === "stock" && (
+            <div className="animate-view-in space-y-3">
               {/* Location Pill Switcher */}
               <div className="flex items-center gap-1.5 overflow-x-auto pb-1">
                 {state.machines.map((m) => {
@@ -676,43 +1018,9 @@ export function VendBenchApp() {
                     </button>
                   );
                 })}
-                {state.machines.length < LOCATION_LIST.length && (
-                  <button
-                    type="button"
-                    onClick={() => {
-                      sfx.play("click");
-                      setActiveTab("ops");
-                    }}
-                    className="flex min-h-[40px] shrink-0 items-center rounded-full border border-dashed border-slate-600 px-3 py-1.5 font-mono text-xs font-semibold text-slate-400 active:scale-95"
-                  >
-                    + Scout
-                  </button>
-                )}
               </div>
 
-              {/* Active Event Quick Jump Banner */}
-              {unresolvedEvent && (
-                <button
-                  type="button"
-                  onClick={() => {
-                    sfx.play("event");
-                    setActiveTab("ops");
-                  }}
-                  className="flex w-full items-center justify-between rounded-2xl border border-amber-500/60 bg-amber-500/15 px-3 py-2.5 text-left transition active:scale-[0.99]"
-                >
-                  <div>
-                    <div className="font-mono text-[10px] font-black uppercase text-amber-400">
-                      ⚡ MARKET EVENT • TAP TO DECIDE
-                    </div>
-                    <div className="text-xs font-bold text-white">{unresolvedEvent.title}</div>
-                  </div>
-                  <span className="rounded-lg bg-amber-400 px-2.5 py-1 font-mono text-[11px] font-black text-slate-950">
-                    OPS →
-                  </span>
-                </button>
-              )}
-
-              {/* Hard Mode Fog-of-War Banner */}
+              {/* Hard Mode Fog Banner */}
               {isStaleFog && (
                 <div className="flex items-center justify-between gap-2 rounded-2xl border border-purple-500/50 bg-purple-500/15 px-3 py-2.5">
                   <div>
@@ -733,41 +1041,8 @@ export function VendBenchApp() {
                 </div>
               )}
 
-              {/* Compressor Fault Banner */}
-              {selectedMachine.compressorBroken && (
-                <div className="rounded-2xl border border-rose-500/60 bg-rose-500/15 p-3">
-                  <div className="text-xs font-bold text-rose-200">
-                    Compressor Fault (-40% Cold Drink sales)
-                  </div>
-                  <div className="mt-2 grid grid-cols-2 gap-2">
-                    <button
-                      type="button"
-                      onClick={() =>
-                        applyAction(repairCompressor(state, selectedMachine.locationId, "diy"))
-                      }
-                      className="min-h-[42px] rounded-xl border border-rose-400/50 bg-rose-950/60 font-mono text-xs font-bold text-white active:scale-95"
-                    >
-                      DIY Repair (60m)
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() =>
-                        applyAction(repairCompressor(state, selectedMachine.locationId, "tech"))
-                      }
-                      className="min-h-[42px] rounded-xl bg-rose-500 font-mono text-xs font-black text-white active:scale-95"
-                    >
-                      Tech $75 (0m)
-                    </button>
-                  </div>
-                </div>
-              )}
-
-              {/* INTERACTIVE GLASS-FRONT VENDING CABINET */}
-              <section
-                data-tour="cabinet-grid"
-                className="rounded-3xl border-2 border-slate-700/90 bg-[#13161C] p-3 shadow-inner"
-              >
-                {/* Cabinet Bezel Header */}
+              {/* Interactive Glass-Front Cabinet */}
+              <section className="rounded-3xl border-2 border-slate-700/90 bg-[#13161C] p-3 shadow-inner">
                 <div className="mb-2.5 flex items-center justify-between px-1">
                   <div className="flex items-center gap-2">
                     <span className="h-2.5 w-2.5 rounded-full bg-emerald-400 shadow-[0_0_8px_#10B981]" />
@@ -777,7 +1052,9 @@ export function VendBenchApp() {
                   </div>
                   <div className="flex items-center gap-1.5 font-mono text-[10px] text-slate-400">
                     {selectedMachine.upgrades.chiller && (
-                      <span className="rounded bg-sky-500/20 px-1.5 py-0.5 text-sky-300">❄ CHILL</span>
+                      <span className="rounded bg-sky-500/20 px-1.5 py-0.5 text-sky-300">
+                        ❄ CHILL
+                      </span>
                     )}
                     {selectedMachine.upgrades.digitalScreen && (
                       <span className="rounded bg-emerald-500/20 px-1.5 py-0.5 text-emerald-300">
@@ -793,13 +1070,8 @@ export function VendBenchApp() {
                   </div>
                 </div>
 
-                {/* Backlit Glass Interior */}
                 <div className="cabinet-glass rounded-2xl border border-sky-900/40 bg-gradient-to-b from-[#162030] via-[#121926] to-[#0E131D] p-2.5">
-                  <div
-                    className={`grid gap-2 ${
-                      displayedSlots.length > 6 ? "grid-cols-3" : "grid-cols-3"
-                    }`}
-                  >
+                  <div className="grid grid-cols-3 gap-2">
                     {displayedSlots.map((slot) => {
                       const cap = getSlotCapacity(selectedMachine.upgrades.highCapCoils);
                       const qty = getSlotQty(slot);
@@ -825,7 +1097,6 @@ export function VendBenchApp() {
                           }}
                           className="group relative flex min-h-[112px] flex-col items-center justify-between rounded-xl border border-slate-700/70 bg-[#0B0F17]/80 p-2 text-center transition hover:border-emerald-400/60 active:scale-[0.96]"
                         >
-                          {/* Top Row: Slot # & Status LED */}
                           <div className="flex w-full items-center justify-between">
                             <span className="font-mono text-[9px] text-slate-500">
                               A{slot.index + 1}
@@ -833,7 +1104,6 @@ export function VendBenchApp() {
                             <span className={`h-2 w-2 rounded-full ${ledColor}`} />
                           </div>
 
-                          {/* Product SVG + Spiral Coil */}
                           <div className="relative flex flex-col items-center">
                             {slot.skuId ? (
                               <ProductSvg
@@ -847,10 +1117,12 @@ export function VendBenchApp() {
                                 +
                               </div>
                             )}
-                            <SpiralCoilSvg spinning={isDropping} className="-mt-1 h-3 w-14 opacity-70" />
+                            <SpiralCoilSvg
+                              spinning={isDropping}
+                              className="-mt-1 h-3 w-14 opacity-70"
+                            />
                           </div>
 
-                          {/* Stock Bar + Price Tag */}
                           <div className="w-full space-y-1">
                             <div className="h-1 w-full overflow-hidden rounded-full bg-slate-800">
                               <div
@@ -878,10 +1150,9 @@ export function VendBenchApp() {
                     })}
                   </div>
 
-                  {/* Dispense Tray */}
                   <div className="mt-2.5 flex items-center justify-between rounded-xl border border-slate-800 bg-[#080B10] px-3 py-2">
                     <span className="font-mono text-[10px] tracking-widest text-slate-500 uppercase">
-                      PUSH • DISPENSE TRAY
+                      TAP ANY COIL TO EDIT
                     </span>
                     <span className="font-mono text-[10px] text-slate-400 tabular-nums">
                       Depot {depotUsed}/{depotCap}
@@ -891,7 +1162,7 @@ export function VendBenchApp() {
               </section>
 
               {/* Quick Batch Controls */}
-              <div data-tour="batch-actions" className="grid grid-cols-2 gap-2">
+              <div className="grid grid-cols-2 gap-2">
                 <button
                   type="button"
                   onClick={() => applyAction(restockMachineAll(state, selectedMachine.locationId))}
@@ -915,27 +1186,12 @@ export function VendBenchApp() {
                   </span>
                 </button>
               </div>
-
-              {/* Prominent RUN DAY CTA */}
-              <button
-                type="button"
-                data-tour="run-day"
-                disabled={state.status !== "playing" || isDropping}
-                onClick={handleRunDay}
-                className="flex min-h-[56px] w-full items-center justify-between rounded-2xl bg-emerald-500 px-5 py-3 font-mono text-base font-black text-slate-950 shadow-lg shadow-emerald-500/20 transition hover:bg-emerald-400 active:scale-[0.98] disabled:opacity-50"
-              >
-                <span>RUN DAY {state.day}</span>
-                <span className="rounded-lg bg-slate-950/15 px-2.5 py-1 text-xs font-extrabold">
-                  SIMULATE →
-                </span>
-              </button>
             </div>
           )}
 
-          {/* ================= TAB 2: SUPPLY ================= */}
-          {activeTab === "supply" && (
-            <div className="space-y-3 pb-24">
-              {/* Wholesaler Tabs */}
+          {/* ================= SUB-VIEW: ORDER SUPPLIES ================= */}
+          {activeView === "supply" && (
+            <div className="animate-view-in space-y-3 pb-32">
               <div className="grid grid-cols-3 gap-1.5 rounded-2xl bg-[#111318] p-1">
                 {WHOLESALER_LIST.map((ws) => {
                   const unlocked = state.unlockedWholesalers[ws.id];
@@ -961,7 +1217,6 @@ export function VendBenchApp() {
                 })}
               </div>
 
-              {/* Depot Capacity & Pending Deliveries */}
               <div className="rounded-2xl border border-slate-700/80 bg-[#14171E] p-3">
                 <div className="flex items-center justify-between text-xs">
                   <span className="font-semibold text-slate-300">Depot Storage</span>
@@ -994,7 +1249,6 @@ export function VendBenchApp() {
                 )}
               </div>
 
-              {/* Locked Wholesaler Unlock Card */}
               {!state.unlockedWholesalers[selectedWholesaler] ? (
                 <div className="rounded-2xl border border-amber-500/40 bg-amber-500/10 p-4 text-center">
                   <h3 className="text-base font-bold text-white">
@@ -1013,11 +1267,9 @@ export function VendBenchApp() {
                 </div>
               ) : (
                 <>
-                  <div className="flex items-center justify-between px-1 font-mono text-[11px] text-slate-400">
-                    <span>{WHOLESALERS[selectedWholesaler].tagline}</span>
+                  <div className="px-1 font-mono text-[11px] text-slate-400">
+                    {WHOLESALERS[selectedWholesaler].tagline}
                   </div>
-
-                  {/* SKU Order Cards */}
                   <div className="space-y-2">
                     {SKU_LIST.filter((s) => s.suppliers.includes(selectedWholesaler)).map((sku) => {
                       const inCart = cart[sku.id] ?? 0;
@@ -1105,7 +1357,7 @@ export function VendBenchApp() {
 
               {/* Sticky Order Cart Drawer */}
               {cartSummary.units > 0 && (
-                <div className="fixed right-0 bottom-[calc(4.6rem+env(safe-area-inset-bottom))] left-0 z-30 mx-auto max-w-[480px] px-3">
+                <div className="fixed right-0 bottom-[calc(0.75rem+env(safe-area-inset-bottom))] left-0 z-30 mx-auto max-w-[480px] px-3">
                   <div className="rounded-2xl border border-emerald-500/60 bg-[#13171F]/95 p-3 shadow-2xl backdrop-blur-md">
                     <div className="flex items-center justify-between font-mono text-xs tabular-nums">
                       <span className="text-slate-300">
@@ -1154,105 +1406,30 @@ export function VendBenchApp() {
             </div>
           )}
 
-          {/* ================= TAB 3: OPS ================= */}
-          {activeTab === "ops" && (
-            <div className="space-y-4">
-              {/* Active Market Event Card */}
-              {state.activeEvent && (
-                <section className="rounded-2xl border border-amber-500/60 bg-amber-500/10 p-3.5">
-                  <div className="flex items-center justify-between">
-                    <span className="font-mono text-[10px] font-black uppercase text-amber-400">
-                      ⚡ DAY {state.activeEvent.day} EVENT CARD
-                    </span>
-                    {state.activeEvent.resolved && (
-                      <span className="rounded-full bg-emerald-500/20 px-2 py-0.5 font-mono text-[10px] font-bold text-emerald-300">
-                        RESOLVED ✓
-                      </span>
-                    )}
-                  </div>
-                  <h3 className="mt-1 text-sm font-bold text-white">{state.activeEvent.title}</h3>
-                  <p className="mt-0.5 text-xs text-slate-300">{state.activeEvent.summary}</p>
-                  <div className="mt-3 space-y-2">
-                    {state.activeEvent.options.map((opt) => {
-                      const chosen = state.activeEvent?.chosenOptionId === opt.id;
-                      return (
-                        <button
-                          key={opt.id}
-                          type="button"
-                          disabled={state.activeEvent?.resolved}
-                          onClick={() => applyAction(resolveEventOption(state, opt.id))}
-                          className={`flex min-h-[48px] w-full items-center justify-between rounded-xl border px-3 py-2 text-left transition active:scale-[0.98] ${
-                            chosen
-                              ? "border-emerald-500 bg-emerald-500/20 text-white"
-                              : "border-slate-700 bg-[#14171E] text-slate-100 disabled:opacity-45"
-                          }`}
-                        >
-                          <div>
-                            <div className="text-xs font-bold">{opt.label}</div>
-                            <div className="font-mono text-[10px] text-slate-400">
-                              {opt.effectTag}
-                            </div>
-                          </div>
-                          <div className="flex items-center gap-1.5 font-mono text-[11px] font-bold">
-                            {opt.cashDelta ? (
-                              <span
-                                className={
-                                  opt.cashDelta > 0 ? "text-emerald-400" : "text-amber-300"
-                                }
-                              >
-                                {opt.cashDelta > 0 ? `+$${opt.cashDelta}` : `-$${Math.abs(opt.cashDelta)}`}
-                              </span>
-                            ) : null}
-                            {opt.timeCost ? (
-                              <span className="rounded bg-slate-800 px-1.5 py-0.5 text-slate-300">
-                                {opt.timeCost}m
-                              </span>
-                            ) : null}
-                          </div>
-                        </button>
-                      );
-                    })}
-                  </div>
-                </section>
-              )}
+          {/* ================= SUB-VIEW: UPGRADES ================= */}
+          {activeView === "upgrades" && (
+            <div className="animate-view-in space-y-4">
+              {/* Machine selector */}
+              <div className="flex items-center gap-1.5 overflow-x-auto pb-1">
+                {state.machines.map((m) => (
+                  <button
+                    key={m.locationId}
+                    type="button"
+                    onClick={() => {
+                      sfx.play("click");
+                      setSelectedLocId(m.locationId);
+                    }}
+                    className={`min-h-[40px] shrink-0 rounded-full border px-3 py-1.5 text-xs font-bold transition active:scale-95 ${
+                      m.locationId === selectedMachine.locationId
+                        ? "border-emerald-500 bg-emerald-500/15 text-white"
+                        : "border-slate-700 bg-[#20242D] text-slate-400"
+                    }`}
+                  >
+                    {LOCATIONS[m.locationId].shortName}
+                  </button>
+                ))}
+              </div>
 
-              {/* Promo Launcher */}
-              <section className="rounded-2xl border border-slate-700/80 bg-[#14171E] p-3">
-                <div className="flex items-center justify-between">
-                  <h3 className="font-mono text-xs font-black uppercase text-slate-300">
-                    Marketing Promo ({LOCATIONS[selectedMachine.locationId].shortName})
-                  </h3>
-                  <span className="font-mono text-[10px] text-slate-400">
-                    {selectedMachine.lastPromoDay !== null &&
-                    state.day - selectedMachine.lastPromoDay <= 4
-                      ? "⚠ Fatigued (50%)"
-                      : "Fresh Reach"}
-                  </span>
-                </div>
-                <div className="mt-2.5 grid grid-cols-1 gap-2">
-                  {PROMO_CHANNEL_LIST.map((ch) => (
-                    <button
-                      key={ch.id}
-                      type="button"
-                      onClick={() =>
-                        applyAction(launchPromo(state, ch.id, selectedMachine.locationId))
-                      }
-                      className="flex min-h-[48px] items-center justify-between rounded-xl border border-slate-700 bg-[#1B202A] px-3 py-2 text-left active:scale-[0.98]"
-                    >
-                      <div>
-                        <div className="text-xs font-bold text-white">{ch.name}</div>
-                        <div className="text-[11px] text-slate-400">{ch.shortDesc}</div>
-                      </div>
-                      <div className="text-right font-mono text-xs font-bold">
-                        <div className="text-emerald-400">${ch.cost}</div>
-                        <div className="text-[10px] text-slate-400">{ch.timeCost}m</div>
-                      </div>
-                    </button>
-                  ))}
-                </div>
-              </section>
-
-              {/* Machine Upgrades */}
               <section className="rounded-2xl border border-slate-700/80 bg-[#14171E] p-3">
                 <h3 className="font-mono text-xs font-black uppercase text-slate-300">
                   Machine Upgrades • {LOCATIONS[selectedMachine.locationId].shortName}
@@ -1268,7 +1445,7 @@ export function VendBenchApp() {
                         onClick={() =>
                           applyAction(buyMachineUpgrade(state, selectedMachine.locationId, u.id))
                         }
-                        className={`flex min-h-[82px] flex-col justify-between rounded-xl border p-2.5 text-left transition active:scale-95 ${
+                        className={`flex min-h-[86px] flex-col justify-between rounded-xl border p-2.5 text-left transition active:scale-95 ${
                           owned
                             ? "border-emerald-500/40 bg-emerald-500/10"
                             : "border-slate-700 bg-[#1B202A]"
@@ -1293,7 +1470,6 @@ export function VendBenchApp() {
                 </div>
               </section>
 
-              {/* Global Upgrades */}
               <section className="rounded-2xl border border-slate-700/80 bg-[#14171E] p-3">
                 <h3 className="font-mono text-xs font-black uppercase text-slate-300">
                   Global Fleet Upgrades
@@ -1308,7 +1484,7 @@ export function VendBenchApp() {
                         type="button"
                         disabled={owned || Boolean(missingReq)}
                         onClick={() => applyAction(buyGlobalUpgrade(state, u.id))}
-                        className={`flex min-h-[50px] w-full items-center justify-between rounded-xl border px-3 py-2 text-left transition active:scale-[0.98] ${
+                        className={`flex min-h-[54px] w-full items-center justify-between rounded-xl border px-3 py-2 text-left transition active:scale-[0.98] ${
                           owned
                             ? "border-emerald-500/40 bg-emerald-500/10"
                             : "border-slate-700 bg-[#1B202A] disabled:opacity-45"
@@ -1330,25 +1506,30 @@ export function VendBenchApp() {
                   })}
                 </div>
               </section>
+            </div>
+          )}
 
-              {/* Location Scouting */}
+          {/* ================= SUB-VIEW: LEASE NEW MACHINES ================= */}
+          {activeView === "lease" && (
+            <div className="animate-view-in space-y-3">
               <section className="rounded-2xl border border-slate-700/80 bg-[#14171E] p-3">
                 <h3 className="font-mono text-xs font-black uppercase text-slate-300">
-                  Scout New Locations ({state.machines.length}/5)
+                  Scout & Lease Locations ({state.machines.length}/5 Owned)
                 </h3>
                 <div className="mt-2.5 space-y-2">
-                  {LOCATION_LIST.filter(
-                    (loc) => !state.machines.some((m) => m.locationId === loc.id),
-                  ).map((loc) => (
+                  {unownedLocations.map((loc) => (
                     <button
                       key={loc.id}
                       type="button"
                       onClick={() => {
                         const res = scoutLocation(state, loc.id);
                         applyAction(res);
-                        if (res.ok) setSelectedLocId(loc.id);
+                        if (res.ok) {
+                          setSelectedLocId(loc.id);
+                          setActiveView("stock");
+                        }
                       }}
-                      className="flex min-h-[60px] w-full items-center justify-between rounded-xl border border-slate-700 bg-[#1B202A] p-3 text-left active:scale-[0.98]"
+                      className="flex min-h-[68px] w-full items-center justify-between rounded-xl border border-slate-700 bg-[#1B202A] p-3 text-left transition hover:border-emerald-500/50 active:scale-[0.98]"
                     >
                       <div>
                         <div className="text-xs font-bold text-white">{loc.name}</div>
@@ -1363,8 +1544,8 @@ export function VendBenchApp() {
                       </div>
                     </button>
                   ))}
-                  {state.machines.length === LOCATION_LIST.length && (
-                    <p className="py-2 text-center font-mono text-xs text-emerald-400">
+                  {unownedLocations.length === 0 && (
+                    <p className="py-4 text-center font-mono text-xs text-emerald-400">
                       All 5 locations leased! Full city footprint unlocked.
                     </p>
                   )}
@@ -1373,13 +1554,72 @@ export function VendBenchApp() {
             </div>
           )}
 
-          {/* ================= TAB 4: LEDGER ================= */}
-          {activeTab === "ledger" && (
-            <div className="space-y-3">
-              {/* Net Worth Chart */}
+          {/* ================= SUB-VIEW: MARKETING & PROMOS ================= */}
+          {activeView === "marketing" && (
+            <div className="animate-view-in space-y-3">
+              <div className="flex items-center gap-1.5 overflow-x-auto pb-1">
+                {state.machines.map((m) => (
+                  <button
+                    key={m.locationId}
+                    type="button"
+                    onClick={() => {
+                      sfx.play("click");
+                      setSelectedLocId(m.locationId);
+                    }}
+                    className={`min-h-[40px] shrink-0 rounded-full border px-3 py-1.5 text-xs font-bold transition active:scale-95 ${
+                      m.locationId === selectedMachine.locationId
+                        ? "border-emerald-500 bg-emerald-500/15 text-white"
+                        : "border-slate-700 bg-[#20242D] text-slate-400"
+                    }`}
+                  >
+                    {LOCATIONS[m.locationId].shortName}
+                    {m.promoDaysLeft > 0 ? " 📣" : ""}
+                  </button>
+                ))}
+              </div>
+
+              <section className="rounded-2xl border border-slate-700/80 bg-[#14171E] p-3">
+                <div className="flex items-center justify-between">
+                  <h3 className="font-mono text-xs font-black uppercase text-slate-300">
+                    Launch Promo • {LOCATIONS[selectedMachine.locationId].shortName}
+                  </h3>
+                  <span className="font-mono text-[10px] text-slate-400">
+                    {selectedMachine.lastPromoDay !== null &&
+                    state.day - selectedMachine.lastPromoDay <= 4
+                      ? "⚠ Fatigued (50%)"
+                      : "Fresh Reach"}
+                  </span>
+                </div>
+                <div className="mt-2.5 space-y-2">
+                  {PROMO_CHANNEL_LIST.map((ch) => (
+                    <button
+                      key={ch.id}
+                      type="button"
+                      onClick={() =>
+                        applyAction(launchPromo(state, ch.id, selectedMachine.locationId))
+                      }
+                      className="flex min-h-[54px] w-full items-center justify-between rounded-xl border border-slate-700 bg-[#1B202A] px-3 py-2 text-left transition hover:border-emerald-500/50 active:scale-[0.98]"
+                    >
+                      <div>
+                        <div className="text-xs font-bold text-white">{ch.name}</div>
+                        <div className="text-[11px] text-slate-400">{ch.shortDesc}</div>
+                      </div>
+                      <div className="text-right font-mono text-xs font-bold">
+                        <div className="text-emerald-400">${ch.cost}</div>
+                        <div className="text-[10px] text-slate-400">{ch.timeCost}m</div>
+                      </div>
+                    </button>
+                  ))}
+                </div>
+              </section>
+            </div>
+          )}
+
+          {/* ================= SUB-VIEW: LEDGER ================= */}
+          {activeView === "ledger" && (
+            <div className="animate-view-in space-y-3">
               <NetWorthChart playerHistory={state.netWorthHistory} rivals={state.rivals} />
 
-              {/* Rival Scoreboard Cards */}
               <div className="grid grid-cols-3 gap-2 font-mono text-xs tabular-nums">
                 {state.rivals.map((r) => (
                   <div
@@ -1402,7 +1642,6 @@ export function VendBenchApp() {
                 ))}
               </div>
 
-              {/* Yesterday's P&L */}
               {lastReceipt ? (
                 <div className="rounded-2xl border border-slate-700/80 bg-[#14171E] p-3 font-mono text-xs tabular-nums">
                   <div className="mb-2 flex items-center justify-between">
@@ -1447,7 +1686,6 @@ export function VendBenchApp() {
                 </div>
               )}
 
-              {/* Top & Bottom SKU Margins */}
               {topSkus.length > 0 && (
                 <div className="rounded-2xl border border-slate-700/80 bg-[#14171E] p-3">
                   <div className="mb-2 font-mono text-[11px] font-bold uppercase text-slate-400">
@@ -1489,7 +1727,6 @@ export function VendBenchApp() {
                 </div>
               )}
 
-              {/* AI Rival Ticker */}
               <div className="rounded-2xl border border-slate-700/80 bg-[#14171E] p-3">
                 <div className="mb-2 font-mono text-[11px] font-bold uppercase text-slate-400">
                   AI Ghost Ticker Feed
@@ -1507,7 +1744,6 @@ export function VendBenchApp() {
                 </div>
               </div>
 
-              {/* Leaderboard Quick Button */}
               <button
                 type="button"
                 onClick={() => {
@@ -1525,50 +1761,30 @@ export function VendBenchApp() {
 
         {/* TOAST BANNER */}
         {toast && (
-          <div className="pointer-events-none fixed top-20 right-0 left-0 z-40 mx-auto flex max-w-[440px] justify-center px-4">
+          <div className="pointer-events-none fixed top-16 right-0 left-0 z-40 mx-auto flex max-w-[440px] justify-center px-4">
             <div className="animate-notice-in rounded-full border border-slate-600 bg-[#11141B]/95 px-4 py-2 font-mono text-xs font-semibold text-white shadow-xl">
               {toast}
             </div>
           </div>
         )}
 
-        {/* 4-TAB BOTTOM NAVIGATION (THUMB ZONE, >=44x44px) */}
-        <nav className="fixed right-0 bottom-0 left-0 z-30 mx-auto w-full max-w-[480px] border-t border-slate-800 bg-[#14161B]/95 px-2 pt-1.5 pb-[calc(0.5rem+env(safe-area-inset-bottom))] backdrop-blur-md">
-          <div className="grid grid-cols-4 gap-1">
-            {(
-              [
-                { id: "machines", label: "Machines", icon: "🧃" },
-                { id: "supply", label: "Supply", icon: "📦" },
-                { id: "ops", label: "Ops", icon: "⚡", badge: Boolean(unresolvedEvent) },
-                { id: "ledger", label: "Ledger", icon: "📈" },
-              ] as const
-            ).map((tab) => {
-              const active = activeTab === tab.id;
-              return (
-                <button
-                  key={tab.id}
-                  type="button"
-                  data-tour={`tab-${tab.id}`}
-                  onClick={() => {
-                    sfx.play("click");
-                    setActiveTab(tab.id);
-                  }}
-                  className={`relative flex min-h-[50px] flex-col items-center justify-center rounded-2xl transition active:scale-95 ${
-                    active
-                      ? "bg-emerald-500/15 text-emerald-400"
-                      : "text-slate-400 hover:text-slate-200"
-                  }`}
-                >
-                  <span className="text-base leading-none">{tab.icon}</span>
-                  <span className="mt-1 font-mono text-[10px] font-bold">{tab.label}</span>
-                  {"badge" in tab && tab.badge && (
-                    <span className="absolute top-1.5 right-4 h-2.5 w-2.5 animate-pulse rounded-full bg-amber-400" />
-                  )}
-                </button>
-              );
-            })}
+        {/* STICKY RUN DAY CTA ON DAY VIEW (No Footer Tabs!) */}
+        {activeView === "day" && (
+          <div className="fixed right-0 bottom-0 left-0 z-30 mx-auto w-full max-w-[480px] border-t border-slate-800/90 bg-[#14161B]/95 px-3 pt-2.5 pb-[calc(0.75rem+env(safe-area-inset-bottom))] backdrop-blur-md">
+            <button
+              type="button"
+              data-tour="run-day"
+              disabled={state.status !== "playing" || isDropping}
+              onClick={handleRunDay}
+              className="flex min-h-[54px] w-full items-center justify-between rounded-2xl bg-emerald-500 px-5 py-3 font-mono text-base font-black text-slate-950 shadow-lg shadow-emerald-500/20 transition hover:bg-emerald-400 active:scale-[0.98] disabled:opacity-50"
+            >
+              <span>RUN DAY {state.day}</span>
+              <span className="rounded-lg bg-slate-950/15 px-2.5 py-1 text-xs font-extrabold">
+                SIMULATE →
+              </span>
+            </button>
           </div>
-        </nav>
+        )}
 
         {/* SLOT BOTTOM SHEET */}
         {activeSlotIdx !== null && (
@@ -1661,7 +1877,7 @@ export function VendBenchApp() {
           />
         )}
 
-        {/* HUB MODAL (MODES / ARCHIVE / LEADERBOARD / ZERO-TYPING HANDLE) */}
+        {/* HUB MODAL */}
         {hubModal && (
           <MenuLeaderboardModal
             initialSection={hubModal}
@@ -1678,7 +1894,7 @@ export function VendBenchApp() {
               setAuth((prev) => ({ ...prev, displayName: newName }));
             }}
             onReplayTutorial={() => {
-              setActiveTab("machines");
+              setActiveView("day");
               setShowTutorial(true);
             }}
           />
@@ -1687,7 +1903,7 @@ export function VendBenchApp() {
         {/* INTERACTIVE UI SPOTLIGHT TUTORIAL */}
         <TutorialOverlay
           active={showTutorial && !showReceipt && !showSummary && !hubModal}
-          onSelectTab={(tab) => setActiveTab(tab)}
+          onEnsureDayView={ensureDayView}
           onComplete={() => {
             setTutorialCompleted(true);
             setShowTutorial(false);

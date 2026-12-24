@@ -9,65 +9,50 @@ export interface TutorialStep {
   title: string;
   body: string;
   badge: string;
-  tab?: "machines" | "supply" | "ops" | "ledger";
 }
 
 export const TUTORIAL_STEPS: TutorialStep[] = [
   {
-    id: "hud",
-    target: "hud-status",
-    badge: "HUD • SHIFT",
-    title: "Track Cash, Weather & 8h Shift",
-    body: "Every action costs shift minutes from your 8-hour bar (resets each morning). Tap the weather pill anytime to see demand boosts.",
-    tab: "machines",
+    id: "briefing",
+    target: "day-briefing",
+    badge: "DAY BRIEFING",
+    title: "Weather, Shift Hours & Daily Info",
+    body: "Start each morning here. Check today's weather effects, weekday traffic, and how many hours you've worked out of your 8-hour shift.",
   },
   {
-    id: "cabinet",
-    target: "cabinet-grid",
-    badge: "CABINET",
-    title: "Tap Any Coil to Stock or Price",
-    body: "Tap any slot to fill coils from Depot, tune prices in $0.25 steps, or swap SKUs. Watch LED dots: green is full, amber is low, rose is empty.",
-    tab: "machines",
-  },
-  {
-    id: "batch",
-    target: "batch-actions",
-    badge: "SHORTCUTS",
-    title: "Fast Restock & Sweet-Spot Pricing",
-    body: "Restock All tops up every slot in one machine visit. Auto-Optimize Prices snaps all slots to each location's sweet spot.",
-    tab: "machines",
+    id: "stock",
+    target: "task-stock",
+    badge: "TASK • STOCK",
+    title: "Stock & Price Your Machines",
+    body: "Tap here to open your glass-front cabinets, fill coils from Depot, tune prices in $0.25 steps, or auto-optimize to the sweet spot.",
   },
   {
     id: "supply",
-    target: "tab-supply",
-    badge: "SUPPLY TAB",
+    target: "task-supply",
+    badge: "TASK • SUPPLY",
     title: "Order Wholesale Inventory",
-    body: "Keep your Depot stocked from Metro, BulkBox (18% off 24+ units), and Artisan Fresh. Orders arrive next morning or in 2 days.",
-    tab: "supply",
+    body: "Keep your Depot full from Metro, BulkBox (18% off 24+ units), and Artisan Fresh. Orders arrive next morning or in 2 days.",
   },
   {
-    id: "ops",
-    target: "tab-ops",
-    badge: "OPS TAB",
-    title: "Events, Upgrades & New Locations",
-    body: "Respond to daily Market Event cards, launch traffic promos, install Chillers & 12-slot cabinets, and lease up to 5 city locations.",
-    tab: "ops",
+    id: "growth",
+    target: "task-upgrades",
+    badge: "TASK • GROW",
+    title: "Upgrades, Leasing & Marketing",
+    body: "Use your daily task list to install Chillers & 12-slot cabinets, lease up to 5 city locations, and launch traffic promos.",
   },
   {
     id: "ledger",
-    target: "tab-ledger",
-    badge: "LEDGER TAB",
+    target: "header-ledger",
+    badge: "LEDGER",
     title: "Race 3 AI Ghost Rivals",
-    body: "Compare your Net Worth curve against SafeBot-Mini, PromoGoblin-7B, and boss Frontier-V3 on the exact same 30-day seed.",
-    tab: "ledger",
+    body: "Tap Ledger in the header anytime to compare your Net Worth curve against SafeBot-Mini, PromoGoblin-7B, and boss Frontier-V3.",
   },
   {
     id: "run-day",
     target: "run-day",
     badge: "READY TO VEND",
     title: "Tap Run Day to Simulate Sales",
-    body: "When your cabinet is stocked and priced, hit Run Day to dispense items, collect cash, and print your daily thermal receipt!",
-    tab: "machines",
+    body: "Finished your daily tasks? Hit Run Day at the bottom to dispense items, collect cash, and print your daily thermal receipt!",
   },
 ];
 
@@ -80,30 +65,22 @@ interface Rect {
 
 interface Props {
   active: boolean;
-  onSelectTab: (tab: "machines" | "supply" | "ops" | "ledger") => void;
+  onEnsureDayView: () => void;
   onComplete: () => void;
 }
 
-export function TutorialOverlay({ active, onSelectTab, onComplete }: Props) {
+export function TutorialOverlay({ active, onEnsureDayView, onComplete }: Props) {
   const [stepIdx, setStepIdx] = useState(0);
   const [rect, setRect] = useState<Rect | null>(null);
   const [viewport, setViewport] = useState({ w: 390, h: 844 });
 
   const step = TUTORIAL_STEPS[stepIdx] ?? TUTORIAL_STEPS[0]!;
 
-  // Switch tab when step changes
   useEffect(() => {
     if (!active) return;
-    if (step.tab) {
-      onSelectTab(step.tab);
-    }
-  }, [active, step.tab, onSelectTab]);
-
-  // Reset step index when reopened
-  useEffect(() => {
-    if (!active) return;
+    onEnsureDayView();
     queueMicrotask(() => setStepIdx(0));
-  }, [active]);
+  }, [active, onEnsureDayView]);
 
   const measureTarget = useCallback(() => {
     if (!active || typeof window === "undefined") return;
@@ -149,12 +126,11 @@ export function TutorialOverlay({ active, onSelectTab, onComplete }: Props) {
   const isFirst = stepIdx === 0;
   const isLast = stepIdx === TUTORIAL_STEPS.length - 1;
 
-  // Decide whether tooltip goes above or below the spotlight
   const placeAbove = rect ? rect.top + rect.height / 2 > viewport.h * 0.52 : false;
   const cardTop = rect
     ? placeAbove
-      ? Math.max(12, rect.top - 208)
-      : Math.min(viewport.h - 216, rect.top + rect.height + 14)
+      ? Math.max(12, rect.top - 206)
+      : Math.min(viewport.h - 214, rect.top + rect.height + 14)
     : viewport.h * 0.35;
 
   const handleNext = () => {
@@ -175,7 +151,6 @@ export function TutorialOverlay({ active, onSelectTab, onComplete }: Props) {
 
   const handleSkip = () => {
     sfx.play("click");
-    onSelectTab("machines");
     onComplete();
   };
 
@@ -186,7 +161,6 @@ export function TutorialOverlay({ active, onSelectTab, onComplete }: Props) {
       aria-modal="true"
       aria-label="VendBench interactive UI tutorial"
     >
-      {/* Dimmed backdrop with glowing spotlight cutout */}
       {rect ? (
         <div
           className="tour-spotlight pointer-events-none fixed rounded-2xl border-2 border-emerald-400"
@@ -203,7 +177,6 @@ export function TutorialOverlay({ active, onSelectTab, onComplete }: Props) {
         <div className="fixed inset-0 bg-black/75" />
       )}
 
-      {/* Subtle pulsing ring around highlighted element */}
       {rect && (
         <div
           className="animate-tour-pulse pointer-events-none fixed rounded-2xl border-2 border-emerald-300/70"
@@ -216,7 +189,6 @@ export function TutorialOverlay({ active, onSelectTab, onComplete }: Props) {
         />
       )}
 
-      {/* Floating Tour Card */}
       <div
         key={step.id}
         className="animate-tour-card fixed right-0 left-0 mx-auto w-[calc(100%-24px)] max-w-[440px] rounded-2xl border border-emerald-500/50 bg-[#181B22] p-4 text-slate-100 shadow-2xl"
@@ -239,7 +211,6 @@ export function TutorialOverlay({ active, onSelectTab, onComplete }: Props) {
         <h3 className="mt-2 text-sm font-bold text-white">{step.title}</h3>
         <p className="mt-1 text-xs leading-relaxed text-slate-300">{step.body}</p>
 
-        {/* Progress Dots + Navigation */}
         <div className="mt-3.5 flex items-center justify-between gap-2">
           <div className="flex items-center gap-1.5" aria-hidden="true">
             {TUTORIAL_STEPS.map((s, idx) => (

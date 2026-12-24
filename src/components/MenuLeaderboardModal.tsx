@@ -313,7 +313,7 @@ export function MenuLeaderboardModal({
               <div>
                 <div className="text-xs font-bold text-white">Interactive UI Tutorial</div>
                 <div className="text-[11px] text-slate-400">
-                  Highlight HUD, cabinet slots, tabs & Run Day
+                  Highlight daily briefing, tasks, Ledger & Run Day
                 </div>
               </div>
               <span className="rounded-lg bg-emerald-500/15 px-2.5 py-1 font-mono text-[11px] font-bold text-emerald-300">
