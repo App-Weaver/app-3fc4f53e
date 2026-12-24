@@ -103,7 +103,7 @@ export function VendBenchApp() {
   const [activeView, setActiveView] = useState<ActiveView>("day");
   const [selectedLocId, setSelectedLocId] = useState<LocationId>("tech_office");
   const [activeSlotIdx, setActiveSlotIdx] = useState<number | null>(null);
-  const [selectedWholesaler, setSelectedWholesaler] = useState<WholesalerId>("metro");
+  const [orderingWholesaler, setOrderingWholesaler] = useState<WholesalerId | null>(null);
   const [cart, setCart] = useState<Partial<Record<SkuId, number>>>({});
 
   // Drop animation + receipt + summary modals
@@ -332,19 +332,22 @@ export function VendBenchApp() {
   }, [state.machines, state.globalUpgrades]);
 
   const cartSummary = useMemo(() => {
+    if (!orderingWholesaler) {
+      return { units: 0, subtotal: 0, fee: 0, total: 0, projectedCash: roundMoney(state.cash - dailyRent) };
+    }
     let units = 0;
     let subtotal = 0;
     for (const [skuId, qty] of Object.entries(cart) as [SkuId, number][]) {
       if (qty > 0) {
         units += qty;
-        subtotal += getWholesaleUnitPrice(state, selectedWholesaler, skuId, qty) * qty;
+        subtotal += getWholesaleUnitPrice(state, orderingWholesaler, skuId, qty) * qty;
       }
     }
-    const fee = units > 0 ? WHOLESALERS[selectedWholesaler].fee : 0;
+    const fee = units > 0 ? WHOLESALERS[orderingWholesaler].fee : 0;
     const total = roundMoney(subtotal + fee);
     const projectedCash = roundMoney(state.cash - total - dailyRent);
     return { units, subtotal: roundMoney(subtotal), fee, total, projectedCash };
-  }, [cart, selectedWholesaler, state, dailyRent]);
+  }, [cart, orderingWholesaler, state, dailyRent]);
 
   const finishDropToReceipt = useCallback(() => {
     for (const id of dropTimersRef.current) window.clearTimeout(id);
@@ -490,6 +493,10 @@ export function VendBenchApp() {
   const openView = (view: ActiveView) => {
     sfx.play("click");
     setActiveView(view);
+    if (view !== "supply") {
+      setOrderingWholesaler(null);
+      setCart({});
+    }
   };
 
   const { top: topSkus, bottom: bottomSkus } = useMemo(() => getTopAndBottomSkus(state), [state]);
@@ -622,14 +629,26 @@ export function VendBenchApp() {
           <div className="flex items-center justify-between border-b border-slate-800/80 bg-[#161920] px-3 py-2">
             <button
               type="button"
-              onClick={() => openView("day")}
-              className="flex min-h-[40px] items-center gap-1.5 rounded-xl border border-slate-700 bg-[#20242E] px-3 font-mono text-xs font-bold text-slate-100 transition active:scale-95"
+              onClick={() => {
+                if (activeView === "supply" && orderingWholesaler) {
+                  sfx.play("click");
+                  setOrderingWholesaler(null);
+                  setCart({});
+                } else {
+                  openView("day");
+                }
+              }}
+              className="flex min-h-[40px] items-center gap-1.5 rounded-xl border border-slate-700 bg-[#20242E] px-3 font-mono text-xs font-bold text-slate-100 transition hover:border-slate-500 active:scale-95"
             >
               <span>←</span>
-              <span>Day {state.day}</span>
+              <span>
+                {activeView === "supply" && orderingWholesaler ? "Vendors" : `Day ${state.day}`}
+              </span>
             </button>
             <span className="truncate px-2 font-mono text-xs font-black uppercase tracking-wide text-slate-300">
-              {subViewTitle[activeView]}
+              {activeView === "supply" && orderingWholesaler
+                ? WHOLESALERS[orderingWholesaler].name
+                : subViewTitle[activeView]}
             </span>
             <span
               className={`rounded-lg border px-2 py-1 font-mono text-[11px] font-bold tabular-nums ${
@@ -1192,48 +1211,32 @@ export function VendBenchApp() {
           {/* ================= SUB-VIEW: ORDER SUPPLIES ================= */}
           {activeView === "supply" && (
             <div className="animate-view-in space-y-3 pb-32">
-              <div className="grid grid-cols-3 gap-1.5 rounded-2xl bg-[#111318] p-1">
-                {WHOLESALER_LIST.map((ws) => {
-                  const unlocked = state.unlockedWholesalers[ws.id];
-                  const active = selectedWholesaler === ws.id;
-                  return (
-                    <button
-                      key={ws.id}
-                      type="button"
-                      onClick={() => {
-                        sfx.play("click");
-                        setSelectedWholesaler(ws.id);
-                        setCart({});
-                      }}
-                      className={`min-h-[42px] rounded-xl px-2 font-mono text-xs font-bold transition ${
-                        active
-                          ? "bg-emerald-500 text-slate-950"
-                          : "text-slate-400 hover:text-white"
-                      }`}
-                    >
-                      {ws.shortName} {!unlocked && "🔒"}
-                    </button>
-                  );
-                })}
-              </div>
-
-              <div className="rounded-2xl border border-slate-700/80 bg-[#14171E] p-3">
+              {/* Depot Storage at Top */}
+              <div className="rounded-2xl border border-slate-700/80 bg-[#14171E] p-3.5 shadow-inner">
                 <div className="flex items-center justify-between text-xs">
-                  <span className="font-semibold text-slate-300">Depot Storage</span>
+                  <span className="font-bold text-white">Depot Storage</span>
                   <span className="font-mono font-bold text-white tabular-nums">
                     {depotUsed} / {depotCap} units
                   </span>
                 </div>
-                <div className="mt-1.5 h-2 w-full overflow-hidden rounded-full bg-slate-800">
+                <div className="mt-1.5 h-2.5 w-full overflow-hidden rounded-full bg-slate-800">
                   <div
-                    className={`h-full rounded-full ${
+                    className={`h-full rounded-full transition-all duration-300 ${
                       depotUsed >= depotCap * 0.9 ? "bg-amber-400" : "bg-sky-400"
                     }`}
                     style={{ width: `${Math.min(100, (depotUsed / depotCap) * 100)}%` }}
                   />
                 </div>
+                <div className="mt-1.5 flex items-center justify-between font-mono text-[10px] text-slate-400 tabular-nums">
+                  <span>{Math.max(0, depotCap - depotUsed)}u available capacity</span>
+                  {cartSummary.units > 0 && (
+                    <span className="font-bold text-emerald-400">
+                      +{cartSummary.units}u in cart
+                    </span>
+                  )}
+                </div>
                 {state.pendingDeliveries.length > 0 && (
-                  <div className="mt-2 flex flex-wrap gap-1.5">
+                  <div className="mt-2.5 flex flex-wrap gap-1.5">
                     {state.pendingDeliveries.map((d) => {
                       const units = d.items.reduce((s, i) => s + i.qty, 0);
                       return (
@@ -1249,38 +1252,104 @@ export function VendBenchApp() {
                 )}
               </div>
 
-              {!state.unlockedWholesalers[selectedWholesaler] ? (
-                <div className="rounded-2xl border border-amber-500/40 bg-amber-500/10 p-4 text-center">
-                  <h3 className="text-base font-bold text-white">
-                    {WHOLESALERS[selectedWholesaler].name}
-                  </h3>
-                  <p className="mt-1 text-xs text-slate-300">
-                    {WHOLESALERS[selectedWholesaler].tagline}
-                  </p>
-                  <button
-                    type="button"
-                    onClick={() => applyAction(unlockWholesaler(state, selectedWholesaler))}
-                    className="mt-3 min-h-[46px] rounded-xl bg-amber-400 px-5 py-2.5 font-mono text-xs font-black text-slate-950 active:scale-95"
-                  >
-                    UNLOCK ACCOUNT ({WHOLESALERS[selectedWholesaler].unlockTime}m)
-                  </button>
-                </div>
+              {/* Vendor List or Active Vendor Order Catalog */}
+              {!orderingWholesaler ? (
+                <section className="space-y-2.5">
+                  <div className="flex items-center justify-between px-1">
+                    <h2 className="font-mono text-[11px] font-black uppercase tracking-wider text-slate-400">
+                      Wholesale Vendors
+                    </h2>
+                    <span className="font-mono text-[10px] text-slate-500">
+                      {ACTION_COSTS.placeOrder}m per order
+                    </span>
+                  </div>
+
+                  {WHOLESALER_LIST.map((ws) => {
+                    const unlocked = state.unlockedWholesalers[ws.id];
+                    const skuCount = SKU_LIST.filter((s) => s.suppliers.includes(ws.id)).length;
+                    return (
+                      <div
+                        key={ws.id}
+                        className={`rounded-2xl border p-3.5 transition ${
+                          unlocked
+                            ? "border-slate-700/80 bg-[#1B2029] hover:border-slate-600"
+                            : "border-amber-500/35 bg-amber-500/5"
+                        }`}
+                      >
+                        <div className="flex items-start justify-between gap-2">
+                          <div className="min-w-0">
+                            <div className="flex items-center gap-2">
+                              <h3 className="text-sm font-bold text-white">{ws.name}</h3>
+                              {!unlocked && (
+                                <span className="rounded-full bg-amber-500/20 px-2 py-0.5 font-mono text-[10px] font-bold text-amber-300">
+                                  🔒 Locked
+                                </span>
+                              )}
+                            </div>
+                            <p className="mt-0.5 text-xs text-slate-400">{ws.tagline}</p>
+                            <div className="mt-2 flex flex-wrap items-center gap-1.5 font-mono text-[10px]">
+                              <span className="rounded-md bg-slate-800/90 px-2 py-0.5 text-slate-300">
+                                {ws.deliveryDays}d delivery
+                              </span>
+                              <span className="rounded-md bg-slate-800/90 px-2 py-0.5 text-slate-300">
+                                ${ws.fee} fee
+                              </span>
+                              <span className="rounded-md bg-slate-800/90 px-2 py-0.5 text-slate-300">
+                                {skuCount} SKUs
+                              </span>
+                            </div>
+                          </div>
+                        </div>
+
+                        <div className="mt-3">
+                          {unlocked ? (
+                            <button
+                              type="button"
+                              onClick={() => {
+                                sfx.play("click");
+                                setOrderingWholesaler(ws.id);
+                                setCart({});
+                              }}
+                              className="flex min-h-[44px] w-full items-center justify-center gap-2 rounded-xl bg-emerald-500 px-4 py-2.5 font-mono text-xs font-black text-slate-950 shadow-sm transition hover:bg-emerald-400 active:scale-[0.98]"
+                            >
+                              <span>Place order</span>
+                              <span className="rounded-md bg-slate-950/15 px-1.5 py-0.5 text-[10px]">
+                                {ACTION_COSTS.placeOrder}m
+                              </span>
+                            </button>
+                          ) : (
+                            <button
+                              type="button"
+                              onClick={() => applyAction(unlockWholesaler(state, ws.id))}
+                              className="flex min-h-[44px] w-full items-center justify-center gap-2 rounded-xl bg-amber-400 px-4 py-2.5 font-mono text-xs font-black text-slate-950 transition hover:bg-amber-300 active:scale-[0.98]"
+                            >
+                              <span>Unlock Vendor</span>
+                              <span className="rounded-md bg-slate-950/15 px-1.5 py-0.5 text-[10px]">
+                                {ws.unlockTime}m
+                              </span>
+                            </button>
+                          )}
+                        </div>
+                      </div>
+                    );
+                  })}
+                </section>
               ) : (
-                <>
-                  <div className="px-1 font-mono text-[11px] text-slate-400">
-                    {WHOLESALERS[selectedWholesaler].tagline}
+                <div className="animate-view-in space-y-2.5">
+                  <div className="flex items-center justify-between px-1 font-mono text-[11px] text-slate-400">
+                    <span>{WHOLESALERS[orderingWholesaler].tagline}</span>
                   </div>
                   <div className="space-y-2">
-                    {SKU_LIST.filter((s) => s.suppliers.includes(selectedWholesaler)).map((sku) => {
+                    {SKU_LIST.filter((s) => s.suppliers.includes(orderingWholesaler)).map((sku) => {
                       const inCart = cart[sku.id] ?? 0;
                       const unitPrice = getWholesaleUnitPrice(
                         state,
-                        selectedWholesaler,
+                        orderingWholesaler,
                         sku.id,
                         inCart || 1,
                       );
                       const hasBulkDiscount =
-                        selectedWholesaler === "bulkbox" && inCart >= 24;
+                        orderingWholesaler === "bulkbox" && inCart >= 24;
                       const inDepot = getDepotSkuQty(state.depot, sku.id);
                       const margin = roundMoney(sku.fairPrice - unitPrice);
 
@@ -1321,7 +1390,7 @@ export function VendBenchApp() {
                                   sfx.play("click");
                                   setCart((c) => ({ ...c, [sku.id]: 0 }));
                                 }}
-                                className="rounded-lg bg-slate-800 px-2 py-1 font-mono text-xs font-bold text-emerald-300"
+                                className="rounded-lg bg-slate-800 px-2 py-1 font-mono text-xs font-bold text-emerald-300 transition active:scale-95"
                               >
                                 ×{inCart} ✕
                               </button>
@@ -1338,13 +1407,13 @@ export function VendBenchApp() {
                                   setCart((c) => ({ ...c, [sku.id]: (c[sku.id] ?? 0) + qty }));
                                 }}
                                 className={`min-h-[40px] rounded-xl border font-mono text-xs font-bold transition active:scale-95 ${
-                                  selectedWholesaler === "bulkbox" && qty === 24
+                                  orderingWholesaler === "bulkbox" && qty === 24
                                     ? "border-emerald-500/60 bg-emerald-500/15 text-emerald-300"
                                     : "border-slate-700 bg-slate-800/90 text-slate-200"
                                 }`}
                               >
                                 +{qty}
-                                {selectedWholesaler === "bulkbox" && qty === 24 ? " (-18%)" : ""}
+                                {orderingWholesaler === "bulkbox" && qty === 24 ? " (-18%)" : ""}
                               </button>
                             ))}
                           </div>
@@ -1352,13 +1421,13 @@ export function VendBenchApp() {
                       );
                     })}
                   </div>
-                </>
+                </div>
               )}
 
               {/* Sticky Order Cart Drawer */}
-              {cartSummary.units > 0 && (
+              {orderingWholesaler && cartSummary.units > 0 && (
                 <div className="fixed right-0 bottom-[calc(0.75rem+env(safe-area-inset-bottom))] left-0 z-30 mx-auto max-w-[480px] px-3">
-                  <div className="rounded-2xl border border-emerald-500/60 bg-[#13171F]/95 p-3 shadow-2xl backdrop-blur-md">
+                  <div className="animate-view-in rounded-2xl border border-emerald-500/60 bg-[#13171F]/95 p-3 shadow-2xl backdrop-blur-md">
                     <div className="flex items-center justify-between font-mono text-xs tabular-nums">
                       <span className="text-slate-300">
                         Cart: <strong className="text-white">{cartSummary.units}u</strong> (fee $
@@ -1384,18 +1453,21 @@ export function VendBenchApp() {
                       <button
                         type="button"
                         onClick={() => setCart({})}
-                        className="min-h-[44px] rounded-xl border border-slate-700 bg-slate-800 px-3 font-mono text-xs font-bold text-slate-300"
+                        className="min-h-[44px] rounded-xl border border-slate-700 bg-slate-800 px-3 font-mono text-xs font-bold text-slate-300 transition active:scale-95"
                       >
                         Clear
                       </button>
                       <button
                         type="button"
                         onClick={() => {
-                          const res = placeWholesaleOrder(state, selectedWholesaler, cart);
+                          const res = placeWholesaleOrder(state, orderingWholesaler, cart);
                           applyAction(res);
-                          if (res.ok) setCart({});
+                          if (res.ok) {
+                            setCart({});
+                            setOrderingWholesaler(null);
+                          }
                         }}
-                        className="min-h-[44px] flex-1 rounded-xl bg-emerald-500 font-mono text-xs font-black text-slate-950 active:scale-95"
+                        className="min-h-[44px] flex-1 rounded-xl bg-emerald-500 font-mono text-xs font-black text-slate-950 transition hover:bg-emerald-400 active:scale-95"
                       >
                         CONFIRM ORDER ({ACTION_COSTS.placeOrder}m)
                       </button>
