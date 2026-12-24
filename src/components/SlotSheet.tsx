@@ -52,53 +52,53 @@ export function SlotSheet({
   const cue = slot.skuId ? getPriceCue(slot.price, slot.skuId, machine.locationId) : null;
   const cueStyles =
     cue?.level === "bargain"
-      ? "bg-sky-500/20 text-sky-300 border-sky-500/40"
+      ? "bg-[#DDF0F4] text-[#2E7D8E] border-[#2D1E17]"
       : cue?.level === "sweet"
-        ? "bg-emerald-500/20 text-emerald-300 border-emerald-500/40"
+        ? "bg-[#DFF3E8] text-[#35865B] border-[#2D1E17]"
         : cue?.level === "pricey"
-          ? "bg-amber-500/20 text-amber-300 border-amber-500/40"
-          : "bg-rose-500/20 text-rose-300 border-rose-500/40";
+          ? "bg-[#FCECD2] text-[#C67B1B] border-[#2D1E17]"
+          : "bg-[#FBDCDC] text-[#DF4B4B] border-[#2D1E17]";
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-end justify-center bg-black/70 backdrop-blur-[2px]"
+      className="fixed inset-0 z-50 flex items-end justify-center bg-[#2D1E17]/55 backdrop-blur-[2px]"
       onClick={onClose}
     >
       <div
-        className="animate-sheet-up max-h-[86vh] w-full max-w-[480px] overflow-y-auto rounded-t-3xl border-t border-slate-700 bg-[#1B1F27] p-4 pb-[calc(1.25rem+env(safe-area-inset-bottom))] text-slate-100 shadow-2xl"
+        className="animate-sheet-up max-h-[86vh] w-full max-w-[480px] overflow-y-auto rounded-t-3xl border-t border-[#2D1E17] bg-[#FFF9EE] p-4 pb-[calc(1.25rem+env(safe-area-inset-bottom))] text-[#2D1E17] shadow-[0_4px_0_#2D1E17]"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="mx-auto mb-3 h-1.5 w-12 rounded-full bg-slate-600" />
+        <div className="mx-auto mb-3 h-1.5 w-12 rounded-full bg-[#9C8677]" />
 
         {/* Header */}
         <div className="flex items-center justify-between gap-3">
           <div className="flex items-center gap-3">
-            <div className="flex h-14 w-14 items-center justify-center rounded-2xl border border-slate-700 bg-[#11141A]">
+            <div className="flex h-14 w-14 items-center justify-center rounded-2xl border-2 border-[#2D1E17] bg-[#FFF9EE]">
               {sku ? (
                 <ProductSvg skuId={sku.id} className="h-11 w-11" />
               ) : (
-                <span className="font-mono text-xs text-slate-500">EMPTY</span>
+                <span className="font-mono text-xs text-[#9C8677]">EMPTY</span>
               )}
             </div>
             <div>
               <div className="flex items-center gap-2">
-                <span className="rounded bg-slate-800 px-1.5 py-0.5 font-mono text-[10px] text-slate-400">
+                <span className="rounded bg-[#EFE2C6] px-1.5 py-0.5 font-mono text-[10px] text-[#6B5549]">
                   COIL #{slotIndex + 1}
                 </span>
-                <span className="text-[11px] text-slate-400">
+                <span className="text-[11px] text-[#6B5549]">
                   {LOCATIONS[machine.locationId].shortName}
                 </span>
               </div>
-              <h3 className="text-base font-bold text-white">
+              <h3 className="text-base font-bold text-[#2D1E17]">
                 {sku ? sku.name : "Empty Coil Slot"}
               </h3>
-              <p className="font-mono text-xs text-slate-400 tabular-nums">
-                In Coil: <span className="text-white">{qty}/{cap}</span> • Depot:{" "}
+              <p className="font-mono text-xs text-[#6B5549] tabular-nums">
+                In Coil: <span className="text-[#2D1E17]">{qty}/{cap}</span> • Depot:{" "}
                 <span className={depotAvail > 0 ? "text-emerald-400" : "text-rose-400"}>
                   {depotAvail}
                 </span>
                 {minDaysLeft !== null && (
-                  <span className="ml-2 text-amber-400">• {minDaysLeft}d left</span>
+                  <span className="ml-2 text-[#C67B1B]">• {minDaysLeft}d left</span>
                 )}
               </p>
             </div>
@@ -107,7 +107,7 @@ export function SlotSheet({
           <button
             type="button"
             onClick={onClose}
-            className="flex h-11 w-11 items-center justify-center rounded-xl border border-slate-700 bg-slate-800/80 text-slate-300 active:scale-95"
+            className="flex h-11 w-11 items-center justify-center rounded-xl border-2 border-[#2D1E17] bg-[#EFE2C6] text-[#6B5549] active:scale-95"
             aria-label="Close slot sheet"
           >
             ✕
@@ -118,10 +118,10 @@ export function SlotSheet({
         {sku && (
           <div className="mt-4 space-y-3">
             {/* Restock Row */}
-            <div className="rounded-2xl border border-slate-700/70 bg-[#14171E] p-3">
+            <div className="rounded-2xl border-2 border-[#2D1E17] bg-[#FFF9EE] p-3">
               <div className="mb-2 flex items-center justify-between text-xs">
-                <span className="font-semibold text-slate-300">Restock Coil</span>
-                <span className="rounded-full bg-slate-800 px-2 py-0.5 font-mono text-[11px] text-slate-300">
+                <span className="font-semibold text-[#6B5549]">Restock Coil</span>
+                <span className="rounded-full bg-[#EFE2C6] px-2 py-0.5 font-mono text-[11px] text-[#6B5549]">
                   {visitCost > 0 ? `Visit ${visitCost}m` : "On Site • 0m"}
                 </span>
               </div>
@@ -130,7 +130,7 @@ export function SlotSheet({
                   type="button"
                   onClick={() => onFill(4)}
                   disabled={depotAvail <= 0 || qty >= cap}
-                  className="min-h-[46px] rounded-xl border border-slate-600 bg-slate-800 px-3 py-2 text-sm font-semibold text-white transition active:scale-95 disabled:opacity-40"
+                  className="min-h-[46px] rounded-xl border-2 border-[#2D1E17] bg-[#EFE2C6] px-3 py-2 text-sm font-semibold text-[#2D1E17] transition active:scale-95 disabled:opacity-40"
                 >
                   +4 Units
                 </button>
@@ -138,7 +138,7 @@ export function SlotSheet({
                   type="button"
                   onClick={() => onFill("max")}
                   disabled={depotAvail <= 0 || qty >= cap}
-                  className="min-h-[46px] rounded-xl bg-emerald-500 px-3 py-2 text-sm font-bold text-slate-950 transition active:scale-95 disabled:opacity-40"
+                  className="min-h-[46px] rounded-xl bg-[#4EAD7B] px-3 py-2 text-sm font-bold text-[#2D1E17] transition active:scale-95 disabled:opacity-40"
                 >
                   Fill Max ({Math.min(cap - qty, depotAvail)})
                 </button>
@@ -146,15 +146,15 @@ export function SlotSheet({
             </div>
 
             {/* Price Stepper */}
-            <div className="rounded-2xl border border-slate-700/70 bg-[#14171E] p-3">
+            <div className="rounded-2xl border-2 border-[#2D1E17] bg-[#FFF9EE] p-3">
               <div className="mb-2 flex items-center justify-between text-xs">
-                <span className="font-semibold text-slate-300">
+                <span className="font-semibold text-[#6B5549]">
                   Price{" "}
-                  <span className="font-mono text-slate-400">
+                  <span className="font-mono text-[#6B5549]">
                     (Cost ${sku.cost.toFixed(2)} • Fair ${sku.fairPrice.toFixed(2)})
                   </span>
                 </span>
-                <span className="rounded-full bg-slate-800 px-2 py-0.5 font-mono text-[11px] text-slate-300">
+                <span className="rounded-full bg-[#EFE2C6] px-2 py-0.5 font-mono text-[11px] text-[#6B5549]">
                   {priceCost > 0 ? `${priceCost}m` : "0m"}
                 </span>
               </div>
@@ -162,17 +162,17 @@ export function SlotSheet({
                 <button
                   type="button"
                   onClick={() => onPriceDelta(-PRICE_STEP)}
-                  className="flex h-12 w-20 items-center justify-center rounded-xl border border-slate-600 bg-slate-800 font-mono text-base font-bold text-white active:scale-95"
+                  className="flex h-12 w-20 items-center justify-center rounded-xl border-2 border-[#2D1E17] bg-[#EFE2C6] font-mono text-base font-bold text-[#2D1E17] active:scale-95"
                 >
                   -$0.25
                 </button>
                 <div className="flex flex-col items-center">
-                  <span className="font-mono text-2xl font-bold text-white tabular-nums">
+                  <span className="font-mono text-2xl font-bold text-[#2D1E17] tabular-nums">
                     ${slot.price.toFixed(2)}
                   </span>
                   {cue && (
                     <span
-                      className={`mt-0.5 rounded-full border px-2.5 py-0.5 text-[11px] font-semibold ${cueStyles}`}
+                      className={`mt-0.5 rounded-full border-2 px-2.5 py-0.5 text-[11px] font-semibold ${cueStyles}`}
                     >
                       {cue.label}
                     </span>
@@ -181,7 +181,7 @@ export function SlotSheet({
                 <button
                   type="button"
                   onClick={() => onPriceDelta(PRICE_STEP)}
-                  className="flex h-12 w-20 items-center justify-center rounded-xl border border-slate-600 bg-slate-800 font-mono text-base font-bold text-white active:scale-95"
+                  className="flex h-12 w-20 items-center justify-center rounded-xl border-2 border-[#2D1E17] bg-[#EFE2C6] font-mono text-base font-bold text-[#2D1E17] active:scale-95"
                 >
                   +$0.25
                 </button>
@@ -193,10 +193,10 @@ export function SlotSheet({
         {/* Swap SKU Visual Grid (Zero Typing) */}
         <div className="mt-4">
           <div className="mb-2 flex items-center justify-between">
-            <span className="text-xs font-semibold uppercase tracking-wider text-slate-400">
+            <span className="text-xs font-semibold uppercase tracking-wider text-[#6B5549]">
               {sku ? "Swap SKU (returns coil to Depot)" : "Assign SKU to Coil"}
             </span>
-            <span className="font-mono text-[11px] text-slate-400">
+            <span className="font-mono text-[11px] text-[#6B5549]">
               {visitCost > 0 ? `${visitCost}m` : "0m"}
             </span>
           </div>
@@ -211,25 +211,25 @@ export function SlotSheet({
                   type="button"
                   disabled={needsChiller || isCurrent}
                   onClick={() => onSwapSku(item.id)}
-                  className={`flex min-h-[76px] flex-col items-center justify-between rounded-xl border p-2 text-center transition active:scale-95 ${
+                  className={`flex min-h-[76px] flex-col items-center justify-between rounded-xl border-2 p-2 text-center transition active:scale-95 ${
                     isCurrent
-                      ? "border-emerald-500 bg-emerald-500/15"
+                      ? "border-[#2D1E17] bg-[#DFF3E8]"
                       : needsChiller
-                        ? "border-slate-800 bg-slate-900/50 opacity-45"
-                        : "border-slate-700/80 bg-[#14171E] hover:border-slate-500"
+                        ? "border-[#2D1E17] bg-[#EFE2C6] opacity-45"
+                        : "border-[#2D1E17] bg-[#FFF9EE] hover:border-[#2D1E17]"
                   }`}
                 >
                   <ProductSvg skuId={item.id} className="h-8 w-8" />
-                  <span className="line-clamp-1 text-[11px] font-semibold text-slate-200">
+                  <span className="line-clamp-1 text-[11px] font-semibold text-[#2D1E17]">
                     {item.shortName}
                   </span>
                   <span
                     className={`font-mono text-[10px] tabular-nums ${
                       needsChiller
-                        ? "text-rose-400"
+                        ? "text-[#DF4B4B]"
                         : inDepot > 0
-                          ? "text-emerald-400"
-                          : "text-slate-500"
+                          ? "text-[#35865B]"
+                          : "text-[#9C8677]"
                     }`}
                   >
                     {needsChiller ? "Chiller" : `${inDepot} dep`}

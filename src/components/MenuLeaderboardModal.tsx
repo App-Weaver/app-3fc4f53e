@@ -140,26 +140,26 @@ export function MenuLeaderboardModal({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-end justify-center bg-black/75 backdrop-blur-[2px] sm:items-center sm:p-4"
+      className="fixed inset-0 z-50 flex items-end justify-center bg-[#2D1E17]/55 backdrop-blur-[2px] sm:items-center sm:p-4"
       onClick={onClose}
     >
       <div
-        className="animate-sheet-up max-h-[88vh] w-full max-w-[460px] overflow-y-auto rounded-t-3xl border border-slate-700 bg-[#181A1F] p-4 pb-[calc(1.25rem+env(safe-area-inset-bottom))] text-slate-100 shadow-2xl sm:rounded-3xl"
+        className="animate-sheet-up max-h-[88vh] w-full max-w-[460px] overflow-y-auto rounded-t-3xl border-2 border-[#2D1E17] bg-[#FFF9EE] p-4 pb-[calc(1.25rem+env(safe-area-inset-bottom))] text-[#2D1E17] shadow-[0_4px_0_#2D1E17] sm:rounded-3xl"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex items-center justify-between">
           <div>
-            <h2 className="font-mono text-base font-black tracking-tight text-white">
+            <h2 className="font-mono text-base font-black tracking-tight text-[#2D1E17]">
               VENDBENCH HUB
             </h2>
-            <p className="font-mono text-[11px] text-slate-400">
+            <p className="font-mono text-[11px] text-[#6B5549]">
               {auth.displayName} • {meta.dailyDatesCompleted.length} Daily Runs Completed
             </p>
           </div>
           <button
             type="button"
             onClick={onClose}
-            className="flex h-11 w-11 items-center justify-center rounded-xl border border-slate-700 bg-slate-800 text-slate-300 active:scale-95"
+            className="flex h-11 w-11 items-center justify-center rounded-xl border-2 border-[#2D1E17] bg-[#EFE2C6] text-[#6B5549] active:scale-95"
             aria-label="Close hub"
           >
             ✕
@@ -167,7 +167,7 @@ export function MenuLeaderboardModal({
         </div>
 
         {/* Section Tabs */}
-        <div className="mt-3 grid grid-cols-3 gap-1.5 rounded-xl bg-[#111318] p-1">
+        <div className="mt-3 grid grid-cols-3 gap-1.5 rounded-xl bg-[#EFE2C6] p-1">
           {(
             [
               ["modes", "Modes"],
@@ -181,8 +181,8 @@ export function MenuLeaderboardModal({
               onClick={() => setSection(id)}
               className={`min-h-[40px] rounded-lg font-mono text-xs font-bold transition ${
                 section === id
-                  ? "bg-emerald-500 text-slate-950"
-                  : "text-slate-400 hover:text-white"
+                  ? "bg-[#4EAD7B] text-[#2D1E17]"
+                  : "text-[#6B5549] hover:text-[#2D1E17]"
               }`}
             >
               {label}
@@ -197,23 +197,23 @@ export function MenuLeaderboardModal({
             <button
               type="button"
               onClick={() => setHardToggle((v) => !v)}
-              className={`flex min-h-[54px] w-full items-center justify-between rounded-2xl border p-3 text-left transition active:scale-[0.99] ${
+              className={`flex min-h-[54px] w-full items-center justify-between rounded-2xl border-2 p-3 text-left transition active:scale-[0.99] ${
                 hardToggle
-                  ? "border-amber-500/70 bg-amber-500/15"
-                  : "border-slate-700 bg-[#12151B]"
+                  ? "border-[#2D1E17] bg-[#FCECD2]"
+                  : "border-[#2D1E17] bg-[#FFF9EE]"
               }`}
             >
               <div>
-                <div className="text-xs font-bold text-white">
+                <div className="text-xs font-bold text-[#2D1E17]">
                   Hard Mode: AI Fog of War
                 </div>
-                <div className="text-[11px] text-slate-400">
+                <div className="text-[11px] text-[#6B5549]">
                   Cabinets show stale snapshots until you tap Inspect (15m)
                 </div>
               </div>
               <span
                 className={`rounded-full px-2.5 py-1 font-mono text-[11px] font-bold ${
-                  hardToggle ? "bg-amber-400 text-slate-950" : "bg-slate-800 text-slate-400"
+                  hardToggle ? "bg-[#F4B942] text-[#2D1E17]" : "bg-[#EFE2C6] text-[#6B5549]"
                 }`}
               >
                 {hardToggle ? "ON" : "OFF"}
@@ -221,15 +221,15 @@ export function MenuLeaderboardModal({
             </button>
 
             {/* Daily Benchmark */}
-            <div className="rounded-2xl border border-emerald-500/40 bg-emerald-500/10 p-3">
+            <div className="rounded-2xl border-2 border-[#2D1E17] bg-[#DFF3E8] p-3">
               <div className="flex items-center justify-between">
                 <div>
-                  <span className="font-mono text-[10px] font-bold uppercase text-emerald-400">
+                  <span className="font-mono text-[10px] font-bold uppercase text-[#35865B]">
                     TODAY&apos;S DAILY BENCHMARK
                   </span>
-                  <div className="font-mono text-sm font-black text-white">{todaySeed}</div>
+                  <div className="font-mono text-sm font-black text-[#2D1E17]">{todaySeed}</div>
                 </div>
-                <span className="rounded-full bg-slate-900/70 px-2 py-0.5 font-mono text-[10px] text-emerald-300">
+                <span className="rounded-full bg-[#EFE2C6] px-2 py-0.5 font-mono text-[10px] text-[#35865B]">
                   {hasCompletedOfficialDaily(todaySeed) ? "Practice Ready" : "Official Run"}
                 </span>
               </div>
@@ -240,7 +240,7 @@ export function MenuLeaderboardModal({
                   onStartRun("daily", todaySeed, false, practice);
                   onClose();
                 }}
-                className="mt-2.5 min-h-[44px] w-full rounded-xl bg-emerald-500 px-3 py-2 font-mono text-xs font-black text-slate-950 active:scale-95"
+                className="mt-2.5 min-h-[44px] w-full rounded-xl bg-[#4EAD7B] px-3 py-2 font-mono text-xs font-black text-[#2D1E17] active:scale-95"
               >
                 {currentMode === "daily" && currentSeed === todaySeed
                   ? "RESTART TODAY'S SEED"
@@ -256,22 +256,22 @@ export function MenuLeaderboardModal({
                 onStartRun("freeplay", randSeed, hardToggle, false);
                 onClose();
               }}
-              className="flex min-h-[54px] w-full items-center justify-between rounded-2xl border border-slate-700 bg-[#12151B] p-3 text-left transition hover:border-slate-500 active:scale-[0.99]"
+              className="flex min-h-[54px] w-full items-center justify-between rounded-2xl border-2 border-[#2D1E17] bg-[#FFF9EE] p-3 text-left transition hover:border-[#2D1E17] active:scale-[0.99]"
             >
               <div>
-                <div className="text-sm font-bold text-white">New Freeplay Run</div>
-                <div className="text-[11px] text-slate-400">
+                <div className="text-sm font-bold text-[#2D1E17]">New Freeplay Run</div>
+                <div className="text-[11px] text-[#6B5549]">
                   Fresh random seed {hardToggle ? "• Fog of War enabled" : "• Standard telemetry"}
                 </div>
               </div>
-              <span className="rounded-xl bg-slate-800 px-3 py-2 font-mono text-xs font-bold text-emerald-400">
+              <span className="rounded-xl bg-[#EFE2C6] px-3 py-2 font-mono text-xs font-bold text-[#35865B]">
                 START →
               </span>
             </button>
 
             {/* 7-Day Local Archive */}
             <div>
-              <div className="mb-2 font-mono text-[11px] font-bold uppercase text-slate-400">
+              <div className="mb-2 font-mono text-[11px] font-bold uppercase text-[#6B5549]">
                 7-Day Daily Archive (Local Time)
               </div>
               <div className="grid grid-cols-2 gap-2">
@@ -285,14 +285,14 @@ export function MenuLeaderboardModal({
                         onStartRun("daily", dateKey, false, idx > 0 || hasCompletedOfficialDaily(dateKey));
                         onClose();
                       }}
-                      className={`flex min-h-[46px] items-center justify-between rounded-xl border px-3 py-2 font-mono text-xs transition active:scale-95 ${
+                      className={`flex min-h-[46px] items-center justify-between rounded-xl border-2 px-3 py-2 font-mono text-xs transition active:scale-95 ${
                         currentMode === "daily" && currentSeed === dateKey
-                          ? "border-emerald-500 bg-emerald-500/15 text-white"
-                          : "border-slate-700/80 bg-[#12151B] text-slate-300"
+                          ? "border-[#2D1E17] bg-[#DFF3E8] text-[#2D1E17]"
+                          : "border-[#2D1E17] bg-[#FFF9EE] text-[#6B5549]"
                       }`}
                     >
                       <span>{idx === 0 ? "Today" : dateKey.slice(5)}</span>
-                      <span className={done ? "text-emerald-400" : "text-slate-500"}>
+                      <span className={done ? "text-[#35865B]" : "text-[#9C8677]"}>
                         {done ? "✓" : "Play"}
                       </span>
                     </button>
@@ -308,15 +308,15 @@ export function MenuLeaderboardModal({
                 onClose();
                 onReplayTutorial();
               }}
-              className="flex min-h-[46px] w-full items-center justify-between rounded-2xl border border-slate-700 bg-[#12151B] px-3.5 py-2.5 text-left transition hover:border-emerald-500/50 active:scale-[0.99]"
+              className="flex min-h-[46px] w-full items-center justify-between rounded-2xl border-2 border-[#2D1E17] bg-[#FFF9EE] px-3.5 py-2.5 text-left transition hover:border-[#2D1E17] active:scale-[0.99]"
             >
               <div>
-                <div className="text-xs font-bold text-white">Interactive UI Tutorial</div>
-                <div className="text-[11px] text-slate-400">
+                <div className="text-xs font-bold text-[#2D1E17]">Interactive UI Tutorial</div>
+                <div className="text-[11px] text-[#6B5549]">
                   Highlight daily briefing, tasks, Ledger & Run Day
                 </div>
               </div>
-              <span className="rounded-lg bg-emerald-500/15 px-2.5 py-1 font-mono text-[11px] font-bold text-emerald-300">
+              <span className="rounded-lg bg-[#DFF3E8] px-2.5 py-1 font-mono text-[11px] font-bold text-[#35865B]">
                 REPLAY ?
               </span>
             </button>
@@ -330,10 +330,10 @@ export function MenuLeaderboardModal({
               <button
                 type="button"
                 onClick={() => setLbScope("daily")}
-                className={`min-h-[40px] rounded-xl border font-mono text-xs font-bold ${
+                className={`min-h-[40px] rounded-xl border-2 font-mono text-xs font-bold ${
                   lbScope === "daily"
-                    ? "border-emerald-500 bg-emerald-500/15 text-emerald-300"
-                    : "border-slate-700 bg-[#12151B] text-slate-400"
+                    ? "border-[#2D1E17] bg-[#DFF3E8] text-[#35865B]"
+                    : "border-[#2D1E17] bg-[#FFF9EE] text-[#6B5549]"
                 }`}
               >
                 Daily ({todaySeed.slice(5)})
@@ -341,27 +341,27 @@ export function MenuLeaderboardModal({
               <button
                 type="button"
                 onClick={() => setLbScope("alltime")}
-                className={`min-h-[40px] rounded-xl border font-mono text-xs font-bold ${
+                className={`min-h-[40px] rounded-xl border-2 font-mono text-xs font-bold ${
                   lbScope === "alltime"
-                    ? "border-emerald-500 bg-emerald-500/15 text-emerald-300"
-                    : "border-slate-700 bg-[#12151B] text-slate-400"
+                    ? "border-[#2D1E17] bg-[#DFF3E8] text-[#35865B]"
+                    : "border-[#2D1E17] bg-[#FFF9EE] text-[#6B5549]"
                 }`}
               >
                 All-Time Best
               </button>
             </div>
 
-            <div className="rounded-2xl border border-slate-700/80 bg-[#12151B] p-2">
+            <div className="rounded-2xl border-2 border-[#2D1E17] bg-[#FFF9EE] p-2">
               {loadingLb ? (
-                <div className="py-8 text-center font-mono text-xs text-slate-400">
+                <div className="py-8 text-center font-mono text-xs text-[#6B5549]">
                   Loading rankings...
                 </div>
               ) : entries.length === 0 ? (
-                <div className="py-8 text-center font-mono text-xs text-slate-400">
+                <div className="py-8 text-center font-mono text-xs text-[#6B5549]">
                   No runs recorded yet. Finish Day 30 to claim #1!
                 </div>
               ) : (
-                <div className="divide-y divide-slate-800">
+                <div className="divide-y divide-[#D8C8AE]">
                   {entries.map((entry, idx) => (
                     <div
                       key={entry.id}
@@ -371,30 +371,30 @@ export function MenuLeaderboardModal({
                         <span
                           className={`flex h-6 w-6 items-center justify-center rounded-md text-[11px] font-black ${
                             idx === 0
-                              ? "bg-amber-400 text-slate-950"
+                              ? "bg-[#F4B942] text-[#2D1E17]"
                               : idx === 1
-                                ? "bg-slate-300 text-slate-950"
+                                ? "bg-[#D8C8AE] text-[#2D1E17]"
                                 : idx === 2
-                                  ? "bg-orange-400 text-slate-950"
-                                  : "bg-slate-800 text-slate-400"
+                                  ? "bg-[#F0A23A] text-[#2D1E17]"
+                                  : "bg-[#EFE2C6] text-[#6B5549]"
                           }`}
                         >
                           {idx + 1}
                         </span>
                         <div>
-                          <div className="font-bold text-white">
+                          <div className="font-bold text-[#2D1E17]">
                             {entry.display_name}
                             {entry.beat_frontier && (
-                              <span className="ml-1.5 text-[10px] text-purple-400">🏆</span>
+                              <span className="ml-1.5 text-[10px] text-[#9B6B9E]">🏆</span>
                             )}
                           </div>
-                          <div className="text-[10px] text-slate-500">
+                          <div className="text-[10px] text-[#9C8677]">
                             {entry.mode === "daily" ? entry.seed : "Freeplay"}
                             {entry.hard_mode ? " • Fog" : ""}
                           </div>
                         </div>
                       </div>
-                      <span className="font-bold text-emerald-400">
+                      <span className="font-bold text-[#35865B]">
                         ${Math.round(entry.final_net_worth).toLocaleString()}
                       </span>
                     </div>
@@ -404,25 +404,25 @@ export function MenuLeaderboardModal({
             </div>
 
             {/* Meta Milestones */}
-            <div className="rounded-2xl border border-slate-700/80 bg-[#12151B] p-3">
-              <div className="mb-2 font-mono text-[11px] font-bold uppercase text-slate-400">
+            <div className="rounded-2xl border-2 border-[#2D1E17] bg-[#FFF9EE] p-3">
+              <div className="mb-2 font-mono text-[11px] font-bold uppercase text-[#6B5549]">
                 Operator Milestones ({milestones.filter((m) => m.unlocked).length}/{milestones.length})
               </div>
               <div className="space-y-2">
                 {milestones.map((m) => (
                   <div key={m.id} className="text-xs">
                     <div className="flex justify-between">
-                      <span className={m.unlocked ? "font-bold text-emerald-400" : "text-slate-300"}>
+                      <span className={m.unlocked ? "font-bold text-[#35865B]" : "text-[#6B5549]"}>
                         {m.unlocked ? "✓ " : ""}
                         {m.title}
                       </span>
-                      <span className="font-mono text-[11px] text-slate-400 tabular-nums">
+                      <span className="font-mono text-[11px] text-[#6B5549] tabular-nums">
                         {m.pct}%
                       </span>
                     </div>
-                    <div className="mt-1 h-1.5 w-full overflow-hidden rounded-full bg-slate-800">
+                    <div className="mt-1 h-1.5 w-full overflow-hidden rounded-full bg-[#EFE2C6]">
                       <div
-                        className={`h-full rounded-full ${m.unlocked ? "bg-emerald-400" : "bg-sky-400"}`}
+                        className={`h-full rounded-full ${m.unlocked ? "bg-[#4EAD7B]" : "bg-[#4DA6B8]"}`}
                         style={{ width: `${m.pct}%` }}
                       />
                     </div>
@@ -436,9 +436,9 @@ export function MenuLeaderboardModal({
         {/* ZERO-TYPING HANDLE BUILDER & ACCOUNT */}
         {section === "profile" && (
           <div className="mt-4 space-y-3">
-            <div className="rounded-2xl border border-slate-700/80 bg-[#12151B] p-3">
+            <div className="rounded-2xl border-2 border-[#2D1E17] bg-[#FFF9EE] p-3">
               <div className="flex items-center justify-between">
-                <span className="font-mono text-[10px] font-bold uppercase text-slate-400">
+                <span className="font-mono text-[10px] font-bold uppercase text-[#6B5549]">
                   ZERO-TYPING OPERATOR HANDLE
                 </span>
                 <button
@@ -447,19 +447,19 @@ export function MenuLeaderboardModal({
                     const rand = randomHandle();
                     void saveHandle(rand);
                   }}
-                  className="rounded-lg border border-slate-600 bg-slate-800 px-2.5 py-1 font-mono text-[11px] font-bold text-emerald-400 active:scale-95"
+                  className="rounded-lg border-2 border-[#2D1E17] bg-[#EFE2C6] px-2.5 py-1 font-mono text-[11px] font-bold text-[#35865B] active:scale-95"
                 >
                   🎲 Shuffle
                 </button>
               </div>
 
-              <div className="mt-2 rounded-xl border border-emerald-500/40 bg-emerald-500/10 py-2.5 text-center font-mono text-lg font-black text-white">
+              <div className="mt-2 rounded-xl border-2 border-[#2D1E17] bg-[#DFF3E8] py-2.5 text-center font-mono text-lg font-black text-[#2D1E17]">
                 {builtHandle}
               </div>
 
               {/* Prefix chips */}
               <div className="mt-3">
-                <div className="mb-1 text-[10px] font-bold uppercase text-slate-400">Prefix</div>
+                <div className="mb-1 text-[10px] font-bold uppercase text-[#6B5549]">Prefix</div>
                 <div className="flex flex-wrap gap-1.5">
                   {HANDLE_PREFIXES.map((p, idx) => (
                     <button
@@ -468,8 +468,8 @@ export function MenuLeaderboardModal({
                       onClick={() => setPrefixIdx(idx)}
                       className={`min-h-[36px] rounded-lg px-2.5 font-mono text-xs font-semibold ${
                         prefixIdx === idx
-                          ? "bg-emerald-500 text-slate-950"
-                          : "bg-slate-800 text-slate-300"
+                          ? "bg-[#4EAD7B] text-[#2D1E17]"
+                          : "bg-[#EFE2C6] text-[#6B5549]"
                       }`}
                     >
                       {p}
@@ -480,7 +480,7 @@ export function MenuLeaderboardModal({
 
               {/* Suffix chips */}
               <div className="mt-3">
-                <div className="mb-1 text-[10px] font-bold uppercase text-slate-400">Suffix</div>
+                <div className="mb-1 text-[10px] font-bold uppercase text-[#6B5549]">Suffix</div>
                 <div className="flex flex-wrap gap-1.5">
                   {HANDLE_SUFFIXES.map((s, idx) => (
                     <button
@@ -489,8 +489,8 @@ export function MenuLeaderboardModal({
                       onClick={() => setSuffixIdx(idx)}
                       className={`min-h-[36px] rounded-lg px-2.5 font-mono text-xs font-semibold ${
                         suffixIdx === idx
-                          ? "bg-sky-400 text-slate-950"
-                          : "bg-slate-800 text-slate-300"
+                          ? "bg-[#4DA6B8] text-[#2D1E17]"
+                          : "bg-[#EFE2C6] text-[#6B5549]"
                       }`}
                     >
                       {s}
@@ -500,23 +500,23 @@ export function MenuLeaderboardModal({
               </div>
 
               {/* Tag Stepper */}
-              <div className="mt-3 flex items-center justify-between rounded-xl bg-slate-900/70 px-3 py-2">
-                <span className="font-mono text-xs text-slate-400">Unit Tag</span>
+              <div className="mt-3 flex items-center justify-between rounded-xl bg-[#EFE2C6] px-3 py-2">
+                <span className="font-mono text-xs text-[#6B5549]">Unit Tag</span>
                 <div className="flex items-center gap-2">
                   <button
                     type="button"
                     onClick={() => setTagNum((n) => (n <= 0 ? 99 : n - 1))}
-                    className="flex h-10 w-10 items-center justify-center rounded-lg bg-slate-800 font-mono text-base font-bold text-white active:scale-95"
+                    className="flex h-10 w-10 items-center justify-center rounded-lg bg-[#EFE2C6] font-mono text-base font-bold text-[#2D1E17] active:scale-95"
                   >
                     -
                   </button>
-                  <span className="w-10 text-center font-mono text-sm font-bold text-white tabular-nums">
+                  <span className="w-10 text-center font-mono text-sm font-bold text-[#2D1E17] tabular-nums">
                     {tagNum === 0 ? "None" : `#${String(tagNum).padStart(2, "0")}`}
                   </span>
                   <button
                     type="button"
                     onClick={() => setTagNum((n) => (n >= 99 ? 0 : n + 1))}
-                    className="flex h-10 w-10 items-center justify-center rounded-lg bg-slate-800 font-mono text-base font-bold text-white active:scale-95"
+                    className="flex h-10 w-10 items-center justify-center rounded-lg bg-[#EFE2C6] font-mono text-base font-bold text-[#2D1E17] active:scale-95"
                   >
                     +
                   </button>
@@ -527,42 +527,42 @@ export function MenuLeaderboardModal({
                 type="button"
                 disabled={savingHandle}
                 onClick={() => void saveHandle(builtHandle)}
-                className="mt-3 min-h-[46px] w-full rounded-xl bg-emerald-500 font-mono text-xs font-black text-slate-950 active:scale-95 disabled:opacity-50"
+                className="mt-3 min-h-[46px] w-full rounded-xl bg-[#4EAD7B] font-mono text-xs font-black text-[#2D1E17] active:scale-95 disabled:opacity-50"
               >
                 {savingHandle ? "SAVING..." : `APPLY HANDLE "${builtHandle}"`}
               </button>
               {handleSavedMsg && (
-                <p className="mt-1.5 text-center font-mono text-[11px] text-emerald-400">
+                <p className="mt-1.5 text-center font-mono text-[11px] text-[#35865B]">
                   {handleSavedMsg}
                 </p>
               )}
             </div>
 
             {/* Cloud Sync Account */}
-            <div className="rounded-2xl border border-slate-700/80 bg-[#12151B] p-3">
-              <div className="font-mono text-[10px] font-bold uppercase text-slate-400">
+            <div className="rounded-2xl border-2 border-[#2D1E17] bg-[#FFF9EE] p-3">
+              <div className="font-mono text-[10px] font-bold uppercase text-[#6B5549]">
                 CLOUD SYNC ACCOUNT
               </div>
               {auth.authenticated ? (
                 <div className="mt-2 flex items-center justify-between gap-2">
                   <div className="min-w-0">
-                    <div className="truncate text-xs font-bold text-white">
+                    <div className="truncate text-xs font-bold text-[#2D1E17]">
                       {auth.email || auth.displayName}
                     </div>
-                    <div className="text-[11px] text-emerald-400">
+                    <div className="text-[11px] text-[#35865B]">
                       Neon Postgres sync active
                     </div>
                   </div>
-                  <SignOutButton className="min-h-[40px] rounded-xl border border-slate-600 bg-slate-800 px-3 py-2 text-xs font-bold text-slate-200" />
+                  <SignOutButton className="min-h-[40px] rounded-xl border-2 border-[#2D1E17] bg-[#EFE2C6] px-3 py-2 text-xs font-bold text-[#2D1E17]" />
                 </div>
               ) : (
                 <div className="mt-2 flex items-center justify-between gap-3">
-                  <p className="text-[11px] text-slate-400">
+                  <p className="text-[11px] text-[#6B5549]">
                     Playing as guest (leaderboard works!). Sign in to sync active runs across devices.
                   </p>
                   <Link
                     href="/auth"
-                    className="flex min-h-[42px] shrink-0 items-center rounded-xl bg-slate-100 px-3.5 py-2 font-mono text-xs font-bold text-slate-950"
+                    className="flex min-h-[42px] shrink-0 items-center rounded-xl bg-[#EFE2C6] px-3.5 py-2 font-mono text-xs font-bold text-[#2D1E17]"
                   >
                     Sign In
                   </Link>

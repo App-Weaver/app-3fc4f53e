@@ -163,53 +163,53 @@ export function TutorialOverlay({ active, onEnsureDayView, onComplete }: Props) 
     >
       {rect ? (
         <div
-          className="tour-spotlight pointer-events-none fixed rounded-2xl border-2 border-emerald-400"
+          className="tour-spotlight pointer-events-none fixed rounded-2xl border-[2.5px] border-[#F4B942]"
           style={{
             top: rect.top,
             left: rect.left,
             width: rect.width,
             height: rect.height,
             boxShadow:
-              "0 0 0 9999px rgba(7, 9, 13, 0.78), 0 0 24px 2px rgba(16, 185, 129, 0.45)",
+              "0 0 0 9999px rgba(45, 30, 23, 0.58), 0 0 0 4px rgba(244, 185, 66, 0.45)",
           }}
         />
       ) : (
-        <div className="fixed inset-0 bg-black/75" />
+        <div className="fixed inset-0 bg-[#2D1E17]/55" />
       )}
 
       {rect && (
         <div
-          className="animate-tour-pulse pointer-events-none fixed rounded-2xl border-2 border-emerald-300/70"
+          className="animate-tour-pulse pointer-events-none fixed rounded-2xl border-2 border-[#E85D4A]"
           style={{
-            top: rect.top - 3,
-            left: rect.left - 3,
-            width: rect.width + 6,
-            height: rect.height + 6,
+            top: rect.top - 4,
+            left: rect.left - 4,
+            width: rect.width + 8,
+            height: rect.height + 8,
           }}
         />
       )}
 
       <div
         key={step.id}
-        className="animate-tour-card fixed right-0 left-0 mx-auto w-[calc(100%-24px)] max-w-[440px] rounded-2xl border border-emerald-500/50 bg-[#181B22] p-4 text-slate-100 shadow-2xl"
+        className="animate-tour-card fixed right-0 left-0 mx-auto w-[calc(100%-24px)] max-w-[440px] rounded-2xl border-2 border-[#2D1E17] bg-[#FFF9EE] p-4 text-[#2D1E17] shadow-[0_4px_0_#2D1E17]"
         style={{ top: cardTop }}
       >
         <div className="flex items-center justify-between gap-2">
-          <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-500/40 bg-emerald-500/15 px-2.5 py-0.5 font-mono text-[10px] font-black tracking-wider text-emerald-300 uppercase">
-            <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
+          <span className="inline-flex items-center gap-1.5 rounded-full border-2 border-[#2D1E17] bg-[#DFF3E8] px-2.5 py-0.5 font-mono text-[10px] font-black tracking-wider text-[#35865B] uppercase">
+            <span className="h-1.5 w-1.5 rounded-full bg-[#4EAD7B]" />
             {step.badge} • {stepIdx + 1}/{TUTORIAL_STEPS.length}
           </span>
           <button
             type="button"
             onClick={handleSkip}
-            className="min-h-[36px] rounded-lg px-2.5 font-mono text-[11px] font-bold text-slate-400 transition hover:text-white active:scale-95"
+            className="min-h-[36px] rounded-lg px-2.5 font-mono text-[11px] font-bold text-[#6B5549] transition hover:text-[#2D1E17] active:scale-95"
           >
             Skip Tour
           </button>
         </div>
 
-        <h3 className="mt-2 text-sm font-bold text-white">{step.title}</h3>
-        <p className="mt-1 text-xs leading-relaxed text-slate-300">{step.body}</p>
+        <h3 className="mt-2 text-sm font-bold text-[#2D1E17]">{step.title}</h3>
+        <p className="mt-1 text-xs leading-relaxed text-[#6B5549]">{step.body}</p>
 
         <div className="mt-3.5 flex items-center justify-between gap-2">
           <div className="flex items-center gap-1.5" aria-hidden="true">
@@ -218,10 +218,10 @@ export function TutorialOverlay({ active, onEnsureDayView, onComplete }: Props) 
                 key={s.id}
                 className={`h-1.5 rounded-full transition-all duration-200 ${
                   idx === stepIdx
-                    ? "w-5 bg-emerald-400"
+                    ? "w-5 bg-[#4EAD7B]"
                     : idx < stepIdx
-                      ? "w-1.5 bg-emerald-500/50"
-                      : "w-1.5 bg-slate-700"
+                      ? "w-1.5 bg-[#4EAD7B]"
+                      : "w-1.5 bg-[#EFE2C6]"
                 }`}
               />
             ))}
@@ -232,7 +232,7 @@ export function TutorialOverlay({ active, onEnsureDayView, onComplete }: Props) 
               <button
                 type="button"
                 onClick={handlePrev}
-                className="min-h-[44px] rounded-xl border border-slate-700 bg-slate-800 px-3.5 font-mono text-xs font-bold text-slate-200 transition active:scale-95"
+                className="min-h-[44px] rounded-xl border-2 border-[#2D1E17] bg-[#EFE2C6] px-3.5 font-mono text-xs font-bold text-[#2D1E17] transition active:scale-95"
               >
                 ← Back
               </button>
@@ -240,7 +240,7 @@ export function TutorialOverlay({ active, onEnsureDayView, onComplete }: Props) 
             <button
               type="button"
               onClick={handleNext}
-              className="min-h-[44px] rounded-xl bg-emerald-500 px-4 font-mono text-xs font-black text-slate-950 shadow-md shadow-emerald-500/20 transition hover:bg-emerald-400 active:scale-95"
+              className="min-h-[44px] rounded-xl bg-[#4EAD7B] px-4 font-mono text-xs font-black text-[#2D1E17] shadow-md transition hover:bg-[#5FBE8B] active:scale-95"
             >
               {isLast ? "Let's Play →" : "Next →"}
             </button>

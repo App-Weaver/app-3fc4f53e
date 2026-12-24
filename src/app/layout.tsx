@@ -21,13 +21,13 @@ export const metadata: Metadata = {
   manifest: "/manifest.webmanifest",
   appleWebApp: {
     capable: true,
-    statusBarStyle: "black-translucent",
+    statusBarStyle: "default",
     title: "VendBench",
   },
 };
 
 export const viewport: Viewport = {
-  themeColor: "#181A1F",
+  themeColor: "#F8F0DF",
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",
@@ -39,7 +39,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="en"
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
-      <body className="flex min-h-full flex-col bg-[#0D0F13] text-slate-100">
+      <body className="flex min-h-full flex-col bg-[#F8F0DF] text-[#2D1E17]">
         {children}
         <UpdateNotice />
         <Analytics />

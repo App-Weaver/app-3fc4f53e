@@ -1,29 +1,132 @@
 @import "tailwindcss";
 
 :root {
-  --background: #0d0f13;
-  --foreground: #f1f5f9;
-  --primary: #10b981;
+  /* Base Surfaces */
+  --bg-canvas: #F8F0DF;          /* Warm buttercream canvas */
+  --bg-surface: #FFF9EE;         /* Elevated cream card / panel */
+  --bg-surface-alt: #EFE2C6;     /* Recessed warm almond / secondary surface */
+  --bg-surface-tinted: #E4F1EC;  /* Soft cool-mint interior wash for display/glass panels */
+
+  /* Ink & Borders */
+  --ink-primary: #2D1E17;        /* Deep espresso (primary text, borders, strokes) */
+  --ink-secondary: #6B5549;      /* Roasted cocoa (secondary labels, captions) */
+  --ink-muted: #9C8677;          /* Warm taupe (disabled text, subtle rules) */
+
+  /* Brand & Playful Accents (Color-Blocked) */
+  --accent-primary: #E85D4A;     /* Retro coral / cherry terracotta */
+  --accent-secondary: #F4B942;   /* Warm marigold / honey yellow */
+  --accent-teal: #4DA6B8;        /* Vintage sky teal */
+  --accent-plum: #9B6B9E;        /* Muted berry plum */
+
+  /* Semantic Status */
+  --status-positive: #4EAD7B;    /* Mint leaf green */
+  --status-positive-bg: #DFF3E8;
+  --status-warning: #F0A23A;     /* Apricot amber */
+  --status-warning-bg: #FCECD2;
+  --status-danger: #DF4B4B;      /* Warm vermilion */
+  --status-danger-bg: #FBDCDC;
+  --status-info: #4DA6B8;
+  --status-info-bg: #DDF0F4;
+
+  /* Structure & Depth */
+  --border-ink: 2px solid var(--ink-primary);
+  --border-ink-heavy: 2.5px solid var(--ink-primary);
+  --shadow-sm: 0 2px 0 var(--ink-primary);
+  --shadow-md: 0 3px 0 var(--ink-primary);
+  --shadow-lg: 0 4px 0 var(--ink-primary);
+  --shadow-inset: inset 0 2px 0 rgba(45, 30, 23, 0.12);
+
+  /* Corner Radii */
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 22px;
+  --radius-pill: 9999px;
+
+  /* Compatibility aliases */
+  --background: var(--bg-canvas);
+  --foreground: var(--ink-primary);
+  --primary: var(--accent-primary);
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --color-primary: var(--primary);
+  --color-background: var(--bg-canvas);
+  --color-foreground: var(--ink-primary);
+  --color-primary: var(--accent-primary);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
+  background: var(--bg-canvas);
+  color: var(--ink-primary);
   overscroll-behavior-y: contain;
   -webkit-tap-highlight-color: transparent;
+}
+
+/* Cozy Flat-Vector Surface & Tactile Primitives */
+.cozy-card {
+  background-color: var(--bg-surface);
+  border: var(--border-ink);
+  box-shadow: var(--shadow-md);
+}
+
+.cozy-card-lg {
+  background-color: var(--bg-surface);
+  border: var(--border-ink-heavy);
+  box-shadow: var(--shadow-lg);
+}
+
+.cozy-card-alt {
+  background-color: var(--bg-surface-alt);
+  border: var(--border-ink);
+  box-shadow: var(--shadow-inset);
+}
+
+.cozy-btn {
+  border: var(--border-ink);
+  box-shadow: var(--shadow-sm);
+  transition:
+    transform 120ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 120ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 140ms ease,
+    border-color 140ms ease;
+}
+
+.cozy-btn:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-md);
+}
+
+.cozy-btn:active:not(:disabled) {
+  transform: translateY(2px);
+  box-shadow: 0 0 0 var(--ink-primary);
+}
+
+.cozy-btn-lg {
+  border: var(--border-ink-heavy);
+  box-shadow: var(--shadow-lg);
+  transition:
+    transform 120ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 120ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 140ms ease;
+}
+
+.cozy-btn-lg:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: 0 5px 0 var(--ink-primary);
+}
+
+.cozy-btn-lg:active:not(:disabled) {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 var(--ink-primary);
 }
 
 .cabinet-glass {
   position: relative;
   overflow: hidden;
+  background-color: var(--bg-surface-tinted);
+  border: var(--border-ink-heavy);
+  box-shadow: var(--shadow-inset);
 }
 
 .cabinet-glass::after {
@@ -33,19 +136,20 @@ body {
   pointer-events: none;
   background: linear-gradient(
     125deg,
-    rgba(255, 255, 255, 0.06) 0%,
-    rgba(255, 255, 255, 0.01) 34%,
-    transparent 35%,
+    rgba(255, 249, 238, 0.45) 0%,
+    rgba(255, 249, 238, 0.12) 26%,
+    transparent 27%,
     transparent 100%
   );
 }
 
-/* Serrated thermal paper edges */
+/* Serrated thermal paper edges in warm cream */
 .thermal-paper {
   position: relative;
+  background-color: var(--bg-surface);
   background-image:
-    radial-gradient(circle at 8px 0, transparent 5px, #fbf8f1 5.5px),
-    radial-gradient(circle at 8px 100%, transparent 5px, #fbf8f1 5.5px);
+    radial-gradient(circle at 8px 0, transparent 5px, #FFF9EE 5.5px),
+    radial-gradient(circle at 8px 100%, transparent 5px, #FFF9EE 5.5px);
   background-size: 16px 51%;
   background-position: top left, bottom left;
   background-repeat: repeat-x;
@@ -163,11 +267,11 @@ body {
 @keyframes tour-pulse {
   0%,
   100% {
-    opacity: 0.75;
+    opacity: 0.85;
     transform: scale(1);
   }
   50% {
-    opacity: 0.25;
+    opacity: 0.35;
     transform: scale(1.02);
   }
 }

@@ -525,32 +525,32 @@ export function VendBenchApp() {
   };
 
   return (
-    <div className="flex min-h-dvh w-full justify-center bg-[#0D0F13] text-slate-100">
+    <div className="flex min-h-dvh w-full justify-center bg-[#EFE2C6] text-[#2D1E17]">
       <div
-        className={`relative flex min-h-dvh w-full max-w-[480px] flex-col bg-[#181A1F] shadow-2xl ${
+        className={`relative flex min-h-dvh w-full max-w-[480px] flex-col bg-[#F8F0DF] sm:border-x-2 sm:border-[#2D1E17] ${
           shakeFrame ? "animate-micro-shake" : ""
         }`}
       >
         {/* SIMPLIFIED HEADER (No daily info; Ledger button moved here) */}
-        <header className="sticky top-0 z-30 border-b border-slate-800/90 bg-[#14161B]/95 px-3 pt-[calc(0.6rem+env(safe-area-inset-top))] pb-2.5 backdrop-blur-md">
+        <header className="sticky top-0 z-30 border-b-2 border-[#2D1E17] bg-[#FFF9EE]/95 px-3 pt-[calc(0.6rem+env(safe-area-inset-top))] pb-2.5 backdrop-blur-md">
           <div className="flex items-center justify-between gap-2">
             {/* Brand + Cash */}
             <div className="flex items-center gap-2">
               <button
                 type="button"
                 onClick={() => openView("day")}
-                className="flex items-center gap-1.5 rounded-xl px-1 py-1 text-left transition active:scale-95"
+                className="flex items-center gap-1.5 rounded-xl px-1 py-1 text-left transition active:translate-y-0.5"
               >
-                <span className="h-2.5 w-2.5 rounded-full bg-emerald-400 shadow-[0_0_8px_#10B981]" />
-                <span className="font-mono text-sm font-black tracking-tight text-white">
+                <span className="h-3 w-3 rounded-full border-2 border-[#2D1E17] bg-[#E85D4A]" />
+                <span className="font-mono text-sm font-black tracking-tight text-[#2D1E17]">
                   VENDBENCH
                 </span>
               </button>
               <div
-                className={`rounded-xl border px-2.5 py-1 font-mono text-xs font-black tabular-nums ${
+                className={`rounded-xl border-2 border-[#2D1E17] px-2.5 py-1 font-mono text-xs font-black tabular-nums shadow-[0_2px_0_#2D1E17] ${
                   state.cash < 0
-                    ? "border-rose-500/60 bg-rose-500/15 text-rose-300"
-                    : "border-emerald-500/40 bg-emerald-500/10 text-emerald-300"
+                    ? "bg-[#FBDCDC] text-[#DF4B4B]"
+                    : "bg-[#DFF3E8] text-[#2D1E17]"
                 }`}
               >
                 ${Math.round(state.cash).toLocaleString()}
@@ -563,10 +563,8 @@ export function VendBenchApp() {
                 type="button"
                 data-tour="header-ledger"
                 onClick={() => openView(activeView === "ledger" ? "day" : "ledger")}
-                className={`flex min-h-[40px] items-center gap-1.5 rounded-xl border px-2.5 font-mono text-xs font-bold transition active:scale-95 ${
-                  activeView === "ledger"
-                    ? "border-emerald-500 bg-emerald-500/20 text-emerald-300"
-                    : "border-slate-700/80 bg-[#1E222B] text-slate-200 hover:border-slate-600"
+                className={`cozy-btn flex min-h-[40px] items-center gap-1.5 rounded-xl px-2.5 font-mono text-xs font-black text-[#2D1E17] ${
+                  activeView === "ledger" ? "bg-[#F4B942]" : "bg-[#FFF9EE]"
                 }`}
                 aria-label="Open Ledger and AI Ghost Rivals"
               >
@@ -576,7 +574,7 @@ export function VendBenchApp() {
               <button
                 type="button"
                 onClick={toggleMute}
-                className="flex h-10 w-10 items-center justify-center rounded-xl border border-slate-700/80 bg-[#1E222B] text-sm active:scale-95"
+                className="cozy-btn flex h-10 w-10 items-center justify-center rounded-xl bg-[#FFF9EE] text-sm"
                 aria-label={muted ? "Unmute audio" : "Mute audio"}
               >
                 {muted ? "🔇" : "🔊"}
@@ -588,7 +586,7 @@ export function VendBenchApp() {
                   setActiveView("day");
                   setShowTutorial(true);
                 }}
-                className="flex h-10 w-10 items-center justify-center rounded-xl border border-slate-700/80 bg-[#1E222B] font-mono text-xs font-black text-emerald-300 active:scale-95"
+                className="cozy-btn flex h-10 w-10 items-center justify-center rounded-xl bg-[#DDF0F4] font-mono text-xs font-black text-[#2D1E17]"
                 aria-label="Open interactive tutorial"
               >
                 ?
@@ -599,7 +597,7 @@ export function VendBenchApp() {
                   sfx.play("click");
                   setHubModal("modes");
                 }}
-                className="flex h-10 w-10 items-center justify-center rounded-xl border border-slate-700/80 bg-[#1E222B] font-mono text-xs font-black text-slate-200 active:scale-95"
+                className="cozy-btn flex h-10 w-10 items-center justify-center rounded-xl bg-[#FFF9EE] font-mono text-xs font-black text-[#2D1E17]"
                 aria-label="Open modes, rankings, and handle hub"
               >
                 ☰
@@ -610,14 +608,14 @@ export function VendBenchApp() {
 
         {/* Local Midnight Rollover Banner */}
         {midnightRolloverSeed && (
-          <div className="mx-3 mt-2 flex items-center justify-between gap-2 rounded-xl border border-emerald-500/50 bg-emerald-500/15 px-3 py-2 text-xs">
-            <span className="font-semibold text-emerald-200">
+          <div className="mx-3 mt-2.5 flex items-center justify-between gap-2 rounded-2xl border-2 border-[#2D1E17] bg-[#DFF3E8] px-3 py-2 text-xs shadow-[0_2px_0_#2D1E17]">
+            <span className="font-bold text-[#2D1E17]">
               New Daily Benchmark ({midnightRolloverSeed}) is live!
             </span>
             <button
               type="button"
               onClick={() => handleStartNewRun("daily", midnightRolloverSeed, false, false)}
-              className="rounded-lg bg-emerald-500 px-2.5 py-1 font-mono text-[11px] font-black text-slate-950"
+              className="cozy-btn rounded-xl bg-[#4EAD7B] px-2.5 py-1 font-mono text-[11px] font-black text-[#FFF9EE]"
             >
               Play Today
             </button>
@@ -626,7 +624,7 @@ export function VendBenchApp() {
 
         {/* Sub-view Navigation Bar (Back to Day X + Shift Time Pill) */}
         {activeView !== "day" && (
-          <div className="flex items-center justify-between border-b border-slate-800/80 bg-[#161920] px-3 py-2">
+          <div className="flex items-center justify-between border-b-2 border-[#2D1E17] bg-[#EFE2C6] px-3 py-2">
             <button
               type="button"
               onClick={() => {
@@ -638,23 +636,23 @@ export function VendBenchApp() {
                   openView("day");
                 }
               }}
-              className="flex min-h-[40px] items-center gap-1.5 rounded-xl border border-slate-700 bg-[#20242E] px-3 font-mono text-xs font-bold text-slate-100 transition hover:border-slate-500 active:scale-95"
+              className="cozy-btn flex min-h-[40px] items-center gap-1.5 rounded-xl bg-[#FFF9EE] px-3 font-mono text-xs font-black text-[#2D1E17]"
             >
               <span>←</span>
               <span>
                 {activeView === "supply" && orderingWholesaler ? "Vendors" : `Day ${state.day}`}
               </span>
             </button>
-            <span className="truncate px-2 font-mono text-xs font-black uppercase tracking-wide text-slate-300">
+            <span className="truncate px-2 font-mono text-xs font-black uppercase tracking-wide text-[#2D1E17]">
               {activeView === "supply" && orderingWholesaler
                 ? WHOLESALERS[orderingWholesaler].name
                 : subViewTitle[activeView]}
             </span>
             <span
-              className={`rounded-lg border px-2 py-1 font-mono text-[11px] font-bold tabular-nums ${
+              className={`rounded-xl border-2 border-[#2D1E17] px-2 py-1 font-mono text-[11px] font-black tabular-nums ${
                 state.timeLeft <= 60
-                  ? "border-rose-500/50 bg-rose-500/15 text-rose-300"
-                  : "border-slate-700 bg-slate-800/80 text-emerald-300"
+                  ? "bg-[#FBDCDC] text-[#DF4B4B]"
+                  : "bg-[#DFF3E8] text-[#2D1E17]"
               }`}
             >
               {formatTimeMinutes(state.timeLeft)}
@@ -670,58 +668,58 @@ export function VendBenchApp() {
         >
           {/* ================= PRIMARY VIEW: DAY OVERVIEW ================= */}
           {activeView === "day" && (
-            <div className="animate-view-in space-y-3">
+            <div className="animate-view-in space-y-3.5">
               {/* DAY BRIEFING CARD: Day/Weekday, Weather, Hours Worked, Net Worth */}
               <section
                 data-tour="day-briefing"
-                className="rounded-3xl border border-slate-700/80 bg-[#13161C] p-4 shadow-inner"
+                className="cozy-card-lg rounded-[22px] p-4"
               >
                 <div className="flex items-start justify-between gap-2">
                   <div>
                     <div className="flex items-center gap-2">
-                      <span className="font-mono text-xl font-black tracking-tight text-white tabular-nums">
+                      <span className="font-mono text-xl font-black tracking-tight text-[#2D1E17] tabular-nums">
                         DAY {state.day}
-                        <span className="text-sm font-bold text-slate-500">/30</span>
+                        <span className="text-sm font-bold text-[#9C8677]">/30</span>
                       </span>
                       <span
-                        className={`rounded-full px-2 py-0.5 font-mono text-[11px] font-bold ${
+                        className={`rounded-full border-2 border-[#2D1E17] px-2.5 py-0.5 font-mono text-[11px] font-black ${
                           weekday.isWeekend
-                            ? "bg-amber-500/20 text-amber-300"
-                            : "bg-slate-800 text-slate-300"
+                            ? "bg-[#F4B942] text-[#2D1E17]"
+                            : "bg-[#EFE2C6] text-[#2D1E17]"
                         }`}
                       >
                         {weekday.label}
                         {weekday.isWeekend ? " • Weekend" : ""}
                       </span>
                     </div>
-                    <p className="mt-0.5 font-mono text-[11px] text-slate-400">
+                    <p className="mt-0.5 font-mono text-[11px] font-medium text-[#6B5549]">
                       {state.mode === "daily" ? `Daily Seed ${state.seed}` : "Freeplay Run"}
                       {state.hardMode ? " • Fog of War" : ""}
                     </p>
                   </div>
-                  <div className="text-right font-mono tabular-nums">
-                    <div className="text-[10px] font-bold uppercase text-slate-500">Net Worth</div>
-                    <div className="text-base font-black text-emerald-400">
+                  <div className="rounded-2xl border-2 border-[#2D1E17] bg-[#DFF3E8] px-2.5 py-1 text-right font-mono tabular-nums">
+                    <div className="text-[9px] font-black uppercase text-[#6B5549]">Net Worth</div>
+                    <div className="text-base font-black text-[#2D1E17]">
                       ${currentNetWorth.toLocaleString()}
                     </div>
                   </div>
                 </div>
 
                 {/* Weather Row */}
-                <div className="mt-3 flex items-center gap-2.5 rounded-2xl border border-slate-800 bg-[#1A1E26] px-3 py-2.5">
-                  <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#11141B]">
+                <div className="cozy-card-alt mt-3 flex items-center gap-2.5 rounded-2xl px-3 py-2.5">
+                  <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border-2 border-[#2D1E17] bg-[#FFF9EE]">
                     <WeatherSvg weather={state.weather} className="h-5 w-5" />
                   </div>
                   <div className="min-w-0 flex-1">
                     <div className="flex items-center justify-between">
-                      <span className="text-xs font-bold text-white">
+                      <span className="text-xs font-black text-[#2D1E17]">
                         {WEATHER_META[state.weather].label} Forecast
                       </span>
-                      <span className="font-mono text-[10px] text-slate-400">
+                      <span className="rounded-full bg-[#FFF9EE] px-2 py-0.5 font-mono text-[10px] font-bold text-[#6B5549]">
                         Rent ${dailyRent}/d
                       </span>
                     </div>
-                    <p className="text-[11px] text-slate-400">
+                    <p className="text-[11px] font-medium text-[#6B5549]">
                       {WEATHER_META[state.weather].shortDesc}
                     </p>
                   </div>
@@ -730,29 +728,29 @@ export function VendBenchApp() {
                 {/* Hours Worked Progress Bar */}
                 <div className="mt-3">
                   <div className="flex items-center justify-between font-mono text-[11px] tabular-nums">
-                    <span className="font-bold text-slate-300">
-                      Worked: <span className="text-white">{formatTimeMinutes(minsWorked)}</span> / 8h 00m
+                    <span className="font-bold text-[#6B5549]">
+                      Worked: <span className="font-black text-[#2D1E17]">{formatTimeMinutes(minsWorked)}</span> / 8h 00m
                     </span>
                     <span
-                      className={`font-bold ${
+                      className={`font-black ${
                         state.timeLeft <= 60
-                          ? "text-rose-400"
+                          ? "text-[#DF4B4B]"
                           : state.timeLeft <= 150
-                            ? "text-amber-400"
-                            : "text-emerald-400"
+                            ? "text-[#C67B1B]"
+                            : "text-[#35865B]"
                       }`}
                     >
                       {formatTimeMinutes(state.timeLeft)} left
                     </span>
                   </div>
-                  <div className="mt-1.5 h-2.5 w-full overflow-hidden rounded-full bg-slate-800">
+                  <div className="mt-1.5 h-3 w-full overflow-hidden rounded-full border-2 border-[#2D1E17] bg-[#EFE2C6]">
                     <div
                       className={`h-full rounded-full transition-all duration-300 ${
                         state.timeLeft <= 60
-                          ? "bg-rose-500"
+                          ? "bg-[#DF4B4B]"
                           : state.timeLeft <= 150
-                            ? "bg-amber-400"
-                            : "bg-emerald-400"
+                            ? "bg-[#F0A23A]"
+                            : "bg-[#4EAD7B]"
                       }`}
                       style={{ width: `${shiftWorkedPct}%` }}
                     />
@@ -761,7 +759,7 @@ export function VendBenchApp() {
 
                 {/* Morning Notice */}
                 {state.lastMorningNotice && (
-                  <div className="mt-3 rounded-xl border border-slate-700/70 bg-[#1B202A] px-3 py-2 font-mono text-[11px] text-slate-300">
+                  <div className="mt-3 rounded-xl border-2 border-[#2D1E17] bg-[#DDF0F4] px-3 py-2 font-mono text-[11px] font-semibold text-[#2D1E17]">
                     {state.lastMorningNotice}
                   </div>
                 )}
@@ -771,28 +769,22 @@ export function VendBenchApp() {
               {state.activeEvent && (
                 <section
                   data-tour="day-event"
-                  className={`rounded-2xl border p-3.5 transition ${
-                    state.activeEvent.resolved
-                      ? "border-emerald-500/40 bg-emerald-500/10"
-                      : "border-amber-500/60 bg-amber-500/10"
+                  className={`rounded-[20px] border-2 border-[#2D1E17] p-3.5 shadow-[0_3px_0_#2D1E17] transition ${
+                    state.activeEvent.resolved ? "bg-[#DFF3E8]" : "bg-[#FCECD2]"
                   }`}
                 >
                   <div className="flex items-center justify-between">
-                    <span
-                      className={`font-mono text-[10px] font-black uppercase ${
-                        state.activeEvent.resolved ? "text-emerald-400" : "text-amber-400"
-                      }`}
-                    >
+                    <span className="font-mono text-[10px] font-black uppercase text-[#2D1E17]">
                       ⚡ DAY {state.activeEvent.day} EVENT
                     </span>
                     {state.activeEvent.resolved && (
-                      <span className="rounded-full bg-emerald-500/20 px-2 py-0.5 font-mono text-[10px] font-bold text-emerald-300">
+                      <span className="rounded-full border-2 border-[#2D1E17] bg-[#4EAD7B] px-2 py-0.5 font-mono text-[10px] font-black text-[#FFF9EE]">
                         RESOLVED ✓
                       </span>
                     )}
                   </div>
-                  <h3 className="mt-1 text-sm font-bold text-white">{state.activeEvent.title}</h3>
-                  <p className="mt-0.5 text-xs text-slate-300">{state.activeEvent.summary}</p>
+                  <h3 className="mt-1 text-sm font-black text-[#2D1E17]">{state.activeEvent.title}</h3>
+                  <p className="mt-0.5 text-xs font-medium text-[#6B5549]">{state.activeEvent.summary}</p>
 
                   {!state.activeEvent.resolved && (
                     <div className="mt-3 space-y-2">
@@ -801,19 +793,19 @@ export function VendBenchApp() {
                           key={opt.id}
                           type="button"
                           onClick={() => applyAction(resolveEventOption(state, opt.id))}
-                          className="flex min-h-[48px] w-full items-center justify-between rounded-xl border border-slate-700 bg-[#14171E] px-3 py-2 text-left text-slate-100 transition hover:border-amber-400/60 active:scale-[0.98]"
+                          className="cozy-btn flex min-h-[48px] w-full items-center justify-between rounded-2xl bg-[#FFF9EE] px-3 py-2 text-left text-[#2D1E17]"
                         >
                           <div>
-                            <div className="text-xs font-bold">{opt.label}</div>
-                            <div className="font-mono text-[10px] text-slate-400">
+                            <div className="text-xs font-black">{opt.label}</div>
+                            <div className="font-mono text-[10px] font-medium text-[#6B5549]">
                               {opt.effectTag}
                             </div>
                           </div>
-                          <div className="flex items-center gap-1.5 font-mono text-[11px] font-bold">
+                          <div className="flex items-center gap-1.5 font-mono text-[11px] font-black">
                             {opt.cashDelta ? (
                               <span
                                 className={
-                                  opt.cashDelta > 0 ? "text-emerald-400" : "text-amber-300"
+                                  opt.cashDelta > 0 ? "text-[#35865B]" : "text-[#DF4B4B]"
                                 }
                               >
                                 {opt.cashDelta > 0
@@ -822,7 +814,7 @@ export function VendBenchApp() {
                               </span>
                             ) : null}
                             {opt.timeCost ? (
-                              <span className="rounded bg-slate-800 px-1.5 py-0.5 text-slate-300">
+                              <span className="rounded-lg border border-[#2D1E17] bg-[#EFE2C6] px-1.5 py-0.5 text-[#2D1E17]">
                                 {opt.timeCost}m
                               </span>
                             ) : null}
@@ -838,23 +830,23 @@ export function VendBenchApp() {
               {brokenMachines.map((bm) => (
                 <div
                   key={bm.locationId}
-                  className="rounded-2xl border border-rose-500/60 bg-rose-500/15 p-3"
+                  className="rounded-[20px] border-2 border-[#2D1E17] bg-[#FBDCDC] p-3.5 shadow-[0_3px_0_#2D1E17]"
                 >
-                  <div className="text-xs font-bold text-rose-200">
+                  <div className="text-xs font-black text-[#2D1E17]">
                     ⚠ {LOCATIONS[bm.locationId].name} Compressor Fault (-40% Cold sales)
                   </div>
-                  <div className="mt-2 grid grid-cols-2 gap-2">
+                  <div className="mt-2.5 grid grid-cols-2 gap-2">
                     <button
                       type="button"
                       onClick={() => applyAction(repairCompressor(state, bm.locationId, "diy"))}
-                      className="min-h-[44px] rounded-xl border border-rose-400/50 bg-rose-950/60 font-mono text-xs font-bold text-white active:scale-95"
+                      className="cozy-btn min-h-[44px] rounded-xl bg-[#FFF9EE] font-mono text-xs font-black text-[#2D1E17]"
                     >
                       DIY Repair (60m)
                     </button>
                     <button
                       type="button"
                       onClick={() => applyAction(repairCompressor(state, bm.locationId, "tech"))}
-                      className="min-h-[44px] rounded-xl bg-rose-500 font-mono text-xs font-black text-white active:scale-95"
+                      className="cozy-btn min-h-[44px] rounded-xl bg-[#DF4B4B] font-mono text-xs font-black text-[#FFF9EE]"
                     >
                       Tech $75 (0m)
                     </button>
@@ -863,12 +855,12 @@ export function VendBenchApp() {
               ))}
 
               {/* DAILY TASKS LIST */}
-              <section data-tour="task-list" className="space-y-2">
+              <section data-tour="task-list" className="space-y-2.5">
                 <div className="flex items-center justify-between px-1">
-                  <h2 className="font-mono text-[11px] font-black uppercase tracking-wider text-slate-400">
+                  <h2 className="font-mono text-[11px] font-black uppercase tracking-wider text-[#6B5549]">
                     Today&apos;s Tasks
                   </h2>
-                  <span className="font-mono text-[10px] text-slate-500">
+                  <span className="font-mono text-[10px] font-semibold text-[#9C8677]">
                     Tap any task to act
                   </span>
                 </div>
@@ -878,25 +870,25 @@ export function VendBenchApp() {
                   type="button"
                   data-tour="task-stock"
                   onClick={() => openView("stock")}
-                  className="flex min-h-[68px] w-full items-center justify-between gap-3 rounded-2xl border border-slate-700/80 bg-[#1B2029] p-3.5 text-left transition hover:border-emerald-500/50 active:scale-[0.98]"
+                  className="cozy-btn flex min-h-[68px] w-full items-center justify-between gap-3 rounded-2xl bg-[#FFF9EE] p-3.5 text-left"
                 >
                   <div className="flex items-center gap-3">
-                    <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-emerald-500/15 text-lg">
+                    <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border-2 border-[#2D1E17] bg-[#DFF3E8] text-lg">
                       🧃
                     </div>
                     <div>
-                      <div className="text-sm font-bold text-white">Stock & Price Machines</div>
-                      <div className="mt-0.5 font-mono text-[11px] text-slate-400">
+                      <div className="text-sm font-black text-[#2D1E17]">Stock & Price Machines</div>
+                      <div className="mt-0.5 font-mono text-[11px] font-semibold text-[#6B5549]">
                         {state.machines.length} cabinet{state.machines.length > 1 ? "s" : ""} •{" "}
                         {lowOrEmptyCoils > 0 ? (
-                          <span className="text-amber-400">{lowOrEmptyCoils} low/empty coils</span>
+                          <span className="font-black text-[#C67B1B]">{lowOrEmptyCoils} low/empty coils</span>
                         ) : (
-                          <span className="text-emerald-400">All coils stocked</span>
+                          <span className="font-black text-[#35865B]">All coils stocked</span>
                         )}
                       </div>
                     </div>
                   </div>
-                  <span className="font-mono text-xs font-bold text-slate-400">→</span>
+                  <span className="font-mono text-sm font-black text-[#2D1E17]">→</span>
                 </button>
 
                 {/* Task 2: Order Supplies */}
@@ -904,18 +896,18 @@ export function VendBenchApp() {
                   type="button"
                   data-tour="task-supply"
                   onClick={() => openView("supply")}
-                  className="flex min-h-[68px] w-full items-center justify-between gap-3 rounded-2xl border border-slate-700/80 bg-[#1B2029] p-3.5 text-left transition hover:border-sky-500/50 active:scale-[0.98]"
+                  className="cozy-btn flex min-h-[68px] w-full items-center justify-between gap-3 rounded-2xl bg-[#FFF9EE] p-3.5 text-left"
                 >
                   <div className="flex items-center gap-3">
-                    <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-sky-500/15 text-lg">
+                    <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border-2 border-[#2D1E17] bg-[#DDF0F4] text-lg">
                       📦
                     </div>
                     <div>
-                      <div className="text-sm font-bold text-white">Order Supplies</div>
-                      <div className="mt-0.5 font-mono text-[11px] text-slate-400 tabular-nums">
+                      <div className="text-sm font-black text-[#2D1E17]">Order Supplies</div>
+                      <div className="mt-0.5 font-mono text-[11px] font-semibold text-[#6B5549] tabular-nums">
                         Depot {depotUsed}/{depotCap}u
                         {state.pendingDeliveries.length > 0 && (
-                          <span className="text-sky-400">
+                          <span className="font-black text-[#2E7D8E]">
                             {" "}
                             • {state.pendingDeliveries.length} in transit
                           </span>
@@ -923,7 +915,7 @@ export function VendBenchApp() {
                       </div>
                     </div>
                   </div>
-                  <span className="font-mono text-xs font-bold text-slate-400">→</span>
+                  <span className="font-mono text-sm font-black text-[#2D1E17]">→</span>
                 </button>
 
                 {/* Task 3: Make Upgrades */}
@@ -931,20 +923,20 @@ export function VendBenchApp() {
                   type="button"
                   data-tour="task-upgrades"
                   onClick={() => openView("upgrades")}
-                  className="flex min-h-[68px] w-full items-center justify-between gap-3 rounded-2xl border border-slate-700/80 bg-[#1B2029] p-3.5 text-left transition hover:border-purple-500/50 active:scale-[0.98]"
+                  className="cozy-btn flex min-h-[68px] w-full items-center justify-between gap-3 rounded-2xl bg-[#FFF9EE] p-3.5 text-left"
                 >
                   <div className="flex items-center gap-3">
-                    <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-purple-500/15 text-lg">
+                    <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border-2 border-[#2D1E17] bg-[#EFE2F0] text-lg">
                       ⚙️
                     </div>
                     <div>
-                      <div className="text-sm font-bold text-white">Make Upgrades</div>
-                      <div className="mt-0.5 font-mono text-[11px] text-slate-400">
+                      <div className="text-sm font-black text-[#2D1E17]">Make Upgrades</div>
+                      <div className="mt-0.5 font-mono text-[11px] font-semibold text-[#6B5549]">
                         Chillers, 12-Slot, Screens • {installedUpgradesCount} installed
                       </div>
                     </div>
                   </div>
-                  <span className="font-mono text-xs font-bold text-slate-400">→</span>
+                  <span className="font-mono text-sm font-black text-[#2D1E17]">→</span>
                 </button>
 
                 {/* Task 4: Lease New Machines */}
@@ -952,15 +944,15 @@ export function VendBenchApp() {
                   type="button"
                   data-tour="task-lease"
                   onClick={() => openView("lease")}
-                  className="flex min-h-[68px] w-full items-center justify-between gap-3 rounded-2xl border border-slate-700/80 bg-[#1B2029] p-3.5 text-left transition hover:border-amber-500/50 active:scale-[0.98]"
+                  className="cozy-btn flex min-h-[68px] w-full items-center justify-between gap-3 rounded-2xl bg-[#FFF9EE] p-3.5 text-left"
                 >
                   <div className="flex items-center gap-3">
-                    <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-amber-500/15 text-lg">
+                    <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border-2 border-[#2D1E17] bg-[#FCECD2] text-lg">
                       📍
                     </div>
                     <div>
-                      <div className="text-sm font-bold text-white">Lease New Machines</div>
-                      <div className="mt-0.5 font-mono text-[11px] text-slate-400">
+                      <div className="text-sm font-black text-[#2D1E17]">Lease New Machines</div>
+                      <div className="mt-0.5 font-mono text-[11px] font-semibold text-[#6B5549]">
                         {state.machines.length}/5 locations
                         {unownedLocations[0]
                           ? ` • Next: ${unownedLocations[0].shortName} ($${unownedLocations[0].unlockCost})`
@@ -968,7 +960,7 @@ export function VendBenchApp() {
                       </div>
                     </div>
                   </div>
-                  <span className="font-mono text-xs font-bold text-slate-400">→</span>
+                  <span className="font-mono text-sm font-black text-[#2D1E17]">→</span>
                 </button>
 
                 {/* Task 5: Marketing & Promos */}
@@ -976,17 +968,17 @@ export function VendBenchApp() {
                   type="button"
                   data-tour="task-marketing"
                   onClick={() => openView("marketing")}
-                  className="flex min-h-[68px] w-full items-center justify-between gap-3 rounded-2xl border border-slate-700/80 bg-[#1B2029] p-3.5 text-left transition hover:border-rose-500/50 active:scale-[0.98]"
+                  className="cozy-btn flex min-h-[68px] w-full items-center justify-between gap-3 rounded-2xl bg-[#FFF9EE] p-3.5 text-left"
                 >
                   <div className="flex items-center gap-3">
-                    <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-rose-500/15 text-lg">
+                    <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border-2 border-[#2D1E17] bg-[#FBDCDC] text-lg">
                       📣
                     </div>
                     <div>
-                      <div className="text-sm font-bold text-white">Marketing & Promos</div>
-                      <div className="mt-0.5 font-mono text-[11px] text-slate-400">
+                      <div className="text-sm font-black text-[#2D1E17]">Marketing & Promos</div>
+                      <div className="mt-0.5 font-mono text-[11px] font-semibold text-[#6B5549]">
                         {activePromoCount > 0 ? (
-                          <span className="text-emerald-400">
+                          <span className="font-black text-[#35865B]">
                             {activePromoCount} active promo{activePromoCount > 1 ? "s" : ""}
                           </span>
                         ) : (
@@ -995,7 +987,7 @@ export function VendBenchApp() {
                       </div>
                     </div>
                   </div>
-                  <span className="font-mono text-xs font-bold text-slate-400">→</span>
+                  <span className="font-mono text-sm font-black text-[#2D1E17]">→</span>
                 </button>
               </section>
             </div>
@@ -1018,19 +1010,19 @@ export function VendBenchApp() {
                         sfx.play("click");
                         setSelectedLocId(m.locationId);
                       }}
-                      className={`flex min-h-[40px] shrink-0 items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-bold transition active:scale-95 ${
+                      className={`flex min-h-[40px] shrink-0 items-center gap-1.5 rounded-full border-2 px-3 py-1.5 text-xs font-bold transition active:scale-95 ${
                         active
-                          ? "border-emerald-500 bg-emerald-500/15 text-white"
-                          : "border-slate-700 bg-[#20242D] text-slate-400"
+                          ? "border-[#2D1E17] bg-[#DFF3E8] text-[#2D1E17]"
+                          : "border-[#2D1E17] bg-[#EFE2C6] text-[#6B5549]"
                       }`}
                     >
                       <span
                         className={`h-2 w-2 rounded-full ${
                           m.compressorBroken
-                            ? "bg-rose-500"
+                            ? "bg-[#DF4B4B]"
                             : lowCount > 0
-                              ? "bg-amber-400"
-                              : "bg-emerald-400"
+                              ? "bg-[#F4B942]"
+                              : "bg-[#4EAD7B]"
                         }`}
                       />
                       {loc.shortName}
@@ -1041,19 +1033,19 @@ export function VendBenchApp() {
 
               {/* Hard Mode Fog Banner */}
               {isStaleFog && (
-                <div className="flex items-center justify-between gap-2 rounded-2xl border border-purple-500/50 bg-purple-500/15 px-3 py-2.5">
+                <div className="flex items-center justify-between gap-2 rounded-2xl border-2 border-[#2D1E17] bg-[#F1E4F1] px-3 py-2.5">
                   <div>
-                    <div className="font-mono text-[10px] font-bold uppercase text-purple-300">
+                    <div className="font-mono text-[10px] font-bold uppercase text-[#9B6B9E]">
                       AI FOG OF WAR
                     </div>
-                    <div className="text-xs text-slate-200">
+                    <div className="text-xs text-[#2D1E17]">
                       Last inspected Day {selectedMachine.lastInspectedDay} (stale stock)
                     </div>
                   </div>
                   <button
                     type="button"
                     onClick={() => applyAction(inspectMachine(state, selectedMachine.locationId))}
-                    className="min-h-[40px] shrink-0 rounded-xl bg-purple-500 px-3 py-1.5 font-mono text-xs font-black text-white active:scale-95"
+                    className="min-h-[40px] shrink-0 rounded-xl bg-[#9B6B9E] px-3 py-1.5 font-mono text-xs font-black text-[#2D1E17] active:scale-95"
                   >
                     Inspect 15m
                   </button>
@@ -1061,35 +1053,35 @@ export function VendBenchApp() {
               )}
 
               {/* Interactive Glass-Front Cabinet */}
-              <section className="rounded-3xl border-2 border-slate-700/90 bg-[#13161C] p-3 shadow-inner">
+              <section className="rounded-[24px] border-[2.5px] border-[#2D1E17] bg-[#E85D4A] p-3 shadow-[0_4px_0_#2D1E17]">
                 <div className="mb-2.5 flex items-center justify-between px-1">
                   <div className="flex items-center gap-2">
-                    <span className="h-2.5 w-2.5 rounded-full bg-emerald-400 shadow-[0_0_8px_#10B981]" />
-                    <span className="font-mono text-xs font-black uppercase tracking-wider text-slate-200">
+                    <span className="h-3 w-3 rounded-full border-2 border-[#2D1E17] bg-[#4EAD7B]" />
+                    <span className="font-mono text-xs font-black uppercase tracking-wider text-[#FFF9EE]">
                       {LOCATIONS[selectedMachine.locationId].name}
                     </span>
                   </div>
-                  <div className="flex items-center gap-1.5 font-mono text-[10px] text-slate-400">
+                  <div className="flex items-center gap-1.5 font-mono text-[10px] font-bold text-[#FFF9EE]">
                     {selectedMachine.upgrades.chiller && (
-                      <span className="rounded bg-sky-500/20 px-1.5 py-0.5 text-sky-300">
+                      <span className="rounded-md border border-[#2D1E17] bg-[#DDF0F4] px-1.5 py-0.5 text-[#2D1E17]">
                         ❄ CHILL
                       </span>
                     )}
                     {selectedMachine.upgrades.digitalScreen && (
-                      <span className="rounded bg-emerald-500/20 px-1.5 py-0.5 text-emerald-300">
+                      <span className="rounded-md border border-[#2D1E17] bg-[#DFF3E8] px-1.5 py-0.5 text-[#2D1E17]">
                         ⚡ +8%
                       </span>
                     )}
                     {selectedMachine.promoDaysLeft > 0 && (
-                      <span className="rounded bg-amber-500/20 px-1.5 py-0.5 text-amber-300">
+                      <span className="rounded-md border border-[#2D1E17] bg-[#F4B942] px-1.5 py-0.5 text-[#2D1E17]">
                         📣 PROMO
                       </span>
                     )}
-                    <span>${LOCATIONS[selectedMachine.locationId].rent}/d</span>
+                    <span className="rounded-md bg-[#2D1E17]/20 px-1.5 py-0.5">${LOCATIONS[selectedMachine.locationId].rent}/d</span>
                   </div>
                 </div>
 
-                <div className="cabinet-glass rounded-2xl border border-sky-900/40 bg-gradient-to-b from-[#162030] via-[#121926] to-[#0E131D] p-2.5">
+                <div className="cabinet-glass rounded-2xl p-2.5">
                   <div className="grid grid-cols-3 gap-2">
                     {displayedSlots.map((slot) => {
                       const cap = getSlotCapacity(selectedMachine.upgrades.highCapCoils);
@@ -1101,10 +1093,10 @@ export function VendBenchApp() {
                       const isLow = Boolean(slot.skuId && qty > 0 && qty <= 3);
 
                       const ledColor = isEmpty
-                        ? "bg-rose-500 shadow-[0_0_6px_#F43F5E]"
+                        ? "border border-[#2D1E17] bg-[#DF4B4B]"
                         : isExpiring || isLow
-                          ? "bg-amber-400 shadow-[0_0_6px_#F59E0B]"
-                          : "bg-emerald-400 shadow-[0_0_6px_#10B981]";
+                          ? "border border-[#2D1E17] bg-[#F0A23A]"
+                          : "border border-[#2D1E17] bg-[#4EAD7B]";
 
                       return (
                         <button
@@ -1114,10 +1106,10 @@ export function VendBenchApp() {
                             sfx.play("click");
                             setActiveSlotIdx(slot.index);
                           }}
-                          className="group relative flex min-h-[112px] flex-col items-center justify-between rounded-xl border border-slate-700/70 bg-[#0B0F17]/80 p-2 text-center transition hover:border-emerald-400/60 active:scale-[0.96]"
+                          className="group relative flex min-h-[112px] flex-col items-center justify-between rounded-xl border-2 border-[#2D1E17] bg-[#FFF9EE]/90 p-2 text-center transition hover:border-[#2D1E17] active:scale-[0.96]"
                         >
                           <div className="flex w-full items-center justify-between">
-                            <span className="font-mono text-[9px] text-slate-500">
+                            <span className="font-mono text-[9px] text-[#9C8677]">
                               A{slot.index + 1}
                             </span>
                             <span className={`h-2 w-2 rounded-full ${ledColor}`} />
@@ -1132,7 +1124,7 @@ export function VendBenchApp() {
                                 }`}
                               />
                             ) : (
-                              <div className="flex h-10 w-10 items-center justify-center rounded-lg border border-dashed border-slate-700 font-mono text-[10px] text-slate-500">
+                              <div className="flex h-10 w-10 items-center justify-center rounded-lg border-2 border-dashed border-[#2D1E17] font-mono text-[10px] text-[#9C8677]">
                                 +
                               </div>
                             )}
@@ -1143,23 +1135,23 @@ export function VendBenchApp() {
                           </div>
 
                           <div className="w-full space-y-1">
-                            <div className="h-1 w-full overflow-hidden rounded-full bg-slate-800">
+                            <div className="h-1 w-full overflow-hidden rounded-full bg-[#EFE2C6]">
                               <div
                                 className={`h-full rounded-full ${
                                   qty === 0
-                                    ? "bg-rose-500"
+                                    ? "bg-[#DF4B4B]"
                                     : isLow
-                                      ? "bg-amber-400"
-                                      : "bg-emerald-400"
+                                      ? "bg-[#F4B942]"
+                                      : "bg-[#4EAD7B]"
                                 }`}
                                 style={{ width: `${pct}%` }}
                               />
                             </div>
                             <div className="flex items-center justify-between font-mono text-[10px] tabular-nums">
-                              <span className="text-slate-400">
+                              <span className="text-[#6B5549]">
                                 {qty}/{cap}
                               </span>
-                              <span className="rounded bg-slate-800/90 px-1 py-0.5 font-bold text-emerald-300">
+                              <span className="rounded bg-[#EFE2C6] px-1 py-0.5 font-bold text-[#35865B]">
                                 {slot.skuId ? `$${slot.price.toFixed(2)}` : "—"}
                               </span>
                             </div>
@@ -1169,11 +1161,11 @@ export function VendBenchApp() {
                     })}
                   </div>
 
-                  <div className="mt-2.5 flex items-center justify-between rounded-xl border border-slate-800 bg-[#080B10] px-3 py-2">
-                    <span className="font-mono text-[10px] tracking-widest text-slate-500 uppercase">
+                  <div className="mt-2.5 flex items-center justify-between rounded-xl border-2 border-[#2D1E17] bg-[#EFE2C6] px-3 py-2">
+                    <span className="font-mono text-[10px] tracking-widest text-[#9C8677] uppercase">
                       TAP ANY COIL TO EDIT
                     </span>
-                    <span className="font-mono text-[10px] text-slate-400 tabular-nums">
+                    <span className="font-mono text-[10px] text-[#6B5549] tabular-nums">
                       Depot {depotUsed}/{depotCap}
                     </span>
                   </div>
@@ -1185,10 +1177,10 @@ export function VendBenchApp() {
                 <button
                   type="button"
                   onClick={() => applyAction(restockMachineAll(state, selectedMachine.locationId))}
-                  className="flex min-h-[48px] flex-col items-center justify-center rounded-2xl border border-slate-700 bg-[#222630] px-3 py-2 text-xs font-bold text-white transition active:scale-95"
+                  className="flex min-h-[48px] flex-col items-center justify-center rounded-2xl border-2 border-[#2D1E17] bg-[#FFF9EE] px-3 py-2 text-xs font-bold text-[#2D1E17] transition active:scale-95"
                 >
                   <span>Restock All</span>
-                  <span className="font-mono text-[10px] text-emerald-400">
+                  <span className="font-mono text-[10px] text-[#35865B]">
                     {visitBtnCost > 0 ? `${visitBtnCost}m` : "0m On Site"}
                   </span>
                 </button>
@@ -1197,10 +1189,10 @@ export function VendBenchApp() {
                   onClick={() =>
                     applyAction(autoOptimizeMachinePrices(state, selectedMachine.locationId))
                   }
-                  className="flex min-h-[48px] flex-col items-center justify-center rounded-2xl border border-slate-700 bg-[#222630] px-3 py-2 text-xs font-bold text-white transition active:scale-95"
+                  className="flex min-h-[48px] flex-col items-center justify-center rounded-2xl border-2 border-[#2D1E17] bg-[#FFF9EE] px-3 py-2 text-xs font-bold text-[#2D1E17] transition active:scale-95"
                 >
                   <span>Auto-Optimize Prices</span>
-                  <span className="font-mono text-[10px] text-sky-400">
+                  <span className="font-mono text-[10px] text-[#2E7D8E]">
                     {priceBtnCost > 0 ? `${priceBtnCost}m` : "0m"}
                   </span>
                 </button>
@@ -1212,25 +1204,25 @@ export function VendBenchApp() {
           {activeView === "supply" && (
             <div className="animate-view-in space-y-3 pb-32">
               {/* Depot Storage at Top */}
-              <div className="rounded-2xl border border-slate-700/80 bg-[#14171E] p-3.5 shadow-inner">
+              <div className="rounded-2xl border-2 border-[#2D1E17] bg-[#FFF9EE] p-3.5 shadow-[inset_0_2px_0_rgba(45,30,23,0.12)]">
                 <div className="flex items-center justify-between text-xs">
-                  <span className="font-bold text-white">Depot Storage</span>
-                  <span className="font-mono font-bold text-white tabular-nums">
+                  <span className="font-bold text-[#2D1E17]">Depot Storage</span>
+                  <span className="font-mono font-bold text-[#2D1E17] tabular-nums">
                     {depotUsed} / {depotCap} units
                   </span>
                 </div>
-                <div className="mt-1.5 h-2.5 w-full overflow-hidden rounded-full bg-slate-800">
+                <div className="mt-1.5 h-2.5 w-full overflow-hidden rounded-full bg-[#EFE2C6]">
                   <div
                     className={`h-full rounded-full transition-all duration-300 ${
-                      depotUsed >= depotCap * 0.9 ? "bg-amber-400" : "bg-sky-400"
+                      depotUsed >= depotCap * 0.9 ? "bg-[#F4B942]" : "bg-[#4DA6B8]"
                     }`}
                     style={{ width: `${Math.min(100, (depotUsed / depotCap) * 100)}%` }}
                   />
                 </div>
-                <div className="mt-1.5 flex items-center justify-between font-mono text-[10px] text-slate-400 tabular-nums">
+                <div className="mt-1.5 flex items-center justify-between font-mono text-[10px] text-[#6B5549] tabular-nums">
                   <span>{Math.max(0, depotCap - depotUsed)}u available capacity</span>
                   {cartSummary.units > 0 && (
-                    <span className="font-bold text-emerald-400">
+                    <span className="font-bold text-[#35865B]">
                       +{cartSummary.units}u in cart
                     </span>
                   )}
@@ -1242,7 +1234,7 @@ export function VendBenchApp() {
                       return (
                         <span
                           key={d.id}
-                          className="rounded-full border border-sky-500/40 bg-sky-500/15 px-2.5 py-0.5 font-mono text-[10px] font-semibold text-sky-300"
+                          className="rounded-full border-2 border-[#2D1E17] bg-[#DDF0F4] px-2.5 py-0.5 font-mono text-[10px] font-semibold text-[#2E7D8E]"
                         >
                           📦 +{units}u arrives Day {d.etaDay}
                         </span>
@@ -1256,10 +1248,10 @@ export function VendBenchApp() {
               {!orderingWholesaler ? (
                 <section className="space-y-2.5">
                   <div className="flex items-center justify-between px-1">
-                    <h2 className="font-mono text-[11px] font-black uppercase tracking-wider text-slate-400">
+                    <h2 className="font-mono text-[11px] font-black uppercase tracking-wider text-[#6B5549]">
                       Wholesale Vendors
                     </h2>
-                    <span className="font-mono text-[10px] text-slate-500">
+                    <span className="font-mono text-[10px] text-[#9C8677]">
                       {ACTION_COSTS.placeOrder}m per order
                     </span>
                   </div>
@@ -1270,31 +1262,31 @@ export function VendBenchApp() {
                     return (
                       <div
                         key={ws.id}
-                        className={`rounded-2xl border p-3.5 transition ${
+                        className={`rounded-2xl border-2 p-3.5 transition ${
                           unlocked
-                            ? "border-slate-700/80 bg-[#1B2029] hover:border-slate-600"
-                            : "border-amber-500/35 bg-amber-500/5"
+                            ? "border-[#2D1E17] bg-[#FFF9EE] hover:border-[#2D1E17]"
+                            : "border-[#2D1E17] bg-[#FCECD2]"
                         }`}
                       >
                         <div className="flex items-start justify-between gap-2">
                           <div className="min-w-0">
                             <div className="flex items-center gap-2">
-                              <h3 className="text-sm font-bold text-white">{ws.name}</h3>
+                              <h3 className="text-sm font-bold text-[#2D1E17]">{ws.name}</h3>
                               {!unlocked && (
-                                <span className="rounded-full bg-amber-500/20 px-2 py-0.5 font-mono text-[10px] font-bold text-amber-300">
+                                <span className="rounded-full bg-[#FCECD2] px-2 py-0.5 font-mono text-[10px] font-bold text-[#C67B1B]">
                                   🔒 Locked
                                 </span>
                               )}
                             </div>
-                            <p className="mt-0.5 text-xs text-slate-400">{ws.tagline}</p>
+                            <p className="mt-0.5 text-xs text-[#6B5549]">{ws.tagline}</p>
                             <div className="mt-2 flex flex-wrap items-center gap-1.5 font-mono text-[10px]">
-                              <span className="rounded-md bg-slate-800/90 px-2 py-0.5 text-slate-300">
+                              <span className="rounded-md bg-[#EFE2C6] px-2 py-0.5 text-[#6B5549]">
                                 {ws.deliveryDays}d delivery
                               </span>
-                              <span className="rounded-md bg-slate-800/90 px-2 py-0.5 text-slate-300">
+                              <span className="rounded-md bg-[#EFE2C6] px-2 py-0.5 text-[#6B5549]">
                                 ${ws.fee} fee
                               </span>
-                              <span className="rounded-md bg-slate-800/90 px-2 py-0.5 text-slate-300">
+                              <span className="rounded-md bg-[#EFE2C6] px-2 py-0.5 text-[#6B5549]">
                                 {skuCount} SKUs
                               </span>
                             </div>
@@ -1310,10 +1302,10 @@ export function VendBenchApp() {
                                 setOrderingWholesaler(ws.id);
                                 setCart({});
                               }}
-                              className="flex min-h-[44px] w-full items-center justify-center gap-2 rounded-xl bg-emerald-500 px-4 py-2.5 font-mono text-xs font-black text-slate-950 shadow-sm transition hover:bg-emerald-400 active:scale-[0.98]"
+                              className="flex min-h-[44px] w-full items-center justify-center gap-2 rounded-xl bg-[#4EAD7B] px-4 py-2.5 font-mono text-xs font-black text-[#2D1E17] shadow-[0_2px_0_#2D1E17] transition hover:bg-[#5FBE8B] active:scale-[0.98]"
                             >
                               <span>Place order</span>
-                              <span className="rounded-md bg-slate-950/15 px-1.5 py-0.5 text-[10px]">
+                              <span className="rounded-md bg-[#2D1E17]/10 px-1.5 py-0.5 text-[10px]">
                                 {ACTION_COSTS.placeOrder}m
                               </span>
                             </button>
@@ -1321,10 +1313,10 @@ export function VendBenchApp() {
                             <button
                               type="button"
                               onClick={() => applyAction(unlockWholesaler(state, ws.id))}
-                              className="flex min-h-[44px] w-full items-center justify-center gap-2 rounded-xl bg-amber-400 px-4 py-2.5 font-mono text-xs font-black text-slate-950 transition hover:bg-amber-300 active:scale-[0.98]"
+                              className="flex min-h-[44px] w-full items-center justify-center gap-2 rounded-xl bg-[#F4B942] px-4 py-2.5 font-mono text-xs font-black text-[#2D1E17] transition hover:bg-[#F7C865] active:scale-[0.98]"
                             >
                               <span>Unlock Vendor</span>
-                              <span className="rounded-md bg-slate-950/15 px-1.5 py-0.5 text-[10px]">
+                              <span className="rounded-md bg-[#2D1E17]/10 px-1.5 py-0.5 text-[10px]">
                                 {ws.unlockTime}m
                               </span>
                             </button>
@@ -1336,7 +1328,7 @@ export function VendBenchApp() {
                 </section>
               ) : (
                 <div className="animate-view-in space-y-2.5">
-                  <div className="flex items-center justify-between px-1 font-mono text-[11px] text-slate-400">
+                  <div className="flex items-center justify-between px-1 font-mono text-[11px] text-[#6B5549]">
                     <span>{WHOLESALERS[orderingWholesaler].tagline}</span>
                   </div>
                   <div className="space-y-2">
@@ -1356,10 +1348,10 @@ export function VendBenchApp() {
                       return (
                         <div
                           key={sku.id}
-                          className={`rounded-2xl border p-3 transition ${
+                          className={`rounded-2xl border-2 p-3 transition ${
                             inCart > 0
-                              ? "border-emerald-500/60 bg-emerald-500/10"
-                              : "border-slate-700/70 bg-[#14171E]"
+                              ? "border-[#2D1E17] bg-[#DFF3E8]"
+                              : "border-[#2D1E17] bg-[#FFF9EE]"
                           }`}
                         >
                           <div className="flex items-center justify-between gap-2">
@@ -1367,18 +1359,18 @@ export function VendBenchApp() {
                               <ProductSvg skuId={sku.id} className="h-10 w-10 shrink-0" />
                               <div>
                                 <div className="flex items-center gap-1.5">
-                                  <span className="text-xs font-bold text-white">{sku.name}</span>
+                                  <span className="text-xs font-bold text-[#2D1E17]">{sku.name}</span>
                                   {hasBulkDiscount && (
-                                    <span className="rounded bg-emerald-500 px-1.5 py-0.5 font-mono text-[9px] font-black text-slate-950">
+                                    <span className="rounded bg-[#4EAD7B] px-1.5 py-0.5 font-mono text-[9px] font-black text-[#2D1E17]">
                                       -18% BULK
                                     </span>
                                   )}
                                 </div>
-                                <div className="font-mono text-[10px] text-slate-400 tabular-nums">
+                                <div className="font-mono text-[10px] text-[#6B5549] tabular-nums">
                                   Cost ${unitPrice.toFixed(2)} • Fair ${sku.fairPrice.toFixed(2)} •
-                                  <span className="text-emerald-400"> +${margin.toFixed(2)}</span>
+                                  <span className="text-[#35865B]"> +${margin.toFixed(2)}</span>
                                 </div>
-                                <div className="text-[10px] text-slate-500">
+                                <div className="text-[10px] text-[#9C8677]">
                                   Depot: {inDepot} • {sku.notes}
                                 </div>
                               </div>
@@ -1390,7 +1382,7 @@ export function VendBenchApp() {
                                   sfx.play("click");
                                   setCart((c) => ({ ...c, [sku.id]: 0 }));
                                 }}
-                                className="rounded-lg bg-slate-800 px-2 py-1 font-mono text-xs font-bold text-emerald-300 transition active:scale-95"
+                                className="rounded-lg bg-[#EFE2C6] px-2 py-1 font-mono text-xs font-bold text-[#35865B] transition active:scale-95"
                               >
                                 ×{inCart} ✕
                               </button>
@@ -1406,10 +1398,10 @@ export function VendBenchApp() {
                                   sfx.play("click");
                                   setCart((c) => ({ ...c, [sku.id]: (c[sku.id] ?? 0) + qty }));
                                 }}
-                                className={`min-h-[40px] rounded-xl border font-mono text-xs font-bold transition active:scale-95 ${
+                                className={`min-h-[40px] rounded-xl border-2 font-mono text-xs font-bold transition active:scale-95 ${
                                   orderingWholesaler === "bulkbox" && qty === 24
-                                    ? "border-emerald-500/60 bg-emerald-500/15 text-emerald-300"
-                                    : "border-slate-700 bg-slate-800/90 text-slate-200"
+                                    ? "border-[#2D1E17] bg-[#DFF3E8] text-[#35865B]"
+                                    : "border-[#2D1E17] bg-[#EFE2C6] text-[#2D1E17]"
                                 }`}
                               >
                                 +{qty}
@@ -1427,23 +1419,23 @@ export function VendBenchApp() {
               {/* Sticky Order Cart Drawer */}
               {orderingWholesaler && cartSummary.units > 0 && (
                 <div className="fixed right-0 bottom-[calc(0.75rem+env(safe-area-inset-bottom))] left-0 z-30 mx-auto max-w-[480px] px-3">
-                  <div className="animate-view-in rounded-2xl border border-emerald-500/60 bg-[#13171F]/95 p-3 shadow-2xl backdrop-blur-md">
+                  <div className="animate-view-in rounded-2xl border-2 border-[#2D1E17] bg-[#FFF9EE]/95 p-3 shadow-[0_4px_0_#2D1E17] backdrop-blur-md">
                     <div className="flex items-center justify-between font-mono text-xs tabular-nums">
-                      <span className="text-slate-300">
-                        Cart: <strong className="text-white">{cartSummary.units}u</strong> (fee $
+                      <span className="text-[#6B5549]">
+                        Cart: <strong className="text-[#2D1E17]">{cartSummary.units}u</strong> (fee $
                         {cartSummary.fee})
                       </span>
-                      <span className="text-sm font-black text-white">
+                      <span className="text-sm font-black text-[#2D1E17]">
                         -${cartSummary.total.toFixed(2)}
                       </span>
                     </div>
                     <div className="mt-1 flex items-center justify-between font-mono text-[11px] tabular-nums">
-                      <span className="text-slate-400">
+                      <span className="text-[#6B5549]">
                         Projected Cash After Order & Rent (${dailyRent}):
                       </span>
                       <span
                         className={`font-bold ${
-                          cartSummary.projectedCash < 0 ? "text-rose-400" : "text-emerald-400"
+                          cartSummary.projectedCash < 0 ? "text-[#DF4B4B]" : "text-[#35865B]"
                         }`}
                       >
                         ${cartSummary.projectedCash.toFixed(0)}
@@ -1453,7 +1445,7 @@ export function VendBenchApp() {
                       <button
                         type="button"
                         onClick={() => setCart({})}
-                        className="min-h-[44px] rounded-xl border border-slate-700 bg-slate-800 px-3 font-mono text-xs font-bold text-slate-300 transition active:scale-95"
+                        className="min-h-[44px] rounded-xl border-2 border-[#2D1E17] bg-[#EFE2C6] px-3 font-mono text-xs font-bold text-[#6B5549] transition active:scale-95"
                       >
                         Clear
                       </button>
@@ -1467,7 +1459,7 @@ export function VendBenchApp() {
                             setOrderingWholesaler(null);
                           }
                         }}
-                        className="min-h-[44px] flex-1 rounded-xl bg-emerald-500 font-mono text-xs font-black text-slate-950 transition hover:bg-emerald-400 active:scale-95"
+                        className="min-h-[44px] flex-1 rounded-xl bg-[#4EAD7B] font-mono text-xs font-black text-[#2D1E17] transition hover:bg-[#5FBE8B] active:scale-95"
                       >
                         CONFIRM ORDER ({ACTION_COSTS.placeOrder}m)
                       </button>
@@ -1491,10 +1483,10 @@ export function VendBenchApp() {
                       sfx.play("click");
                       setSelectedLocId(m.locationId);
                     }}
-                    className={`min-h-[40px] shrink-0 rounded-full border px-3 py-1.5 text-xs font-bold transition active:scale-95 ${
+                    className={`min-h-[40px] shrink-0 rounded-full border-2 px-3 py-1.5 text-xs font-bold transition active:scale-95 ${
                       m.locationId === selectedMachine.locationId
-                        ? "border-emerald-500 bg-emerald-500/15 text-white"
-                        : "border-slate-700 bg-[#20242D] text-slate-400"
+                        ? "border-[#2D1E17] bg-[#DFF3E8] text-[#2D1E17]"
+                        : "border-[#2D1E17] bg-[#EFE2C6] text-[#6B5549]"
                     }`}
                   >
                     {LOCATIONS[m.locationId].shortName}
@@ -1502,8 +1494,8 @@ export function VendBenchApp() {
                 ))}
               </div>
 
-              <section className="rounded-2xl border border-slate-700/80 bg-[#14171E] p-3">
-                <h3 className="font-mono text-xs font-black uppercase text-slate-300">
+              <section className="rounded-2xl border-2 border-[#2D1E17] bg-[#FFF9EE] p-3">
+                <h3 className="font-mono text-xs font-black uppercase text-[#6B5549]">
                   Machine Upgrades • {LOCATIONS[selectedMachine.locationId].shortName}
                 </h3>
                 <div className="mt-2.5 grid grid-cols-2 gap-2">
@@ -1517,23 +1509,23 @@ export function VendBenchApp() {
                         onClick={() =>
                           applyAction(buyMachineUpgrade(state, selectedMachine.locationId, u.id))
                         }
-                        className={`flex min-h-[86px] flex-col justify-between rounded-xl border p-2.5 text-left transition active:scale-95 ${
+                        className={`flex min-h-[86px] flex-col justify-between rounded-xl border-2 p-2.5 text-left transition active:scale-95 ${
                           owned
-                            ? "border-emerald-500/40 bg-emerald-500/10"
-                            : "border-slate-700 bg-[#1B202A]"
+                            ? "border-[#2D1E17] bg-[#DFF3E8]"
+                            : "border-[#2D1E17] bg-[#FFF9EE]"
                         }`}
                       >
                         <div>
-                          <div className="text-xs font-bold text-white">{u.name}</div>
-                          <div className="mt-0.5 text-[10px] leading-snug text-slate-400">
+                          <div className="text-xs font-bold text-[#2D1E17]">{u.name}</div>
+                          <div className="mt-0.5 text-[10px] leading-snug text-[#6B5549]">
                             {u.shortDesc}
                           </div>
                         </div>
                         <div className="mt-2 font-mono text-xs font-black">
                           {owned ? (
-                            <span className="text-emerald-400">INSTALLED ✓</span>
+                            <span className="text-[#35865B]">INSTALLED ✓</span>
                           ) : (
-                            <span className="text-amber-300">${u.cost}</span>
+                            <span className="text-[#C67B1B]">${u.cost}</span>
                           )}
                         </div>
                       </button>
@@ -1542,8 +1534,8 @@ export function VendBenchApp() {
                 </div>
               </section>
 
-              <section className="rounded-2xl border border-slate-700/80 bg-[#14171E] p-3">
-                <h3 className="font-mono text-xs font-black uppercase text-slate-300">
+              <section className="rounded-2xl border-2 border-[#2D1E17] bg-[#FFF9EE] p-3">
+                <h3 className="font-mono text-xs font-black uppercase text-[#6B5549]">
                   Global Fleet Upgrades
                 </h3>
                 <div className="mt-2.5 space-y-2">
@@ -1556,21 +1548,21 @@ export function VendBenchApp() {
                         type="button"
                         disabled={owned || Boolean(missingReq)}
                         onClick={() => applyAction(buyGlobalUpgrade(state, u.id))}
-                        className={`flex min-h-[54px] w-full items-center justify-between rounded-xl border px-3 py-2 text-left transition active:scale-[0.98] ${
+                        className={`flex min-h-[54px] w-full items-center justify-between rounded-xl border-2 px-3 py-2 text-left transition active:scale-[0.98] ${
                           owned
-                            ? "border-emerald-500/40 bg-emerald-500/10"
-                            : "border-slate-700 bg-[#1B202A] disabled:opacity-45"
+                            ? "border-[#2D1E17] bg-[#DFF3E8]"
+                            : "border-[#2D1E17] bg-[#FFF9EE] disabled:opacity-45"
                         }`}
                       >
                         <div>
-                          <div className="text-xs font-bold text-white">{u.name}</div>
-                          <div className="text-[11px] text-slate-400">{u.shortDesc}</div>
+                          <div className="text-xs font-bold text-[#2D1E17]">{u.name}</div>
+                          <div className="text-[11px] text-[#6B5549]">{u.shortDesc}</div>
                         </div>
                         <span className="font-mono text-xs font-black">
                           {owned ? (
-                            <span className="text-emerald-400">OWNED ✓</span>
+                            <span className="text-[#35865B]">OWNED ✓</span>
                           ) : (
-                            <span className="text-amber-300">${u.cost}</span>
+                            <span className="text-[#C67B1B]">${u.cost}</span>
                           )}
                         </span>
                       </button>
@@ -1584,8 +1576,8 @@ export function VendBenchApp() {
           {/* ================= SUB-VIEW: LEASE NEW MACHINES ================= */}
           {activeView === "lease" && (
             <div className="animate-view-in space-y-3">
-              <section className="rounded-2xl border border-slate-700/80 bg-[#14171E] p-3">
-                <h3 className="font-mono text-xs font-black uppercase text-slate-300">
+              <section className="rounded-2xl border-2 border-[#2D1E17] bg-[#FFF9EE] p-3">
+                <h3 className="font-mono text-xs font-black uppercase text-[#6B5549]">
                   Scout & Lease Locations ({state.machines.length}/5 Owned)
                 </h3>
                 <div className="mt-2.5 space-y-2">
@@ -1601,23 +1593,23 @@ export function VendBenchApp() {
                           setActiveView("stock");
                         }
                       }}
-                      className="flex min-h-[68px] w-full items-center justify-between rounded-xl border border-slate-700 bg-[#1B202A] p-3 text-left transition hover:border-emerald-500/50 active:scale-[0.98]"
+                      className="flex min-h-[68px] w-full items-center justify-between rounded-xl border-2 border-[#2D1E17] bg-[#FFF9EE] p-3 text-left transition hover:border-[#2D1E17] active:scale-[0.98]"
                     >
                       <div>
-                        <div className="text-xs font-bold text-white">{loc.name}</div>
-                        <div className="text-[11px] text-slate-400">{loc.tagline}</div>
-                        <div className="mt-0.5 font-mono text-[10px] text-slate-400">
+                        <div className="text-xs font-bold text-[#2D1E17]">{loc.name}</div>
+                        <div className="text-[11px] text-[#6B5549]">{loc.tagline}</div>
+                        <div className="mt-0.5 font-mono text-[10px] text-[#6B5549]">
                           {loc.baseVisitors} visitors/d • Rent ${loc.rent}/d
                         </div>
                       </div>
                       <div className="text-right font-mono text-xs font-black">
-                        <div className="text-emerald-400">${loc.unlockCost}</div>
-                        <div className="text-[10px] text-slate-400">{loc.unlockTime}m</div>
+                        <div className="text-[#35865B]">${loc.unlockCost}</div>
+                        <div className="text-[10px] text-[#6B5549]">{loc.unlockTime}m</div>
                       </div>
                     </button>
                   ))}
                   {unownedLocations.length === 0 && (
-                    <p className="py-4 text-center font-mono text-xs text-emerald-400">
+                    <p className="py-4 text-center font-mono text-xs text-[#35865B]">
                       All 5 locations leased! Full city footprint unlocked.
                     </p>
                   )}
@@ -1638,10 +1630,10 @@ export function VendBenchApp() {
                       sfx.play("click");
                       setSelectedLocId(m.locationId);
                     }}
-                    className={`min-h-[40px] shrink-0 rounded-full border px-3 py-1.5 text-xs font-bold transition active:scale-95 ${
+                    className={`min-h-[40px] shrink-0 rounded-full border-2 px-3 py-1.5 text-xs font-bold transition active:scale-95 ${
                       m.locationId === selectedMachine.locationId
-                        ? "border-emerald-500 bg-emerald-500/15 text-white"
-                        : "border-slate-700 bg-[#20242D] text-slate-400"
+                        ? "border-[#2D1E17] bg-[#DFF3E8] text-[#2D1E17]"
+                        : "border-[#2D1E17] bg-[#EFE2C6] text-[#6B5549]"
                     }`}
                   >
                     {LOCATIONS[m.locationId].shortName}
@@ -1650,12 +1642,12 @@ export function VendBenchApp() {
                 ))}
               </div>
 
-              <section className="rounded-2xl border border-slate-700/80 bg-[#14171E] p-3">
+              <section className="rounded-2xl border-2 border-[#2D1E17] bg-[#FFF9EE] p-3">
                 <div className="flex items-center justify-between">
-                  <h3 className="font-mono text-xs font-black uppercase text-slate-300">
+                  <h3 className="font-mono text-xs font-black uppercase text-[#6B5549]">
                     Launch Promo • {LOCATIONS[selectedMachine.locationId].shortName}
                   </h3>
-                  <span className="font-mono text-[10px] text-slate-400">
+                  <span className="font-mono text-[10px] text-[#6B5549]">
                     {selectedMachine.lastPromoDay !== null &&
                     state.day - selectedMachine.lastPromoDay <= 4
                       ? "⚠ Fatigued (50%)"
@@ -1670,15 +1662,15 @@ export function VendBenchApp() {
                       onClick={() =>
                         applyAction(launchPromo(state, ch.id, selectedMachine.locationId))
                       }
-                      className="flex min-h-[54px] w-full items-center justify-between rounded-xl border border-slate-700 bg-[#1B202A] px-3 py-2 text-left transition hover:border-emerald-500/50 active:scale-[0.98]"
+                      className="flex min-h-[54px] w-full items-center justify-between rounded-xl border-2 border-[#2D1E17] bg-[#FFF9EE] px-3 py-2 text-left transition hover:border-[#2D1E17] active:scale-[0.98]"
                     >
                       <div>
-                        <div className="text-xs font-bold text-white">{ch.name}</div>
-                        <div className="text-[11px] text-slate-400">{ch.shortDesc}</div>
+                        <div className="text-xs font-bold text-[#2D1E17]">{ch.name}</div>
+                        <div className="text-[11px] text-[#6B5549]">{ch.shortDesc}</div>
                       </div>
                       <div className="text-right font-mono text-xs font-bold">
-                        <div className="text-emerald-400">${ch.cost}</div>
-                        <div className="text-[10px] text-slate-400">{ch.timeCost}m</div>
+                        <div className="text-[#35865B]">${ch.cost}</div>
+                        <div className="text-[10px] text-[#6B5549]">{ch.timeCost}m</div>
                       </div>
                     </button>
                   ))}
@@ -1696,18 +1688,18 @@ export function VendBenchApp() {
                 {state.rivals.map((r) => (
                   <div
                     key={r.id}
-                    className="rounded-xl border border-slate-700/80 bg-[#14171E] p-2.5"
+                    className="rounded-xl border-2 border-[#2D1E17] bg-[#FFF9EE] p-2.5"
                   >
                     <div className="flex items-center gap-1.5">
                       <RivalAvatarSvg rivalId={r.id} className="h-5 w-5 shrink-0" />
-                      <span className="truncate text-[10px] font-bold text-slate-300">
+                      <span className="truncate text-[10px] font-bold text-[#6B5549]">
                         {r.name.split("-")[0]}
                       </span>
                     </div>
-                    <div className="mt-1.5 text-sm font-black text-white">
+                    <div className="mt-1.5 text-sm font-black text-[#2D1E17]">
                       ${r.netWorth.toLocaleString()}
                     </div>
-                    <div className="text-[10px] text-slate-500">
+                    <div className="text-[10px] text-[#9C8677]">
                       {r.machines.length} mach{r.bankrupt ? " • RIP" : ""}
                     </div>
                   </div>
@@ -1715,14 +1707,14 @@ export function VendBenchApp() {
               </div>
 
               {lastReceipt ? (
-                <div className="rounded-2xl border border-slate-700/80 bg-[#14171E] p-3 font-mono text-xs tabular-nums">
+                <div className="rounded-2xl border-2 border-[#2D1E17] bg-[#FFF9EE] p-3 font-mono text-xs tabular-nums">
                   <div className="mb-2 flex items-center justify-between">
-                    <span className="font-bold uppercase text-slate-400">
+                    <span className="font-bold uppercase text-[#6B5549]">
                       Day {lastReceipt.day} P&L
                     </span>
                     <span
                       className={`font-black ${
-                        lastReceipt.netProfit >= 0 ? "text-emerald-400" : "text-rose-400"
+                        lastReceipt.netProfit >= 0 ? "text-[#35865B]" : "text-[#DF4B4B]"
                       }`}
                     >
                       {lastReceipt.netProfit >= 0 ? "+" : "-"}$
@@ -1730,21 +1722,21 @@ export function VendBenchApp() {
                     </span>
                   </div>
                   <div className="grid grid-cols-3 gap-2 text-center">
-                    <div className="rounded-lg bg-slate-900/80 p-2">
-                      <div className="text-[10px] text-slate-500">REV</div>
-                      <div className="font-bold text-emerald-300">
+                    <div className="rounded-lg bg-[#EFE2C6] p-2">
+                      <div className="text-[10px] text-[#9C8677]">REV</div>
+                      <div className="font-bold text-[#35865B]">
                         ${lastReceipt.revenue.toFixed(0)}
                       </div>
                     </div>
-                    <div className="rounded-lg bg-slate-900/80 p-2">
-                      <div className="text-[10px] text-slate-500">SOLD</div>
-                      <div className="font-bold text-white">{lastReceipt.unitsSold}u</div>
+                    <div className="rounded-lg bg-[#EFE2C6] p-2">
+                      <div className="text-[10px] text-[#9C8677]">SOLD</div>
+                      <div className="font-bold text-[#2D1E17]">{lastReceipt.unitsSold}u</div>
                     </div>
-                    <div className="rounded-lg bg-slate-900/80 p-2">
-                      <div className="text-[10px] text-slate-500">MISSED</div>
+                    <div className="rounded-lg bg-[#EFE2C6] p-2">
+                      <div className="text-[10px] text-[#9C8677]">MISSED</div>
                       <div
                         className={`font-bold ${
-                          lastReceipt.missedSalesTotal > 0 ? "text-amber-400" : "text-slate-400"
+                          lastReceipt.missedSalesTotal > 0 ? "text-[#C67B1B]" : "text-[#6B5549]"
                         }`}
                       >
                         {lastReceipt.missedSalesTotal}
@@ -1753,14 +1745,14 @@ export function VendBenchApp() {
                   </div>
                 </div>
               ) : (
-                <div className="rounded-2xl border border-slate-700/80 bg-[#14171E] p-4 text-center font-mono text-xs text-slate-400">
+                <div className="rounded-2xl border-2 border-[#2D1E17] bg-[#FFF9EE] p-4 text-center font-mono text-xs text-[#6B5549]">
                   Run Day 1 to generate your first P&L receipt.
                 </div>
               )}
 
               {topSkus.length > 0 && (
-                <div className="rounded-2xl border border-slate-700/80 bg-[#14171E] p-3">
-                  <div className="mb-2 font-mono text-[11px] font-bold uppercase text-slate-400">
+                <div className="rounded-2xl border-2 border-[#2D1E17] bg-[#FFF9EE] p-3">
+                  <div className="mb-2 font-mono text-[11px] font-bold uppercase text-[#6B5549]">
                     Top Profit SKUs
                   </div>
                   <div className="space-y-1.5">
@@ -1771,9 +1763,9 @@ export function VendBenchApp() {
                       >
                         <div className="flex items-center gap-2">
                           <ProductSvg skuId={item.skuId} className="h-6 w-6" />
-                          <span className="text-slate-200">{SKUS[item.skuId].name}</span>
+                          <span className="text-[#2D1E17]">{SKUS[item.skuId].name}</span>
                         </div>
-                        <span className="font-bold text-emerald-400">
+                        <span className="font-bold text-[#35865B]">
                           +${item.profit.toFixed(0)} ({item.units}u)
                         </span>
                       </div>
@@ -1781,14 +1773,14 @@ export function VendBenchApp() {
                   </div>
                   {bottomSkus.length > 0 && (
                     <>
-                      <div className="mt-3 mb-1.5 font-mono text-[10px] font-bold uppercase text-slate-500">
+                      <div className="mt-3 mb-1.5 font-mono text-[10px] font-bold uppercase text-[#9C8677]">
                         Slowest Movers
                       </div>
                       <div className="flex flex-wrap gap-1.5 font-mono text-[11px]">
                         {bottomSkus.map((item) => (
                           <span
                             key={item.skuId}
-                            className="rounded-lg bg-slate-800 px-2 py-1 text-slate-300"
+                            className="rounded-lg bg-[#EFE2C6] px-2 py-1 text-[#6B5549]"
                           >
                             {SKUS[item.skuId].shortName}: +${item.profit.toFixed(0)}
                           </span>
@@ -1799,8 +1791,8 @@ export function VendBenchApp() {
                 </div>
               )}
 
-              <div className="rounded-2xl border border-slate-700/80 bg-[#14171E] p-3">
-                <div className="mb-2 font-mono text-[11px] font-bold uppercase text-slate-400">
+              <div className="rounded-2xl border-2 border-[#2D1E17] bg-[#FFF9EE] p-3">
+                <div className="mb-2 font-mono text-[11px] font-bold uppercase text-[#6B5549]">
                   AI Ghost Ticker Feed
                 </div>
                 <div className="max-h-48 space-y-2 overflow-y-auto pr-1">
@@ -1808,8 +1800,8 @@ export function VendBenchApp() {
                     <div key={idx} className="flex items-start gap-2 text-xs">
                       <RivalAvatarSvg rivalId={t.rivalId} className="mt-0.5 h-5 w-5 shrink-0" />
                       <div>
-                        <span className="font-mono text-[10px] text-slate-500">D{t.day} </span>
-                        <span className="text-slate-200">{t.text}</span>
+                        <span className="font-mono text-[10px] text-[#9C8677]">D{t.day} </span>
+                        <span className="text-[#2D1E17]">{t.text}</span>
                       </div>
                     </div>
                   ))}
@@ -1822,7 +1814,7 @@ export function VendBenchApp() {
                   sfx.play("click");
                   setHubModal("leaderboard");
                 }}
-                className="flex min-h-[48px] w-full items-center justify-between rounded-2xl border border-emerald-500/40 bg-emerald-500/10 px-4 py-3 font-mono text-xs font-bold text-emerald-300 active:scale-[0.99]"
+                className="flex min-h-[48px] w-full items-center justify-between rounded-2xl border-2 border-[#2D1E17] bg-[#DFF3E8] px-4 py-3 font-mono text-xs font-bold text-[#35865B] active:scale-[0.99]"
               >
                 <span>🏆 Global Leaderboard & Milestones</span>
                 <span>OPEN →</span>
@@ -1834,7 +1826,7 @@ export function VendBenchApp() {
         {/* TOAST BANNER */}
         {toast && (
           <div className="pointer-events-none fixed top-16 right-0 left-0 z-40 mx-auto flex max-w-[440px] justify-center px-4">
-            <div className="animate-notice-in rounded-full border border-slate-600 bg-[#11141B]/95 px-4 py-2 font-mono text-xs font-semibold text-white shadow-xl">
+            <div className="animate-notice-in rounded-full border-2 border-[#2D1E17] bg-[#FFF9EE]/95 px-4 py-2 font-mono text-xs font-semibold text-[#2D1E17] shadow-[0_4px_0_#2D1E17]">
               {toast}
             </div>
           </div>
@@ -1842,16 +1834,16 @@ export function VendBenchApp() {
 
         {/* STICKY RUN DAY CTA ON DAY VIEW (No Footer Tabs!) */}
         {activeView === "day" && (
-          <div className="fixed right-0 bottom-0 left-0 z-30 mx-auto w-full max-w-[480px] border-t border-slate-800/90 bg-[#14161B]/95 px-3 pt-2.5 pb-[calc(0.75rem+env(safe-area-inset-bottom))] backdrop-blur-md">
+          <div className="fixed right-0 bottom-0 left-0 z-30 mx-auto w-full max-w-[480px] border-t-2 border-[#2D1E17] bg-[#FFF9EE]/95 px-3 pt-2.5 pb-[calc(0.75rem+env(safe-area-inset-bottom))] backdrop-blur-md">
             <button
               type="button"
               data-tour="run-day"
               disabled={state.status !== "playing" || isDropping}
               onClick={handleRunDay}
-              className="flex min-h-[54px] w-full items-center justify-between rounded-2xl bg-emerald-500 px-5 py-3 font-mono text-base font-black text-slate-950 shadow-lg shadow-emerald-500/20 transition hover:bg-emerald-400 active:scale-[0.98] disabled:opacity-50"
+              className="cozy-btn-lg flex min-h-[54px] w-full items-center justify-between rounded-2xl bg-[#E85D4A] px-5 py-3 font-mono text-base font-black text-[#FFF9EE] hover:bg-[#EE6D5B] disabled:opacity-50"
             >
               <span>RUN DAY {state.day}</span>
-              <span className="rounded-lg bg-slate-950/15 px-2.5 py-1 text-xs font-extrabold">
+              <span className="rounded-xl border-2 border-[#2D1E17] bg-[#F4B942] px-2.5 py-1 text-xs font-black text-[#2D1E17]">
                 SIMULATE →
               </span>
             </button>
@@ -1880,14 +1872,14 @@ export function VendBenchApp() {
         {/* 2.5s TACTILE MACHINE DROP ANIMATION OVERLAY */}
         {isDropping && pendingReceipt && (
           <div
-            className="fixed inset-0 z-50 flex flex-col items-center justify-center bg-black/80 p-6 backdrop-blur-sm"
+            className="fixed inset-0 z-50 flex flex-col items-center justify-center bg-[#2D1E17]/60 p-6 backdrop-blur-sm"
             onClick={finishDropToReceipt}
           >
-            <div className="w-full max-w-[340px] rounded-3xl border border-slate-700 bg-[#141820] p-5 text-center shadow-2xl">
-              <div className="font-mono text-xs font-black tracking-widest text-emerald-400 uppercase">
+            <div className="w-full max-w-[340px] rounded-3xl border-2 border-[#2D1E17] bg-[#FFF9EE] p-5 text-center shadow-[0_4px_0_#2D1E17]">
+              <div className="font-mono text-xs font-black tracking-widest text-[#35865B] uppercase">
                 SIMULATING DAY {pendingReceipt.day}...
               </div>
-              <div className="relative mt-4 flex h-44 items-end justify-center gap-3 overflow-hidden rounded-2xl border border-slate-800 bg-[#0B0F17] p-4">
+              <div className="relative mt-4 flex h-44 items-end justify-center gap-3 overflow-hidden rounded-2xl border-2 border-[#2D1E17] bg-[#E4F1EC] p-4 shadow-[inset_0_2px_0_rgba(45,30,23,0.12)]">
                 {pendingReceipt.droppedItems.slice(0, 5).map((item, idx) => {
                   const visible = dropStep > idx;
                   return (
@@ -1900,7 +1892,7 @@ export function VendBenchApp() {
                       }`}
                     >
                       {visible && (
-                        <span className="animate-coin-float mb-1 font-mono text-[11px] font-black text-emerald-400">
+                        <span className="animate-coin-float mb-1 font-mono text-[11px] font-black text-[#35865B]">
                           +${item.price.toFixed(2)}
                         </span>
                       )}
@@ -1912,7 +1904,7 @@ export function VendBenchApp() {
               <button
                 type="button"
                 onClick={finishDropToReceipt}
-                className="mt-4 min-h-[44px] w-full rounded-xl border border-slate-700 bg-slate-800 font-mono text-xs font-bold text-slate-300"
+                className="mt-4 min-h-[44px] w-full rounded-xl border-2 border-[#2D1E17] bg-[#EFE2C6] font-mono text-xs font-bold text-[#6B5549]"
               >
                 TAP ANYWHERE TO SKIP →
               </button>
