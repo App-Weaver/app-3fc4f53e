@@ -44,13 +44,13 @@ export function UpdateNotice() {
     <div
       role="status"
       aria-live="polite"
-      className="animate-notice-in fixed right-4 bottom-4 z-50 flex items-center gap-3 rounded-xl border-2 border-[#182433] bg-[#F6FAFD] px-4 py-3 text-sm text-[#182433]"
+      className="animate-notice-in fixed right-4 bottom-4 z-50 flex items-center gap-3 rounded-xl border-2 border-[#2B1D24] bg-[#FDF7F8] px-4 py-3 text-sm text-[#2B1D24]"
     >
       <span className="font-medium">An update is available.</span>
       <button
         type="button"
         onClick={() => window.location.reload()}
-        className="rounded-lg bg-primary px-3 py-1.5 text-xs font-semibold text-[#182433] transition hover:opacity-90 active:scale-95"
+        className="rounded-lg bg-primary px-3 py-1.5 text-xs font-semibold text-[#2B1D24] transition hover:opacity-90 active:scale-95"
       >
         Refresh
       </button>
@@ -58,7 +58,7 @@ export function UpdateNotice() {
         type="button"
         onClick={() => setDismissed(true)}
         aria-label="Dismiss update notice"
-        className="rounded-md px-1.5 text-[#4A5D73] transition hover:bg-[#CBD7E6] hover:text-[#182433]"
+        className="rounded-md px-1.5 text-[#69505B] transition hover:bg-[#DFCDD3] hover:text-[#2B1D24]"
       >
         ×
       </button>

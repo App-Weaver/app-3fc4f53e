@@ -163,23 +163,23 @@ export function TutorialOverlay({ active, onEnsureDayView, onComplete }: Props) 
     >
       {rect ? (
         <div
-          className="tour-spotlight pointer-events-none fixed rounded-2xl border-[2.5px] border-[#EBC351]"
+          className="tour-spotlight pointer-events-none fixed rounded-2xl border-[2.5px] border-[#E5C368]"
           style={{
             top: rect.top,
             left: rect.left,
             width: rect.width,
             height: rect.height,
             boxShadow:
-              "0 0 0 9999px rgba(24, 36, 51, 0.58), 0 0 0 4px rgba(235, 195, 81, 0.45)",
+              "0 0 0 9999px rgba(43, 29, 36, 0.58), 0 0 0 4px rgba(229, 195, 104, 0.45)",
           }}
         />
       ) : (
-        <div className="fixed inset-0 bg-[#182433]/55" />
+        <div className="fixed inset-0 bg-[#2B1D24]/55" />
       )}
 
       {rect && (
         <div
-          className="animate-tour-pulse pointer-events-none fixed rounded-2xl border-2 border-[#3B82C4]"
+          className="animate-tour-pulse pointer-events-none fixed rounded-2xl border-2 border-[#B8667A]"
           style={{
             top: rect.top - 4,
             left: rect.left - 4,
@@ -191,25 +191,25 @@ export function TutorialOverlay({ active, onEnsureDayView, onComplete }: Props) 
 
       <div
         key={step.id}
-        className="animate-tour-card fixed right-0 left-0 mx-auto w-[calc(100%-24px)] max-w-[440px] rounded-2xl border-2 border-[#182433] bg-[#F6FAFD] p-4 text-[#182433]"
+        className="animate-tour-card fixed right-0 left-0 mx-auto w-[calc(100%-24px)] max-w-[440px] rounded-2xl border-2 border-[#2B1D24] bg-[#FDF7F8] p-4 text-[#2B1D24]"
         style={{ top: cardTop }}
       >
         <div className="flex items-center justify-between gap-2">
-          <span className="inline-flex items-center gap-1.5 rounded-full border-2 border-[#182433] bg-[#D5F2EA] px-2.5 py-0.5 font-mono text-[10px] font-black tracking-wider text-[#247A61] uppercase">
-            <span className="h-1.5 w-1.5 rounded-full bg-[#3AA886]" />
+          <span className="inline-flex items-center gap-1.5 rounded-full border-2 border-[#2B1D24] bg-[#DFEFE7] px-2.5 py-0.5 font-mono text-[10px] font-black tracking-wider text-[#3B735B] uppercase">
+            <span className="h-1.5 w-1.5 rounded-full bg-[#5E9E82]" />
             {step.badge} • {stepIdx + 1}/{TUTORIAL_STEPS.length}
           </span>
           <button
             type="button"
             onClick={handleSkip}
-            className="min-h-[36px] rounded-lg px-2.5 font-mono text-[11px] font-bold text-[#4A5D73] transition hover:text-[#182433] active:scale-95"
+            className="min-h-[36px] rounded-lg px-2.5 font-mono text-[11px] font-bold text-[#69505B] transition hover:text-[#2B1D24] active:scale-95"
           >
             Skip Tour
           </button>
         </div>
 
-        <h3 className="mt-2 text-sm font-bold text-[#182433]">{step.title}</h3>
-        <p className="mt-1 text-xs leading-relaxed text-[#4A5D73]">{step.body}</p>
+        <h3 className="mt-2 text-sm font-bold text-[#2B1D24]">{step.title}</h3>
+        <p className="mt-1 text-xs leading-relaxed text-[#69505B]">{step.body}</p>
 
         <div className="mt-3.5 flex items-center justify-between gap-2">
           <div className="flex items-center gap-1.5" aria-hidden="true">
@@ -218,10 +218,10 @@ export function TutorialOverlay({ active, onEnsureDayView, onComplete }: Props) 
                 key={s.id}
                 className={`h-1.5 rounded-full transition-all duration-200 ${
                   idx === stepIdx
-                    ? "w-5 bg-[#3AA886]"
+                    ? "w-5 bg-[#5E9E82]"
                     : idx < stepIdx
-                      ? "w-1.5 bg-[#3AA886]"
-                      : "w-1.5 bg-[#DDE7F2]"
+                      ? "w-1.5 bg-[#5E9E82]"
+                      : "w-1.5 bg-[#EFE1E5]"
                 }`}
               />
             ))}
@@ -232,7 +232,7 @@ export function TutorialOverlay({ active, onEnsureDayView, onComplete }: Props) 
               <button
                 type="button"
                 onClick={handlePrev}
-                className="min-h-[44px] rounded-xl border-2 border-[#182433] bg-[#DDE7F2] px-3.5 font-mono text-xs font-bold text-[#182433] transition active:scale-95"
+                className="min-h-[44px] rounded-xl border-2 border-[#2B1D24] bg-[#EFE1E5] px-3.5 font-mono text-xs font-bold text-[#2B1D24] transition active:scale-95"
               >
                 ← Back
               </button>
@@ -240,7 +240,7 @@ export function TutorialOverlay({ active, onEnsureDayView, onComplete }: Props) 
             <button
               type="button"
               onClick={handleNext}
-              className="min-h-[44px] rounded-xl bg-[#3AA886] px-4 font-mono text-xs font-black text-[#182433] shadow-md transition hover:bg-[#4BB997] active:scale-95"
+              className="min-h-[44px] rounded-xl bg-[#5E9E82] px-4 font-mono text-xs font-black text-[#2B1D24] shadow-md transition hover:bg-[#6FAE92] active:scale-95"
             >
               {isLast ? "Let's Play →" : "Next →"}
             </button>

@@ -2,31 +2,31 @@
 
 :root {
   /* Base Surfaces */
-  --bg-canvas: #CBD7E6;          /* Cool misty slate-blue canvas for strong card contrast */
-  --bg-surface: #F6FAFD;         /* Elevated ice-frost card / panel */
-  --bg-surface-alt: #DDE7F2;     /* Recessed powder-blue / secondary surface */
-  --bg-surface-tinted: #D8EEF2;  /* Cool glacier-aqua interior wash for display/glass panels */
+  --bg-canvas: #DFCDD3;          /* Subdued dusty rose canvas for strong card contrast */
+  --bg-surface: #FDF7F8;         /* Soft blush-ivory card / panel */
+  --bg-surface-alt: #EFE1E5;     /* Recessed muted rose-blush / secondary surface */
+  --bg-surface-tinted: #E8DDE4;  /* Soft dusty rose-quartz interior wash for display/glass panels */
 
   /* Ink & Borders */
-  --ink-primary: #182433;        /* Deep midnight navy-slate (primary text, borders, strokes) */
-  --ink-secondary: #4A5D73;      /* Cool steel slate (secondary labels, captions) */
-  --ink-muted: #7D90A6;          /* Cool pewter blue-gray (disabled text, subtle rules) */
+  --ink-primary: #2B1D24;        /* Deep plum-charcoal (primary text, borders, strokes) */
+  --ink-secondary: #69505B;      /* Muted mauve-slate (secondary labels, captions) */
+  --ink-muted: #9B838D;          /* Dusty rose-taupe (disabled text, subtle rules) */
 
   /* Brand & Playful Accents (Color-Blocked) */
-  --accent-primary: #3B82C4;     /* Cool cerulean cobalt */
-  --accent-secondary: #EBC351;   /* Cool lemon-gold yellow */
-  --accent-teal: #3898B8;        /* Ocean cyan-teal */
-  --accent-plum: #7C6BA8;        /* Cool lavender-indigo */
+  --accent-primary: #B8667A;     /* Subdued rosewood */
+  --accent-secondary: #E5C368;   /* Soft muted champagne-gold yellow */
+  --accent-teal: #6B8E9B;        /* Muted slate-teal */
+  --accent-plum: #8E6787;        /* Dusty mauve plum */
 
   /* Semantic Status */
-  --status-positive: #3AA886;    /* Cool seafoam emerald */
-  --status-positive-bg: #D5F2EA;
-  --status-warning: #E5B33C;     /* Cool butter-gold */
-  --status-warning-bg: #F7F0CE;
-  --status-danger: #D64560;      /* Cool crimson-rose */
-  --status-danger-bg: #FADCE3;
-  --status-info: #3898B8;
-  --status-info-bg: #D4ECF5;
+  --status-positive: #5E9E82;    /* Subdued sage-mint green */
+  --status-positive-bg: #DFEFE7;
+  --status-warning: #D8A950;     /* Muted honey-gold */
+  --status-warning-bg: #F6ECDA;
+  --status-danger: #C45368;      /* Subdued berry-crimson */
+  --status-danger-bg: #F5D8DE;
+  --status-info: #6B8E9B;
+  --status-info-bg: #E3ECEF;
 
   /* Structure & Depth */
   --border-ink: 2px solid var(--ink-primary);
@@ -34,7 +34,7 @@
   --shadow-sm: none;
   --shadow-md: none;
   --shadow-lg: none;
-  --shadow-inset: inset 0 2px 0 rgba(24, 36, 51, 0.12);
+  --shadow-inset: inset 0 2px 0 rgba(43, 29, 36, 0.12);
 
   /* Corner Radii */
   --radius-sm: 10px;
@@ -127,8 +127,8 @@ body {
   pointer-events: none;
   background: linear-gradient(
     125deg,
-    rgba(246, 250, 253, 0.45) 0%,
-    rgba(246, 250, 253, 0.12) 26%,
+    rgba(253, 247, 248, 0.45) 0%,
+    rgba(253, 247, 248, 0.12) 26%,
     transparent 27%,
     transparent 100%
   );
@@ -139,8 +139,8 @@ body {
   position: relative;
   background-color: var(--bg-surface);
   background-image:
-    radial-gradient(circle at 8px 0, transparent 5px, #F6FAFD 5.5px),
-    radial-gradient(circle at 8px 100%, transparent 5px, #F6FAFD 5.5px);
+    radial-gradient(circle at 8px 0, transparent 5px, #FDF7F8 5.5px),
+    radial-gradient(circle at 8px 100%, transparent 5px, #FDF7F8 5.5px);
   background-size: 16px 51%;
   background-position: top left, bottom left;
   background-repeat: repeat-x;
